@@ -1,0 +1,45 @@
+// src/types.ts
+
+// Structure des coordonnées (la "double vérité")
+export interface Coordinates {
+  geo: { lat: number; lon: number };
+  schematic: { x: number; y: number };
+}
+
+// Une Station (Nœud)
+export interface Station extends d3.SimulationNodeDatum {
+    id: string;
+    name: string;
+    lines: string[];
+    importance: number; // 1 = Hub, 2 = Station normale
+    coords: Coordinates;
+    label_anchor?: "top" | "bottom" | "left" | "right" | "top-right";
+    x?: number;
+    y?: number;
+}
+
+// Un Tronçon (Lien)
+export interface Link {
+  source: string; // ID de la station source
+  target: string; // ID de la station cible
+  line: string;   // Nom de la ligne (ex: "A", "D")
+  color?: string; // Couleur hex optionnelle dans le JSON
+  id?: string;    // ID généré dynamiquement (ex: "bellecour-ampere")
+}
+
+// Le format global du JSON
+export interface NetworkData {
+  stations: Station[];
+  links: Link[];
+}
+
+// Le Profil Utilisateur (Vocabulaire fermé)
+export interface UserProfile {
+  profession: 'etudiant' | 'travailleur' | 'touriste' | 'chomeur' | 'retraite';
+  domicile: string; // ID station
+  travail: string;  // ID station
+  mapType: 'schematisee' | 'geographique';
+  geometry: 'droites' | 'curviligne' | 'topographique' | 'rectiligne';
+  lineColor: string;
+  modeAffichage: 'mobile' | 'print';
+}

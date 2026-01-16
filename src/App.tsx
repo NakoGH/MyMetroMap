@@ -1,0 +1,83 @@
+import React, { useState, type ChangeEvent, useRef, useCallback } from 'react';
+// import MapCanvas from './components/MapCanvas';
+import MapCanvas from './components/mapcanvasbis';
+import LeafletMap from './components/LeafletMap';
+import Sidebar from './components/Sidebar';
+
+import { findShortestPath } from './pathfinding';
+import rawData from './lyon_skeleton.json'; // Nécessaire pour passer les liens à la fonction
+
+import type { UserProfile } from './types';
+import { toPng } from 'html-to-image';
+
+const App: React.FC = () => {
+  // Initialisation typée
+  const [userProfile, setUserProfile] = useState<UserProfile>({
+    profession: 'etudiant',
+    domicile: 'vieux_lyon',
+    travail: 'cordeliers',
+    mapType: 'schematisee',
+    geometry: 'droites',
+    lineColor: '#e60042',
+    modeAffichage: 'mobile'
+  });
+
+  // Crée une référence pour le conteneur de la carte (le div qui entoure <MapCanvas>)
+const mapContainerRef = useRef<HTMLDivElement>(null);
+
+const handleDownload = useCallback(() => {
+  if (mapContainerRef.current === null) {
+    return;
+  }
+
+  toPng(mapContainerRef.current, { cacheBust: true, backgroundColor: '#fff' })
+    .then((dataUrl) => {
+      const link = document.createElement('a');
+      link.download = `ma-carte-lyon-${userProfile.profession}.png`;
+      link.href = dataUrl;
+      link.click();
+    })
+    .catch((err) => {
+      console.log(err);
+    });
+}, [mapContainerRef, userProfile]);
+
+
+  const handleChange = (e: ChangeEvent<HTMLSelectElement | HTMLInputElement>) => {
+    const { name, value } = e.target;
+    setUserProfile(prev => ({
+      ...prev,
+      [name]: value
+    }));
+  };
+
+  return (
+    <div style={{ display: 'flex', fontFamily: 'Arial, sans-serif' }}>
+      <Sidebar 
+        userProfile={userProfile} 
+        handleChange={handleChange} 
+        handleDownload={handleDownload} 
+      />
+
+      {/* MAP AREA */}
+      <div ref={mapContainerRef} style={{ flex: 1, padding: '20px', background: '#fff', position: 'relative' }}>
+        
+        {userProfile.mapType === 'geographique' ? (
+          // --- MODE LEAFLET (Carte réelle) ---
+          <LeafletMap 
+              userProfile={userProfile} 
+              // On calcule le chemin ici pour le passer au composant Leaflet
+              pathStations={findShortestPath(userProfile.domicile, userProfile.travail, rawData.links as any)}
+          />
+        ) : (
+          // --- MODE D3 (Schématique / Artistique) ---
+          <MapCanvas userProfile={userProfile} />
+        )}
+
+      </div>
+
+    </div>
+  );
+};
+
+export default App;
