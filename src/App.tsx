@@ -1,11 +1,17 @@
 import React, { useState, type ChangeEvent, useRef, useCallback } from 'react';
 // import MapCanvas from './components/MapCanvas';
-import MapCanvas from './components/mapcanvasbis';
+// import MapCanvas from './components/mapcanvasbis';
 import LeafletMap from './components/LeafletMap';
+import StaticMap from './components/StaticMaps';
 import Sidebar from './components/Sidebar';
 
 import { findShortestPath } from './pathfinding';
-import rawData from './lyon_skeleton.json'; // Nécessaire pour passer les liens à la fonction
+
+import rawData from './data/lyon_metro.json'; // Nécessaire pour passer les liens à la fonction
+import dataOcti from './data/lyon_metro_octi.json';
+import dataRecti from './data/lyon_metro_orthln.json';
+import dataCurvi from './data/lyon_metro_orth.json';
+
 
 import type { UserProfile } from './types';
 import { toPng } from 'html-to-image';
@@ -16,11 +22,22 @@ const App: React.FC = () => {
     profession: 'etudiant',
     domicile: 'vieux_lyon',
     travail: 'cordeliers',
-    mapType: 'schematisee',
-    geometry: 'droites',
+    mapType: 'geographique',
+    geometry: 'octilineaire',
     lineColor: '#e60042',
     modeAffichage: 'mobile'
   });
+
+
+  // 2. FONCTION POUR SÉLECTIONNER LE BON FICHIER
+  const getActiveData = () => {
+    switch (userProfile.geometry) {
+      case 'octilineaire': return dataOcti;
+      case 'curviligne': return dataCurvi;
+      case 'rectiligne': return dataRecti;
+      default: return dataOcti;
+    }
+  };
 
   // Crée une référence pour le conteneur de la carte (le div qui entoure <MapCanvas>)
 const mapContainerRef = useRef<HTMLDivElement>(null);
@@ -71,7 +88,7 @@ const handleDownload = useCallback(() => {
           />
         ) : (
           // --- MODE D3 (Schématique / Artistique) ---
-          <MapCanvas userProfile={userProfile} />
+          <StaticMap userProfile={userProfile} geoJsonData={getActiveData()}/>
         )}
 
       </div>

@@ -39,7 +39,7 @@ export interface UserProfile {
   domicile: string; // ID station
   travail: string;  // ID station
   mapType: 'schematisee' | 'geographique';
-  geometry: 'droites' | 'curviligne' | 'topographique' | 'rectiligne';
+  geometry: 'droites' | 'curviligne' | 'topographique' | 'rectiligne' | 'octilineaire';
   lineColor: string;
   modeAffichage: 'mobile' | 'print';
 }

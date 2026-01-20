@@ -1,0 +1,1448 @@
+{
+  "type": "FeatureCollection",
+  "features": [
+    {
+      "type": "Feature",
+      "geometry": {
+        "type": "Point",
+        "coordinates": [4.8235013480, 45.7560880579]
+      },
+      "properties": {
+        "deg": "4",
+        "deg_in": "4",
+        "deg_out": "4",
+        "id": "0x55bb97d11ac0",
+        "station_id": "30103",
+        "station_label": "Bellecour"
+      }
+    }, 
+    {
+      "type": "Feature",
+      "geometry": {
+        "type": "Point",
+        "coordinates": [4.8431512595, 45.7560880579]
+      },
+      "properties": {
+        "deg": "4",
+        "deg_in": "4",
+        "deg_out": "4",
+        "id": "0x55bb97d1b550",
+        "station_id": "30133",
+        "station_label": "Saxe - Gambetta"
+      }
+    }, 
+    {
+      "type": "Feature",
+      "geometry": {
+        "type": "Point",
+        "coordinates": [4.8701493648, 45.7560880579]
+      },
+      "properties": {
+        "deg": "2",
+        "deg_in": "2",
+        "deg_out": "2",
+        "id": "0x55bb97d295a0",
+        "station_id": "30194",
+        "station_label": "Sans Souci"
+      }
+    }, 
+    {
+      "type": "Feature",
+      "geometry": {
+        "type": "Point",
+        "coordinates": [4.8431512595, 45.7629426494]
+      },
+      "properties": {
+        "deg": "3",
+        "deg_in": "3",
+        "deg_out": "3",
+        "id": "0x55bb97d38470",
+        "station_id": "42740",
+        "station_label": "Charpennes Charles Hernu"
+      }
+    }, 
+    {
+      "type": "Feature",
+      "geometry": {
+        "type": "Point",
+        "coordinates": [4.9217509054, 45.7629426494]
+      },
+      "properties": {
+        "deg": "1",
+        "deg_in": "1",
+        "deg_out": "1",
+        "id": "0x55bb97d3ec20",
+        "station_id": "36434",
+        "station_label": "Vaulx-en-Velin La Soie"
+      }
+    }, 
+    {
+      "type": "Feature",
+      "geometry": {
+        "type": "Point",
+        "coordinates": [4.8824510824, 45.7080823386]
+      },
+      "properties": {
+        "deg": "1",
+        "deg_in": "1",
+        "deg_out": "1",
+        "id": "0x55bb97d48af0",
+        "station_id": "30447",
+        "station_label": "Gare de Vénissieux"
+      }
+    }, 
+    {
+      "type": "Feature",
+      "geometry": {
+        "type": "Point",
+        "coordinates": [4.8333263038, 45.7697963988]
+      },
+      "properties": {
+        "deg": "1",
+        "deg_in": "1",
+        "deg_out": "1",
+        "id": "0x55bb97d498e0",
+        "station_id": "30156",
+        "station_label": "H├┤tel de Ville L. Pradel"
+      }
+    }, 
+    {
+      "type": "Feature",
+      "geometry": {
+        "type": "Point",
+        "coordinates": [4.8333263038, 45.7903525947]
+      },
+      "properties": {
+        "deg": "1",
+        "deg_in": "1",
+        "deg_out": "1",
+        "id": "0x55bb97d911b0",
+        "station_id": "30159",
+        "station_label": "Cuire"
+      }
+    }, 
+    {
+      "type": "Feature",
+      "geometry": {
+        "type": "Point",
+        "coordinates": [4.8277003159, 45.7080823386]
+      },
+      "properties": {
+        "deg": "2",
+        "deg_in": "2",
+        "deg_out": "2",
+        "id": "0x55bb97da3100",
+        "station_id": "48136",
+        "station_label": "Oullins Centre"
+      }
+    }, 
+    {
+      "type": "Feature",
+      "geometry": {
+        "type": "Point",
+        "coordinates": [4.8136763923, 45.7698107145]
+      },
+      "properties": {
+        "deg": "2",
+        "deg_in": "2",
+        "deg_out": "2",
+        "id": "0x55bb97da33e0",
+        "station_id": "30208",
+        "station_label": "Valmy"
+      }
+    }, 
+    {
+      "type": "Feature",
+      "geometry": {
+        "type": "Point",
+        "coordinates": [4.8136763923, 45.7629712842]
+      },
+      "properties": {
+        "deg": "2",
+        "deg_in": "2",
+        "deg_out": "2",
+        "id": "0x55bb97da3610",
+        "station_id": "30205",
+        "station_label": "Gorge de Loup"
+      }
+    }, 
+    {
+      "type": "Feature",
+      "geometry": {
+        "type": "Point",
+        "coordinates": [4.8137154597, 45.7561351392]
+      },
+      "properties": {
+        "deg": "2",
+        "deg_in": "2",
+        "deg_out": "2",
+        "id": "0x55bb97da39c0",
+        "station_id": "33264",
+        "station_label": "Vieux Lyon Cat. St-Jean"
+      }
+    }, 
+    {
+      "type": "Feature",
+      "geometry": {
+        "type": "Point",
+        "coordinates": [4.8417242396, 45.7080823386]
+      },
+      "properties": {
+        "deg": "2",
+        "deg_in": "2",
+        "deg_out": "2",
+        "id": "0x55bb97da3ad0",
+        "station_id": "46035",
+        "station_label": "Gare d'Oullins"
+      }
+    }, 
+    {
+      "type": "Feature",
+      "geometry": {
+        "type": "Point",
+        "coordinates": [4.8431512595, 45.7169355616]
+      },
+      "properties": {
+        "deg": "2",
+        "deg_in": "2",
+        "deg_out": "2",
+        "id": "0x55bb97da40b0",
+        "station_id": "46033",
+        "station_label": "Stade de Gerland Le LOU"
+      }
+    }, 
+    {
+      "type": "Feature",
+      "geometry": {
+        "type": "Point",
+        "coordinates": [4.8431512595, 45.7267262592]
+      },
+      "properties": {
+        "deg": "2",
+        "deg_in": "2",
+        "deg_out": "2",
+        "id": "0x55bb97da4280",
+        "station_id": "46031",
+        "station_label": "Debourg"
+      }
+    }, 
+    {
+      "type": "Feature",
+      "geometry": {
+        "type": "Point",
+        "coordinates": [4.8431512595, 45.7365152411]
+      },
+      "properties": {
+        "deg": "2",
+        "deg_in": "2",
+        "deg_out": "2",
+        "id": "0x55bb97da4480",
+        "station_id": "46030",
+        "station_label": "Place Jean Jaur├¿s"
+      }
+    }, 
+    {
+      "type": "Feature",
+      "geometry": {
+        "type": "Point",
+        "coordinates": [4.8431512595, 45.7463025074]
+      },
+      "properties": {
+        "deg": "2",
+        "deg_in": "2",
+        "deg_out": "2",
+        "id": "0x55bb97da4760",
+        "station_id": "46029",
+        "station_label": "Jean Mac├®"
+      }
+    }, 
+    {
+      "type": "Feature",
+      "geometry": {
+        "type": "Point",
+        "coordinates": [4.8824510824, 45.7551953763]
+      },
+      "properties": {
+        "deg": "2",
+        "deg_in": "2",
+        "deg_out": "2",
+        "id": "0x55bb97da81a0",
+        "station_id": "30192",
+        "station_label": "Monplaisir Lumi├¿re"
+      }
+    }, 
+    {
+      "type": "Feature",
+      "geometry": {
+        "type": "Point",
+        "coordinates": [4.8824510824, 45.7457759481]
+      },
+      "properties": {
+        "deg": "2",
+        "deg_in": "2",
+        "deg_out": "2",
+        "id": "0x55bb97da82b0",
+        "station_id": "30190",
+        "station_label": "Grange Blanche"
+      }
+    }, 
+    {
+      "type": "Feature",
+      "geometry": {
+        "type": "Point",
+        "coordinates": [4.8824510824, 45.7363549303]
+      },
+      "properties": {
+        "deg": "2",
+        "deg_in": "2",
+        "deg_out": "2",
+        "id": "0x55bb97da83c0",
+        "station_id": "30188",
+        "station_label": "Laennec"
+      }
+    }, 
+    {
+      "type": "Feature",
+      "geometry": {
+        "type": "Point",
+        "coordinates": [4.8372727044, 45.7629426494]
+      },
+      "properties": {
+        "deg": "2",
+        "deg_in": "2",
+        "deg_out": "2",
+        "id": "0x55bb97da9400",
+        "station_id": "42741",
+        "station_label": "Mass├®na"
+      }
+    }, 
+    {
+      "type": "Feature",
+      "geometry": {
+        "type": "Point",
+        "coordinates": [4.8333263038, 45.7560880579]
+      },
+      "properties": {
+        "deg": "2",
+        "deg_in": "2",
+        "deg_out": "2",
+        "id": "0x55bb97da95a0",
+        "station_id": "30199",
+        "station_label": "Guilloti├¿re Gabriel P├®ri"
+      }
+    }, 
+    {
+      "type": "Feature",
+      "geometry": {
+        "type": "Point",
+        "coordinates": [4.8313941493, 45.7629426494]
+      },
+      "properties": {
+        "deg": "2",
+        "deg_in": "2",
+        "deg_out": "2",
+        "id": "0x55bb97da9a00",
+        "station_id": "42742",
+        "station_label": "Foch"
+      }
+    }, 
+    {
+      "type": "Feature",
+      "geometry": {
+        "type": "Point",
+        "coordinates": [4.8824510824, 45.7175081255]
+      },
+      "properties": {
+        "deg": "2",
+        "deg_in": "2",
+        "deg_out": "2",
+        "id": "0x55bb97da9bb0",
+        "station_id": "30184",
+        "station_label": "Parilly"
+      }
+    }, 
+    {
+      "type": "Feature",
+      "geometry": {
+        "type": "Point",
+        "coordinates": [4.8333263038, 45.7852142562]
+      },
+      "properties": {
+        "deg": "2",
+        "deg_in": "2",
+        "deg_out": "2",
+        "id": "0x55bb97da9d50",
+        "station_id": "30158",
+        "station_label": "H├®non"
+      }
+    }, 
+    {
+      "type": "Feature",
+      "geometry": {
+        "type": "Point",
+        "coordinates": [4.8333263038, 45.7800754441]
+      },
+      "properties": {
+        "deg": "2",
+        "deg_in": "2",
+        "deg_out": "2",
+        "id": "0x55bb97da9ec0",
+        "station_id": "643",
+        "station_label": "Croix-Rousse"
+      }
+    }, 
+    {
+      "type": "Feature",
+      "geometry": {
+        "type": "Point",
+        "coordinates": [4.8333263038, 45.7749361583]
+      },
+      "properties": {
+        "deg": "2",
+        "deg_in": "2",
+        "deg_out": "2",
+        "id": "0x55bb97daa120",
+        "station_id": "10787",
+        "station_label": "Croix-Paquet"
+      }
+    }, 
+    {
+      "type": "Feature",
+      "geometry": {
+        "type": "Point",
+        "coordinates": [4.8255155943, 45.7629426494]
+      },
+      "properties": {
+        "deg": "2",
+        "deg_in": "2",
+        "deg_out": "2",
+        "id": "0x55bb97daac80",
+        "station_id": "30156",
+        "station_label": "H├┤tel de Ville L. Pradel"
+      }
+    }, 
+    {
+      "type": "Feature",
+      "geometry": {
+        "type": "Point",
+        "coordinates": [4.8235013480, 45.7601894594]
+      },
+      "properties": {
+        "deg": "2",
+        "deg_in": "2",
+        "deg_out": "2",
+        "id": "0x55bb97dab180",
+        "station_id": "46050",
+        "station_label": "Cordeliers"
+      }
+    }, 
+    {
+      "type": "Feature",
+      "geometry": {
+        "type": "Point",
+        "coordinates": [4.8431512595, 45.7578017847]
+      },
+      "properties": {
+        "deg": "2",
+        "deg_in": "2",
+        "deg_out": "2",
+        "id": "0x55bb97dab4e0",
+        "station_id": "46026",
+        "station_label": "Place Guichard"
+      }
+    }, 
+    {
+      "type": "Feature",
+      "geometry": {
+        "type": "Point",
+        "coordinates": [4.8235543138, 45.7492691741]
+      },
+      "properties": {
+        "deg": "2",
+        "deg_in": "2",
+        "deg_out": "2",
+        "id": "0x55bb97dab900",
+        "station_id": "46049",
+        "station_label": "Amp├¿re - Victor Hugo"
+      }
+    }, 
+    {
+      "type": "Feature",
+      "geometry": {
+        "type": "Point",
+        "coordinates": [4.8562512005, 45.7629426494]
+      },
+      "properties": {
+        "deg": "2",
+        "deg_in": "2",
+        "deg_out": "2",
+        "id": "0x55bb97daba70",
+        "station_id": "46056",
+        "station_label": "R├®publique Villeurbanne"
+      }
+    }, 
+    {
+      "type": "Feature",
+      "geometry": {
+        "type": "Point",
+        "coordinates": [4.8693511415, 45.7629426494]
+      },
+      "properties": {
+        "deg": "2",
+        "deg_in": "2",
+        "deg_out": "2",
+        "id": "0x55bb97dabcd0",
+        "station_id": "46057",
+        "station_label": "Gratte Ciel"
+      }
+    }, 
+    {
+      "type": "Feature",
+      "geometry": {
+        "type": "Point",
+        "coordinates": [4.8824510824, 45.7629426494]
+      },
+      "properties": {
+        "deg": "2",
+        "deg_in": "2",
+        "deg_out": "2",
+        "id": "0x55bb97dac1e0",
+        "station_id": "42737",
+        "station_label": "Flachet - Alain Gilles"
+      }
+    }, 
+    {
+      "type": "Feature",
+      "geometry": {
+        "type": "Point",
+        "coordinates": [4.8955510234, 45.7629426494]
+      },
+      "properties": {
+        "deg": "2",
+        "deg_in": "2",
+        "deg_out": "2",
+        "id": "0x55bb97dac4b0",
+        "station_id": "42736",
+        "station_label": "Cusset"
+      }
+    }, 
+    {
+      "type": "Feature",
+      "geometry": {
+        "type": "Point",
+        "coordinates": [4.9086509644, 45.7629426494]
+      },
+      "properties": {
+        "deg": "2",
+        "deg_in": "2",
+        "deg_out": "2",
+        "id": "0x55bb97dac750",
+        "station_id": "46061",
+        "station_label": "Laurent Bonnevay"
+      }
+    }, 
+    {
+      "type": "Feature",
+      "geometry": {
+        "type": "Point",
+        "coordinates": [4.8431512595, 45.7612290805]
+      },
+      "properties": {
+        "deg": "2",
+        "deg_in": "2",
+        "deg_out": "2",
+        "id": "0x55bb97daca40",
+        "station_id": "46022",
+        "station_label": "Brotteaux"
+      }
+    }, 
+    {
+      "type": "Feature",
+      "geometry": {
+        "type": "Point",
+        "coordinates": [4.8431512595, 45.7595154589]
+      },
+      "properties": {
+        "deg": "2",
+        "deg_in": "2",
+        "deg_out": "2",
+        "id": "0x55bb97dacc20",
+        "station_id": "46025",
+        "station_label": "Gare Part-Dieu V.Merle"
+      }
+    }, 
+    {
+      "type": "Feature",
+      "geometry": {
+        "type": "Point",
+        "coordinates": [4.8333263038, 45.7492326243]
+      },
+      "properties": {
+        "deg": "1",
+        "deg_in": "1",
+        "deg_out": "1",
+        "id": "0x55bb97dad2e0",
+        "station_id": "30101",
+        "station_label": "Perrache"
+      }
+    }, 
+    {
+      "type": "Feature",
+      "geometry": {
+        "type": "Point",
+        "coordinates": [4.8136763923, 45.7080823386]
+      },
+      "properties": {
+        "deg": "1",
+        "deg_in": "1",
+        "deg_out": "1",
+        "id": "0x55bb97dad420",
+        "station_id": "48138",
+        "station_label": "St-Genis-Laval H├┤p. Sud"
+      }
+    }, 
+    {
+      "type": "Feature",
+      "geometry": {
+        "type": "Point",
+        "coordinates": [4.8136763923, 45.7766493062]
+      },
+      "properties": {
+        "deg": "1",
+        "deg_in": "1",
+        "deg_out": "1",
+        "id": "0x55bb97dade20",
+        "station_id": "30209",
+        "station_label": "Gare de Vaise-G.Collomb"
+      }
+    }, 
+    {
+      "type": "Feature",
+      "geometry": {
+        "type": "Point",
+        "coordinates": [4.8566503122, 45.7560880579]
+      },
+      "properties": {
+        "deg": "2",
+        "deg_in": "2",
+        "deg_out": "2",
+        "id": "0x55bb97dae050",
+        "station_id": "30446",
+        "station_label": "Garibaldi"
+      }
+    }, 
+    {
+      "type": "Feature",
+      "geometry": {
+        "type": "Point",
+        "coordinates": [4.8824510824, 45.7269323228]
+      },
+      "properties": {
+        "deg": "2",
+        "deg_in": "2",
+        "deg_out": "2",
+        "id": "0x55bb97daf8a0",
+        "station_id": "30186",
+        "station_label": "Mermoz - Pinel"
+      }
+    }, 
+    {
+      "type": "Feature",
+      "geometry": {
+        "type": "LineString",
+        "coordinates": [[4.8235013480, 45.7560880579], [4.8333263038, 45.7560880579]]
+      },
+      "properties": {
+        "dbg_lines": "D",
+        "from": "0x55bb97d11ac0",
+        "id": "0x55bb97da9510",
+        "lines": [
+          {
+            "color": "009e3d",
+            "id": "0x562ce276aec0",
+            "label": "D"
+          }],
+        "to": "0x55bb97da95a0"
+      }
+    }, 
+    {
+      "type": "Feature",
+      "geometry": {
+        "type": "LineString",
+        "coordinates": [[4.8431512595, 45.7560880579], [4.8566503122, 45.7560880579]]
+      },
+      "properties": {
+        "dbg_lines": "D",
+        "from": "0x55bb97d1b550",
+        "id": "0x55bb97d37ee0",
+        "lines": [
+          {
+            "color": "009e3d",
+            "id": "0x562ce276aec0",
+            "label": "D"
+          }],
+        "to": "0x55bb97dae050"
+      }
+    }, 
+    {
+      "type": "Feature",
+      "geometry": {
+        "type": "LineString",
+        "coordinates": [[4.8701493648, 45.7560880579], [4.8820468406, 45.7560880579], [4.8822090266, 45.7560869636], [4.8823207354, 45.7560793035], [4.8823913773, 45.7560585118], [4.8824303629, 45.7560180227], [4.8824471026, 45.7559512702], [4.8824510068, 45.7558516886], [4.8824510824, 45.7558060118], [4.8824510824, 45.7551953763]]
+      },
+      "properties": {
+        "dbg_lines": "D",
+        "from": "0x55bb97d295a0",
+        "id": "0x55bb97dafbf0",
+        "lines": [
+          {
+            "color": "009e3d",
+            "id": "0x562ce276aec0",
+            "label": "D"
+          }],
+        "to": "0x55bb97da81a0"
+      }
+    }, 
+    {
+      "type": "Feature",
+      "geometry": {
+        "type": "LineString",
+        "coordinates": [[4.8431512595, 45.7629426494], [4.8372727044, 45.7629426494]]
+      },
+      "properties": {
+        "dbg_lines": "A",
+        "from": "0x55bb97d38470",
+        "id": "0x55bb97da9970",
+        "lines": [
+          {
+            "color": "e8308a",
+            "id": "0x562ce2767ca0",
+            "label": "A"
+          }],
+        "to": "0x55bb97da9400"
+      }
+    }, 
+    {
+      "type": "Feature",
+      "geometry": {
+        "type": "LineString",
+        "coordinates": [[4.8431512595, 45.7629426494], [4.8562512005, 45.7629426494]]
+      },
+      "properties": {
+        "dbg_lines": "A",
+        "from": "0x55bb97d38470",
+        "id": "0x55bb97dabc40",
+        "lines": [
+          {
+            "color": "e8308a",
+            "id": "0x562ce2767ca0",
+            "label": "A"
+          }],
+        "to": "0x55bb97daba70"
+      }
+    }, 
+    {
+      "type": "Feature",
+      "geometry": {
+        "type": "LineString",
+        "coordinates": [[4.8431512595, 45.7629426494], [4.8431512595, 45.7612290805]]
+      },
+      "properties": {
+        "dbg_lines": "B",
+        "from": "0x55bb97d38470",
+        "id": "0x55bb97dab450",
+        "lines": [
+          {
+            "color": "0077c0",
+            "id": "0x562ce2768000",
+            "label": "B"
+          }],
+        "to": "0x55bb97daca40"
+      }
+    }, 
+    {
+      "type": "Feature",
+      "geometry": {
+        "type": "LineString",
+        "coordinates": [[4.8333263038, 45.7903525947], [4.8333263038, 45.7852142562]]
+      },
+      "properties": {
+        "dbg_lines": "C",
+        "from": "0x55bb97d911b0",
+        "id": "0x55bb97d8d490",
+        "lines": [
+          {
+            "color": "f79727",
+            "id": "0x562ce2768790",
+            "label": "C"
+          }],
+        "to": "0x55bb97da9d50"
+      }
+    }, 
+    {
+      "type": "Feature",
+      "geometry": {
+        "type": "LineString",
+        "coordinates": [[4.8277003159, 45.7080823386], [4.8417242396, 45.7080823386]]
+      },
+      "properties": {
+        "dbg_lines": "B",
+        "from": "0x55bb97da3100",
+        "id": "0x55bb97da3c40",
+        "lines": [
+          {
+            "color": "0077c0",
+            "id": "0x562ce2768000",
+            "label": "B"
+          }],
+        "to": "0x55bb97da3ad0"
+      }
+    }, 
+    {
+      "type": "Feature",
+      "geometry": {
+        "type": "LineString",
+        "coordinates": [[4.8136763923, 45.7698107145], [4.8136763923, 45.7629712842]]
+      },
+      "properties": {
+        "dbg_lines": "D",
+        "from": "0x55bb97da33e0",
+        "id": "0x55bb97da37e0",
+        "lines": [
+          {
+            "color": "009e3d",
+            "id": "0x562ce276aec0",
+            "label": "D"
+          }],
+        "to": "0x55bb97da3610"
+      }
+    }, 
+    {
+      "type": "Feature",
+      "geometry": {
+        "type": "LineString",
+        "coordinates": [[4.8136763923, 45.7629712842], [4.8136763923, 45.7563701025], [4.8136779607, 45.7562569435], [4.8136889395, 45.7561790029], [4.8137154597, 45.7561351392]]
+      },
+      "properties": {
+        "dbg_lines": "D",
+        "from": "0x55bb97da3610",
+        "id": "0x55bb97dad090",
+        "lines": [
+          {
+            "color": "009e3d",
+            "id": "0x562ce276aec0",
+            "label": "D"
+          }],
+        "to": "0x55bb97da39c0"
+      }
+    }, 
+    {
+      "type": "Feature",
+      "geometry": {
+        "type": "LineString",
+        "coordinates": [[4.8137154597, 45.7561351392], [4.8137187393, 45.7561297150], [4.8137767703, 45.7561025142], [4.8138724432, 45.7560908347], [4.8140151682, 45.7560881107], [4.8140806342, 45.7560880579], [4.8235013480, 45.7560880579]]
+      },
+      "properties": {
+        "dbg_lines": "D",
+        "from": "0x55bb97da39c0",
+        "id": "0x55bb97da4aa0",
+        "lines": [
+          {
+            "color": "009e3d",
+            "id": "0x562ce276aec0",
+            "label": "D"
+          }],
+        "to": "0x55bb97d11ac0"
+      }
+    }, 
+    {
+      "type": "Feature",
+      "geometry": {
+        "type": "LineString",
+        "coordinates": [[4.8417242396, 45.7080823386], [4.8427470176, 45.7080823386], [4.8429092036, 45.7080834339], [4.8430209124, 45.7080911005], [4.8430915544, 45.7081119101], [4.8431305400, 45.7081524340], [4.8431472797, 45.7082192436], [4.8431511839, 45.7083189102], [4.8431512595, 45.7083646258], [4.8431512595, 45.7169355616]]
+      },
+      "properties": {
+        "dbg_lines": "B",
+        "from": "0x55bb97da3ad0",
+        "id": "0x55bb97da4020",
+        "lines": [
+          {
+            "color": "0077c0",
+            "id": "0x562ce2768000",
+            "label": "B"
+          }],
+        "to": "0x55bb97da40b0"
+      }
+    }, 
+    {
+      "type": "Feature",
+      "geometry": {
+        "type": "LineString",
+        "coordinates": [[4.8431512595, 45.7169355616], [4.8431512595, 45.7267262592]]
+      },
+      "properties": {
+        "dbg_lines": "B",
+        "from": "0x55bb97da40b0",
+        "id": "0x55bb97da3e70",
+        "lines": [
+          {
+            "color": "0077c0",
+            "id": "0x562ce2768000",
+            "label": "B"
+          }],
+        "to": "0x55bb97da4280"
+      }
+    }, 
+    {
+      "type": "Feature",
+      "geometry": {
+        "type": "LineString",
+        "coordinates": [[4.8431512595, 45.7267262592], [4.8431512595, 45.7365152411]]
+      },
+      "properties": {
+        "dbg_lines": "B",
+        "from": "0x55bb97da4280",
+        "id": "0x55bb97da4670",
+        "lines": [
+          {
+            "color": "0077c0",
+            "id": "0x562ce2768000",
+            "label": "B"
+          }],
+        "to": "0x55bb97da4480"
+      }
+    }, 
+    {
+      "type": "Feature",
+      "geometry": {
+        "type": "LineString",
+        "coordinates": [[4.8431512595, 45.7365152411], [4.8431512595, 45.7463025074]]
+      },
+      "properties": {
+        "dbg_lines": "B",
+        "from": "0x55bb97da4480",
+        "id": "0x55bb97da4900",
+        "lines": [
+          {
+            "color": "0077c0",
+            "id": "0x562ce2768000",
+            "label": "B"
+          }],
+        "to": "0x55bb97da4760"
+      }
+    }, 
+    {
+      "type": "Feature",
+      "geometry": {
+        "type": "LineString",
+        "coordinates": [[4.8431512595, 45.7463025074], [4.8431512595, 45.7560880579]]
+      },
+      "properties": {
+        "dbg_lines": "B",
+        "from": "0x55bb97da4760",
+        "id": "0x55bb97da49e0",
+        "lines": [
+          {
+            "color": "0077c0",
+            "id": "0x562ce2768000",
+            "label": "B"
+          }],
+        "to": "0x55bb97d1b550"
+      }
+    }, 
+    {
+      "type": "Feature",
+      "geometry": {
+        "type": "LineString",
+        "coordinates": [[4.8824510824, 45.7551953763], [4.8824510824, 45.7457759481]]
+      },
+      "properties": {
+        "dbg_lines": "D",
+        "from": "0x55bb97da81a0",
+        "id": "0x55bb97d42d00",
+        "lines": [
+          {
+            "color": "009e3d",
+            "id": "0x562ce276aec0",
+            "label": "D"
+          }],
+        "to": "0x55bb97da82b0"
+      }
+    }, 
+    {
+      "type": "Feature",
+      "geometry": {
+        "type": "LineString",
+        "coordinates": [[4.8824510824, 45.7457759481], [4.8824510824, 45.7363549303]]
+      },
+      "properties": {
+        "dbg_lines": "D",
+        "from": "0x55bb97da82b0",
+        "id": "0x55bb97daab30",
+        "lines": [
+          {
+            "color": "009e3d",
+            "id": "0x562ce276aec0",
+            "label": "D"
+          }],
+        "to": "0x55bb97da83c0"
+      }
+    }, 
+    {
+      "type": "Feature",
+      "geometry": {
+        "type": "LineString",
+        "coordinates": [[4.8824510824, 45.7363549303], [4.8824510824, 45.7269323228]]
+      },
+      "properties": {
+        "dbg_lines": "D",
+        "from": "0x55bb97da83c0",
+        "id": "0x55bb97d431b0",
+        "lines": [
+          {
+            "color": "009e3d",
+            "id": "0x562ce276aec0",
+            "label": "D"
+          }],
+        "to": "0x55bb97daf8a0"
+      }
+    }, 
+    {
+      "type": "Feature",
+      "geometry": {
+        "type": "LineString",
+        "coordinates": [[4.8372727044, 45.7629426494], [4.8313941493, 45.7629426494]]
+      },
+      "properties": {
+        "dbg_lines": "A",
+        "from": "0x55bb97da9400",
+        "id": "0x55bb97d98950",
+        "lines": [
+          {
+            "color": "e8308a",
+            "id": "0x562ce2767ca0",
+            "label": "A"
+          }],
+        "to": "0x55bb97da9a00"
+      }
+    }, 
+    {
+      "type": "Feature",
+      "geometry": {
+        "type": "LineString",
+        "coordinates": [[4.8333263038, 45.7560880579], [4.8431512595, 45.7560880579]]
+      },
+      "properties": {
+        "dbg_lines": "D",
+        "from": "0x55bb97da95a0",
+        "id": "0x55bb97da9800",
+        "lines": [
+          {
+            "color": "009e3d",
+            "id": "0x562ce276aec0",
+            "label": "D"
+          }],
+        "to": "0x55bb97d1b550"
+      }
+    }, 
+    {
+      "type": "Feature",
+      "geometry": {
+        "type": "LineString",
+        "coordinates": [[4.8313941493, 45.7629426494], [4.8255155943, 45.7629426494]]
+      },
+      "properties": {
+        "dbg_lines": "A",
+        "from": "0x55bb97da9a00",
+        "id": "0x55bb97daae50",
+        "lines": [
+          {
+            "color": "e8308a",
+            "id": "0x562ce2767ca0",
+            "label": "A"
+          }],
+        "to": "0x55bb97daac80"
+      }
+    }, 
+    {
+      "type": "Feature",
+      "geometry": {
+        "type": "LineString",
+        "coordinates": [[4.8824510824, 45.7175081255], [4.8824510824, 45.7080823386]]
+      },
+      "properties": {
+        "dbg_lines": "D",
+        "from": "0x55bb97da9bb0",
+        "id": "0x55bb97dada90",
+        "lines": [
+          {
+            "color": "009e3d",
+            "direction": "0x55bb97d48af0",
+            "id": "0x562ce276aec0",
+            "label": "D"
+          }],
+        "to": "0x55bb97d48af0"
+      }
+    }, 
+    {
+      "type": "Feature",
+      "geometry": {
+        "type": "LineString",
+        "coordinates": [[4.8333263038, 45.7852142562], [4.8333263038, 45.7800754441]]
+      },
+      "properties": {
+        "dbg_lines": "C",
+        "from": "0x55bb97da9d50",
+        "id": "0x55bb97daa090",
+        "lines": [
+          {
+            "color": "f79727",
+            "id": "0x562ce2768790",
+            "label": "C"
+          }],
+        "to": "0x55bb97da9ec0"
+      }
+    }, 
+    {
+      "type": "Feature",
+      "geometry": {
+        "type": "LineString",
+        "coordinates": [[4.8333263038, 45.7800754441], [4.8333263038, 45.7749361583]]
+      },
+      "properties": {
+        "dbg_lines": "C",
+        "from": "0x55bb97da9ec0",
+        "id": "0x55bb97daa2f0",
+        "lines": [
+          {
+            "color": "f79727",
+            "id": "0x562ce2768790",
+            "label": "C"
+          }],
+        "to": "0x55bb97daa120"
+      }
+    }, 
+    {
+      "type": "Feature",
+      "geometry": {
+        "type": "LineString",
+        "coordinates": [[4.8333263038, 45.7749361583], [4.8333263038, 45.7697963988]]
+      },
+      "properties": {
+        "dbg_lines": "C",
+        "from": "0x55bb97daa120",
+        "id": "0x55bb97dadd20",
+        "lines": [
+          {
+            "color": "f79727",
+            "id": "0x562ce2768790",
+            "label": "C"
+          }],
+        "to": "0x55bb97d498e0"
+      }
+    }, 
+    {
+      "type": "Feature",
+      "geometry": {
+        "type": "LineString",
+        "coordinates": [[4.8255155943, 45.7629426494], [4.8239055899, 45.7629426494], [4.8237434039, 45.7629415552], [4.8236316951, 45.7629338961], [4.8235610532, 45.7629131069], [4.8235220675, 45.7628726228], [4.8235053279, 45.7628058785], [4.8235014236, 45.7627063091], [4.8235013480, 45.7626606380], [4.8235013480, 45.7601894594]]
+      },
+      "properties": {
+        "dbg_lines": "A",
+        "from": "0x55bb97daac80",
+        "id": "0x55bb97dab2f0",
+        "lines": [
+          {
+            "color": "e8308a",
+            "id": "0x562ce2767ca0",
+            "label": "A"
+          }],
+        "to": "0x55bb97dab180"
+      }
+    }, 
+    {
+      "type": "Feature",
+      "geometry": {
+        "type": "LineString",
+        "coordinates": [[4.8235013480, 45.7601894594], [4.8235013480, 45.7560880579]]
+      },
+      "properties": {
+        "dbg_lines": "A",
+        "from": "0x55bb97dab180",
+        "id": "0x55bb97dab3c0",
+        "lines": [
+          {
+            "color": "e8308a",
+            "id": "0x562ce2767ca0",
+            "label": "A"
+          }],
+        "to": "0x55bb97d11ac0"
+      }
+    }, 
+    {
+      "type": "Feature",
+      "geometry": {
+        "type": "LineString",
+        "coordinates": [[4.8431512595, 45.7578017847], [4.8431512595, 45.7560880579]]
+      },
+      "properties": {
+        "dbg_lines": "B",
+        "from": "0x55bb97dab4e0",
+        "id": "0x55bb97dab7b0",
+        "lines": [
+          {
+            "color": "0077c0",
+            "id": "0x562ce2768000",
+            "label": "B"
+          }],
+        "to": "0x55bb97d1b550"
+      }
+    }, 
+    {
+      "type": "Feature",
+      "geometry": {
+        "type": "LineString",
+        "coordinates": [[4.8235543138, 45.7492691741], [4.8235220675, 45.7493026681], [4.8235053279, 45.7493694285], [4.8235014236, 45.7494690217], [4.8235013480, 45.7495147036], [4.8235013480, 45.7560880579]]
+      },
+      "properties": {
+        "dbg_lines": "A",
+        "from": "0x55bb97dab900",
+        "id": "0x55bb97da3350",
+        "lines": [
+          {
+            "color": "e8308a",
+            "id": "0x562ce2767ca0",
+            "label": "A"
+          }],
+        "to": "0x55bb97d11ac0"
+      }
+    }, 
+    {
+      "type": "Feature",
+      "geometry": {
+        "type": "LineString",
+        "coordinates": [[4.8562512005, 45.7629426494], [4.8693511415, 45.7629426494]]
+      },
+      "properties": {
+        "dbg_lines": "A",
+        "from": "0x55bb97daba70",
+        "id": "0x55bb97dabea0",
+        "lines": [
+          {
+            "color": "e8308a",
+            "id": "0x562ce2767ca0",
+            "label": "A"
+          }],
+        "to": "0x55bb97dabcd0"
+      }
+    }, 
+    {
+      "type": "Feature",
+      "geometry": {
+        "type": "LineString",
+        "coordinates": [[4.8693511415, 45.7629426494], [4.8824510824, 45.7629426494]]
+      },
+      "properties": {
+        "dbg_lines": "A",
+        "from": "0x55bb97dabcd0",
+        "id": "0x55bb97dac3b0",
+        "lines": [
+          {
+            "color": "e8308a",
+            "id": "0x562ce2767ca0",
+            "label": "A"
+          }],
+        "to": "0x55bb97dac1e0"
+      }
+    }, 
+    {
+      "type": "Feature",
+      "geometry": {
+        "type": "LineString",
+        "coordinates": [[4.8824510824, 45.7629426494], [4.8955510234, 45.7629426494]]
+      },
+      "properties": {
+        "dbg_lines": "A",
+        "from": "0x55bb97dac1e0",
+        "id": "0x55bb97dac680",
+        "lines": [
+          {
+            "color": "e8308a",
+            "id": "0x562ce2767ca0",
+            "label": "A"
+          }],
+        "to": "0x55bb97dac4b0"
+      }
+    }, 
+    {
+      "type": "Feature",
+      "geometry": {
+        "type": "LineString",
+        "coordinates": [[4.8955510234, 45.7629426494], [4.9086509644, 45.7629426494]]
+      },
+      "properties": {
+        "dbg_lines": "A",
+        "from": "0x55bb97dac4b0",
+        "id": "0x55bb97dac920",
+        "lines": [
+          {
+            "color": "e8308a",
+            "id": "0x562ce2767ca0",
+            "label": "A"
+          }],
+        "to": "0x55bb97dac750"
+      }
+    }, 
+    {
+      "type": "Feature",
+      "geometry": {
+        "type": "LineString",
+        "coordinates": [[4.9086509644, 45.7629426494], [4.9217509054, 45.7629426494]]
+      },
+      "properties": {
+        "dbg_lines": "A",
+        "from": "0x55bb97dac750",
+        "id": "0x55bb97dac9b0",
+        "lines": [
+          {
+            "color": "e8308a",
+            "id": "0x562ce2767ca0",
+            "label": "A"
+          }],
+        "to": "0x55bb97d3ec20"
+      }
+    }, 
+    {
+      "type": "Feature",
+      "geometry": {
+        "type": "LineString",
+        "coordinates": [[4.8431512595, 45.7612290805], [4.8431512595, 45.7595154589]]
+      },
+      "properties": {
+        "dbg_lines": "B",
+        "from": "0x55bb97daca40",
+        "id": "0x55bb97dacdc0",
+        "lines": [
+          {
+            "color": "0077c0",
+            "id": "0x562ce2768000",
+            "label": "B"
+          }],
+        "to": "0x55bb97dacc20"
+      }
+    }, 
+    {
+      "type": "Feature",
+      "geometry": {
+        "type": "LineString",
+        "coordinates": [[4.8431512595, 45.7595154589], [4.8431512595, 45.7578017847]]
+      },
+      "properties": {
+        "dbg_lines": "B",
+        "from": "0x55bb97dacc20",
+        "id": "0x55bb97dab680",
+        "lines": [
+          {
+            "color": "0077c0",
+            "id": "0x562ce2768000",
+            "label": "B"
+          }],
+        "to": "0x55bb97dab4e0"
+      }
+    }, 
+    {
+      "type": "Feature",
+      "geometry": {
+        "type": "LineString",
+        "coordinates": [[4.8333263038, 45.7492326243], [4.8239055899, 45.7492326243], [4.8237434039, 45.7492337187], [4.8236316951, 45.7492413798], [4.8235610532, 45.7492621740], [4.8235543138, 45.7492691741]]
+      },
+      "properties": {
+        "dbg_lines": "A",
+        "from": "0x55bb97dad2e0",
+        "id": "0x55bb97dafe10",
+        "lines": [
+          {
+            "color": "e8308a",
+            "id": "0x562ce2767ca0",
+            "label": "A"
+          }],
+        "to": "0x55bb97dab900"
+      }
+    }, 
+    {
+      "type": "Feature",
+      "geometry": {
+        "type": "LineString",
+        "coordinates": [[4.8136763923, 45.7080823386], [4.8277003159, 45.7080823386]]
+      },
+      "properties": {
+        "dbg_lines": "B",
+        "from": "0x55bb97dad420",
+        "id": "0x55bb97da32c0",
+        "lines": [
+          {
+            "color": "0077c0",
+            "id": "0x562ce2768000",
+            "label": "B"
+          }],
+        "to": "0x55bb97da3100"
+      }
+    }, 
+    {
+      "type": "Feature",
+      "geometry": {
+        "type": "LineString",
+        "coordinates": [[4.8136763923, 45.7766493062], [4.8136763923, 45.7698107145]]
+      },
+      "properties": {
+        "dbg_lines": "D",
+        "from": "0x55bb97dade20",
+        "id": "0x55bb97d8d5a0",
+        "lines": [
+          {
+            "color": "009e3d",
+            "id": "0x562ce276aec0",
+            "label": "D"
+          }],
+        "to": "0x55bb97da33e0"
+      }
+    }, 
+    {
+      "type": "Feature",
+      "geometry": {
+        "type": "LineString",
+        "coordinates": [[4.8566503122, 45.7560880579], [4.8701493648, 45.7560880579]]
+      },
+      "properties": {
+        "dbg_lines": "D",
+        "from": "0x55bb97dae050",
+        "id": "0x55bb97d3f0c0",
+        "lines": [
+          {
+            "color": "009e3d",
+            "id": "0x562ce276aec0",
+            "label": "D"
+          }],
+        "to": "0x55bb97d295a0"
+      }
+    }, 
+    {
+      "type": "Feature",
+      "geometry": {
+        "type": "LineString",
+        "coordinates": [[4.8824510824, 45.7269323228], [4.8824510824, 45.7175081255]]
+      },
+      "properties": {
+        "dbg_lines": "D",
+        "from": "0x55bb97daf8a0",
+        "id": "0x55bb97d8fe00",
+        "lines": [
+          {
+            "color": "009e3d",
+            "id": "0x562ce276aec0",
+            "label": "D"
+          }],
+        "to": "0x55bb97da9bb0"
+      }
+    }]
+}

@@ -4,7 +4,7 @@ import { MapContainer, TileLayer, Polyline, CircleMarker, Tooltip, Marker } from
 import 'leaflet/dist/leaflet.css';
 import L from 'leaflet';
 import type { UserProfile, NetworkData, Link } from '../types';
-import rawData from '../lyon_skeleton.json';
+import rawData from '../data/lyon_metro.json';
 
 // Correction d'un bug connu avec les icônes par défaut de Leaflet dans React
 import icon from 'leaflet/dist/images/marker-icon.png';

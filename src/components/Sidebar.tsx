@@ -1,6 +1,60 @@
+import { useState } from "react";
 import type { UserProfile } from "../types";
 
+const stationsList = [
+    { "id": "ampere", "name": "Ampère - V.Hugo" },
+    { "id": "bellecour", "name": "Bellecour" },
+    { "id": "brotteaux", "name": "Brotteaux" },
+    { "id": "charpennes", "name": "Charpennes" },
+    { "id": "cordeliers", "name": "Cordeliers" },
+    { "id": "croix_paquet", "name": "Croix-Paquet" },
+    { "id": "croix_rousse", "name": "Croix-Rousse" },
+    { "id": "cuire", "name": "Cuire" },
+    { "id": "cusset", "name": "Cusset" },
+    { "id": "debourg", "name": "Debourg" },
+    { "id": "flachet", "name": "Flachet" },
+    { "id": "foch", "name": "Foch" },
+    { "id": "garibaldi", "name": "Garibaldi" },
+    { "id": "gare_oullins", "name": "Gare d'Oullins" },
+    { "id": "gare_vaise", "name": "Gare de Vaise" },
+    { "id": "gare_venissieux", "name": "Gare de Vénissieux" },
+    { "id": "gorge_loup", "name": "Gorge de Loup" },
+    { "id": "grange_blanche", "name": "Grange Blanche" },
+    { "id": "gratte_ciel", "name": "Gratte-Ciel" },
+    { "id": "guichard", "name": "Place Guichard" },
+    { "id": "guillotiere", "name": "Guillotière" },
+    { "id": "henon", "name": "Hénon" },
+    { "id": "hotel_de_ville", "name": "Hôtel de Ville" },
+    { "id": "jean_jaures", "name": "Place Jean Jaurès" },
+    { "id": "jean_mace", "name": "Jean Macé" },
+    { "id": "la_soie", "name": "Vaulx-en-Velin La Soie" },
+    { "id": "laennec", "name": "Laennec" },
+    { "id": "massena", "name": "Masséna" },
+    { "id": "mermoz", "name": "Mermoz-Pinel" },
+    { "id": "monplaisir", "name": "Monplaisir - Lumière" },
+    { "id": "parilly", "name": "Parilly" },
+    { "id": "part_dieu", "name": "Part-Dieu" },
+    { "id": "perrache", "name": "Perrache" },
+    { "id": "republique", "name": "République" },
+    { "id": "sans_souci", "name": "Sans Souci" },
+    { "id": "saxe_gambetta", "name": "Saxe-Gambetta" },
+    { "id": "stade_gerland", "name": "Stade de Gerland" },
+    { "id": "valmy", "name": "Valmy" },
+    { "id": "vieux_lyon", "name": "Vieux Lyon" }
+]
+
 export default function Sidebar({ userProfile, handleChange, handleDownload }: { userProfile: UserProfile; handleChange: (e: React.ChangeEvent<HTMLSelectElement | HTMLInputElement>) => void; handleDownload: () => void }) {
+    const [searchDomicile, setSearchDomicile] = useState("");
+    const [searchTravail, setSearchTravail] = useState("");
+
+    const filteredStationsDomicile = stationsList.filter(station => 
+        station.name.toLowerCase().includes(searchDomicile.toLowerCase())
+    );
+
+    const filteredStationsTravail = stationsList.filter(station => 
+        station.name.toLowerCase().includes(searchTravail.toLowerCase())
+    );
+
     return (
       <div style={{ width: '320px', padding: '20px', background: '#f8f9fa', height: '100vh', boxSizing: 'border-box' }}>
         <h2 style={{color: '#333'}}>Mon Profil TCL</h2>
@@ -16,7 +70,7 @@ export default function Sidebar({ userProfile, handleChange, handleDownload }: {
         <div style={{marginBottom: '15px'}}>
           <label style={{display:'block', marginBottom:'5px', fontWeight:'bold'}}>Géométrie</label>
           <select name="geometry" onChange={handleChange} value={userProfile.geometry} style={{width:'100%', padding:'8px'}}>
-            <option value="topographique">Octilinéaire (Standard)</option>
+            <option value="octilineaire">Octilinéaire (Standard)</option>
             <option value="curviligne">Curviligne (Organique)</option>
             <option value="rectiligne">Rectiligne (Circuit / 8-bit)</option>
           </select>
@@ -24,11 +78,33 @@ export default function Sidebar({ userProfile, handleChange, handleDownload }: {
 
         <div style={{marginBottom: '15px'}}>
             <label style={{display:'block', marginBottom:'5px', fontWeight:'bold'}}>Domicile</label>
+            <input 
+                type="text" 
+                placeholder="🔍 Rechercher une station..." 
+                value={searchDomicile}
+                onChange={(e) => setSearchDomicile(e.target.value)}
+                style={{width:'100%', padding:'8px', marginBottom:'5px', boxSizing:'border-box'}}
+            />
             <select name="domicile" onChange={handleChange} value={userProfile.domicile} style={{width:'100%', padding:'8px'}}>
-                <option value="vieux_lyon">Vieux Lyon</option>
-                <option value="bellecour">Bellecour</option>
-                <option value="croix_rousse">Croix-Rousse</option>
-                <option value="cuire">Cuire</option>
+                {filteredStationsDomicile.map(station => (
+                    <option key={station.id} value={station.id}>{station.name}</option>
+                ))}
+            </select>
+        </div>
+
+        <div style={{marginBottom: '15px'}}>
+            <label style={{display:'block', marginBottom:'5px', fontWeight:'bold'}}>Travail</label>
+            <input 
+                type="text" 
+                placeholder="🔍 Rechercher une station..." 
+                value={searchTravail}
+                onChange={(e) => setSearchTravail(e.target.value)}
+                style={{width:'100%', padding:'8px', marginBottom:'5px', boxSizing:'border-box'}}
+            />
+            <select name="travail" onChange={handleChange} value={userProfile.travail} style={{width:'100%', padding:'8px'}}>
+                {filteredStationsTravail.map(station => (
+                    <option key={station.id} value={station.id}>{station.name}</option>
+                ))}
             </select>
         </div>
 

@@ -1,6 +1,6 @@
 import React, { useEffect, useRef } from 'react';
 import * as d3 from 'd3';
-import rawData from '../lyon_skeleton.json';
+import rawData from '../data/lyon_metro.json';
 import type { UserProfile, NetworkData, Station, Link } from '../types';
 import { findShortestPath } from '../pathfinding';
 import { forceOctilinear } from '../utils';
