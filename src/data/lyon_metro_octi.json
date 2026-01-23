@@ -10,7 +10,7 @@
       "properties": {
         "deg": "2",
         "deg_in": "2",
-        "deg_out": "2",
+        "deg_out": "2", 
         "id": "0x560810e77220",
         "station_id": "46035",
         "station_label": "Gare d'Oullins"
@@ -43,7 +43,7 @@
         "deg_out": "2",
         "id": "0x560810e9dd90",
         "station_id": "46049",
-        "station_label": "Amp�re - Victor Hugo"
+        "station_label": "Ampère - Victor Hugo"
       }
     }, 
     {
@@ -88,7 +88,7 @@
         "deg_out": "2",
         "id": "0x560810ea2c80",
         "station_id": "30156",
-        "station_label": "H�tel de Ville L. Pradel"
+        "station_label": "Hôtel de Ville L. Pradel"
       }
     }, 
     {
@@ -148,7 +148,7 @@
         "deg_out": "2",
         "id": "0x560810ec1fc0",
         "station_id": "46056",
-        "station_label": "R�publique Villeurbanne"
+        "station_label": "République Villeurbanne"
       }
     }, 
     {
@@ -193,7 +193,7 @@
         "deg_out": "2",
         "id": "0x560810ec4e40",
         "station_id": "42741",
-        "station_label": "Mass�na"
+        "station_label": "Masséna"
       }
     }, 
     {
@@ -208,7 +208,7 @@
         "deg_out": "2",
         "id": "0x560810ec7370",
         "station_id": "46029",
-        "station_label": "Jean Mac�"
+        "station_label": "Jean Macé"
       }
     }, 
     {
@@ -223,7 +223,7 @@
         "deg_out": "2",
         "id": "0x560810ecc1d0",
         "station_id": "46030",
-        "station_label": "Place Jean Jaur�s"
+        "station_label": "Place Jean Jaurès"
       }
     }, 
     {
@@ -238,7 +238,7 @@
         "deg_out": "1",
         "id": "0x560810eccbc0",
         "station_id": "48138",
-        "station_label": "St-Genis-Laval H�p. Sud"
+        "station_label": "St-Genis-Laval Hôp. Sud"
       }
     }, 
     {
@@ -328,7 +328,7 @@
         "deg_out": "1",
         "id": "0x560810f61880",
         "station_id": "30447",
-        "station_label": "Gare de V�nissieux"
+        "station_label": "Gare de Vénissieux"
       }
     }, 
     {
@@ -358,7 +358,7 @@
         "deg_out": "1",
         "id": "0x560810f7b050",
         "station_id": "30156",
-        "station_label": "H�tel de Ville L. Pradel"
+        "station_label": "Hôtel de Ville L. Pradel"
       }
     }, 
     {
@@ -523,7 +523,7 @@
         "deg_out": "2",
         "id": "0x560810fe86c0",
         "station_id": "30158",
-        "station_label": "H�non"
+        "station_label": "Hénon"
       }
     }, 
     {
@@ -583,7 +583,7 @@
         "deg_out": "2",
         "id": "0x560810ff0eb0",
         "station_id": "30192",
-        "station_label": "Monplaisir Lumi?�re"
+        "station_label": "Monplaisir Lumière"
       }
     }, 
     {
@@ -643,7 +643,7 @@
         "deg_out": "2",
         "id": "0x560810ff7b70",
         "station_id": "30199",
-        "station_label": "Guilloti�re Gabriel P�ri"
+        "station_label": "Guillotière Gabriel Péri"
       }
     }, 
     {

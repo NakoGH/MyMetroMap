@@ -103,7 +103,7 @@
         "deg_out": "1",
         "id": "0x55bb97d498e0",
         "station_id": "30156",
-        "station_label": "H├┤tel de Ville L. Pradel"
+        "station_label": "Hôtel de Ville L. Pradel"
       }
     }, 
     {
@@ -238,7 +238,7 @@
         "deg_out": "2",
         "id": "0x55bb97da4480",
         "station_id": "46030",
-        "station_label": "Place Jean Jaur├¿s"
+        "station_label": "Place Jean Jaurès"
       }
     }, 
     {
@@ -253,7 +253,7 @@
         "deg_out": "2",
         "id": "0x55bb97da4760",
         "station_id": "46029",
-        "station_label": "Jean Mac├®"
+        "station_label": "Jean Macé"
       }
     }, 
     {
@@ -268,7 +268,7 @@
         "deg_out": "2",
         "id": "0x55bb97da81a0",
         "station_id": "30192",
-        "station_label": "Monplaisir Lumi├¿re"
+        "station_label": "Monplaisir Lumière"
       }
     }, 
     {
@@ -313,7 +313,7 @@
         "deg_out": "2",
         "id": "0x55bb97da9400",
         "station_id": "42741",
-        "station_label": "Mass├®na"
+        "station_label": "Masséna"
       }
     }, 
     {
@@ -328,7 +328,7 @@
         "deg_out": "2",
         "id": "0x55bb97da95a0",
         "station_id": "30199",
-        "station_label": "Guilloti├¿re Gabriel P├®ri"
+        "station_label": "Guillotière Gabriel Péri"
       }
     }, 
     {
@@ -373,7 +373,7 @@
         "deg_out": "2",
         "id": "0x55bb97da9d50",
         "station_id": "30158",
-        "station_label": "H├®non"
+        "station_label": "Hénon"
       }
     }, 
     {
@@ -418,7 +418,7 @@
         "deg_out": "2",
         "id": "0x55bb97daac80",
         "station_id": "30156",
-        "station_label": "H├┤tel de Ville L. Pradel"
+        "station_label": "Hôtel de Ville L. Pradel"
       }
     }, 
     {
@@ -463,7 +463,7 @@
         "deg_out": "2",
         "id": "0x55bb97dab900",
         "station_id": "46049",
-        "station_label": "Amp├¿re - Victor Hugo"
+        "station_label": "Ampère - Victor Hugo"
       }
     }, 
     {
@@ -478,7 +478,7 @@
         "deg_out": "2",
         "id": "0x55bb97daba70",
         "station_id": "46056",
-        "station_label": "R├®publique Villeurbanne"
+        "station_label": "République Villeurbanne"
       }
     }, 
     {
@@ -598,7 +598,7 @@
         "deg_out": "1",
         "id": "0x55bb97dad420",
         "station_id": "48138",
-        "station_label": "St-Genis-Laval H├┤p. Sud"
+        "station_label": "St-Genis-Laval Hôp. Sud"
       }
     }, 
     {
