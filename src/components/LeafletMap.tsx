@@ -35,18 +35,45 @@ const LeafletMap: React.FC<LeafletMapProps> = ({ userProfile, pathStations }) =>
     return sIndex !== -1 && tIndex !== -1 && Math.abs(sIndex - tIndex) === 1;
   };
 
+  // Configuration des fonds de carte
+  const getBasemapConfig = () => {
+    switch (userProfile.basemap) {
+      case 'osm':
+        return {
+          url: 'https://{s}.tile.openstreetmap.org/{z}/{x}/{y}.png',
+          attribution: '&copy; <a href="https://www.openstreetmap.org/copyright">OpenStreetMap</a>'
+        };
+      case 'cartodb-dark':
+        return {
+          url: 'https://{s}.basemaps.cartocdn.com/dark_all/{z}/{x}/{y}{r}.png',
+          attribution: '&copy; <a href="https://www.openstreetmap.org/copyright">OpenStreetMap</a> &copy; <a href="https://carto.com/">CARTO</a>'
+        };
+      case 'satellite':
+        return {
+          url: 'https://server.arcgisonline.com/ArcGIS/rest/services/World_Imagery/MapServer/tile/{z}/{y}/{x}',
+          attribution: '&copy; <a href="https://www.esri.com/">Esri</a>'
+        };
+      case 'cartodb-light':
+      default:
+        return {
+          url: 'https://{s}.basemaps.cartocdn.com/light_all/{z}/{x}/{y}{r}.png',
+          attribution: '&copy; <a href="https://www.openstreetmap.org/copyright">OpenStreetMap</a> &copy; <a href="https://carto.com/">CARTO</a>'
+        };
+    }
+  };
+
+  const basemapConfig = getBasemapConfig();
+
   return (
     <MapContainer 
       center={[45.7565, 4.8325]} // Centre sur Lyon (Bellecour)
       zoom={13} 
       style={{ height: "100%", width: "100%", borderRadius: '8px' }}
     >
-      {/* 1. LE FOND DE CARTE (OSM) */}
+      {/* 1. LE FOND DE CARTE */}
       <TileLayer
-        attribution='&copy; <a href="https://www.openstreetmap.org/copyright">OSM</a>'
-        // url="https://{s}.tile.openstreetmap.org/{z}/{x}/{y}.png"
-        // version "CartoDB Positron" pour un fond gris clair
-        url="https://{s}.basemaps.cartocdn.com/light_all/{z}/{x}/{y}{r}.png"
+        attribution={basemapConfig.attribution}
+        url={basemapConfig.url}
       />
 
       {/* 2. LES LIGNES */}
@@ -66,7 +93,9 @@ const LeafletMap: React.FC<LeafletMapProps> = ({ userProfile, pathStations }) =>
               [target.coords.geo.lat, target.coords.geo.lon]
             ]}
             pathOptions={{
-              color: active ? (userProfile.lineColor || link.color) : '#999',
+              color: active 
+                ? (userProfile.colorMode === 'custom' ? userProfile.lineColor : link.color) 
+                : '#999',
               weight: active ? 6 : 3,
               opacity: active ? 1 : 0.4
             }}

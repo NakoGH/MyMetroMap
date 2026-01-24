@@ -1,62 +1,66 @@
 import React, { useEffect, useRef } from 'react';
 import * as d3 from 'd3';
 import type { UserProfile } from '../types';
+import { isLinkInPath } from '../utils';
 // import metroData from '../data/lyon_metro.json';
 
-// Mapping des IDs vers les noms de stations
+// Mapping des IDs vers les noms de stations (tels qu'ils apparaissent dans les GeoJSON)
 const stationIdToName: Record<string, string> = {
-  "ampere": "Ampère - V.Hugo",
+  "ampere": "Ampère - Victor Hugo",
   "bellecour": "Bellecour",
   "brotteaux": "Brotteaux",
-  "charpennes": "Charpennes",
+  "charpennes": "Charpennes Charles Hernu",
   "cordeliers": "Cordeliers",
   "croix_paquet": "Croix-Paquet",
   "croix_rousse": "Croix-Rousse",
   "cuire": "Cuire",
   "cusset": "Cusset",
   "debourg": "Debourg",
-  "flachet": "Flachet",
+  "flachet": "Flachet - Alain Gilles",
   "foch": "Foch",
   "garibaldi": "Garibaldi",
   "gare_oullins": "Gare d'Oullins",
-  "gare_vaise": "Gare de Vaise",
+  "gare_vaise": "Gare de Vaise-G.Collomb",
   "gare_venissieux": "Gare de Vénissieux",
   "gorge_loup": "Gorge de Loup",
   "grange_blanche": "Grange Blanche",
-  "gratte_ciel": "Gratte-Ciel",
+  "gratte_ciel": "Gratte Ciel",
   "guichard": "Place Guichard",
-  "guillotiere": "Guillotière",
+  "guillotiere": "Guillotière Gabriel Péri",
   "henon": "Hénon",
-  "hotel_de_ville": "Hôtel de Ville",
+  "hotel_de_ville": "Hôtel de Ville L. Pradel",
   "jean_jaures": "Place Jean Jaurès",
   "jean_mace": "Jean Macé",
   "la_soie": "Vaulx-en-Velin La Soie",
   "laennec": "Laennec",
+  "laurent_bonnevay": "Laurent Bonnevay",
   "massena": "Masséna",
-  "mermoz": "Mermoz-Pinel",
-  "monplaisir": "Monplaisir - Lumière",
+  "mermoz": "Mermoz - Pinel",
+  "monplaisir": "Monplaisir Lumière",
+  "oullins_centre": "Oullins Centre",
   "parilly": "Parilly",
-  "part_dieu": "Part-Dieu",
+  "part_dieu": "Gare Part-Dieu V.Merle",
   "perrache": "Perrache",
-  "republique": "République",
+  "republique": "République Villeurbanne",
   "sans_souci": "Sans Souci",
-  "saxe_gambetta": "Saxe-Gambetta",
-  "stade_gerland": "Stade de Gerland",
+  "saxe_gambetta": "Saxe - Gambetta",
+  "st_genis_laval": "St-Genis-Laval Hôp. Sud",
+  "stade_gerland": "Stade de Gerland Le LOU",
   "valmy": "Valmy",
-  "vieux_lyon": "Vieux Lyon"
+  "vieux_lyon": "Vieux Lyon Cat. St-Jean"
 };
 
 // Classification manuelle des stations par niveau de zoom
 const stationLevels: Record<string, number> = {
   // Niveau 1: Hubs majeurs - toujours visibles
   "Bellecour": 1,
-  "Part-Dieu": 1,
-  "Charpennes": 1,
-  "Saxe-Gambetta": 1,
-  "Hôtel de Ville": 1,
+  "Gare Part-Dieu V.Merle": 1,
+  "Charpennes Charles Hernu": 1,
+  "Saxe - Gambetta": 1,
+  "Hôtel de Ville L. Pradel": 1,
   "Perrache": 1,
-  "Guillotière": 1,
-  "Vieux Lyon": 1,
+  "Guillotière Gabriel Péri": 1,
+  "Vieux Lyon Cat. St-Jean": 1,
   
   // Niveau 2: Stations importantes - visibles à partir de X zoom
   "Cordeliers": 2,
@@ -65,31 +69,34 @@ const stationLevels: Record<string, number> = {
   "Place Guichard": 2,
   "Garibaldi": 2,
   "Sans Souci": 2,
-  "Monplaisir - Lumière": 2,
+  "Monplaisir Lumière": 2,
   "Grange Blanche": 2,
   "Laennec": 2,
-  "Mermoz-Pinel": 2,
+  "Mermoz - Pinel": 2,
   "Parilly": 2,
   "Gare de Vénissieux": 2,
   "Debourg": 2,
-  "Stade de Gerland": 2,
+  "Stade de Gerland Le LOU": 2,
   "Gare d'Oullins": 2,
   "Place Jean Jaurès": 2,
   "Brotteaux": 2,
   "Masséna": 2,
-  "République": 2,
-  "Gratte-Ciel": 2,
-  "Flachet": 2,
+  "République Villeurbanne": 2,
+  "Gratte Ciel": 2,
+  "Flachet - Alain Gilles": 2,
   "Cusset": 2,
   "Vaulx-en-Velin La Soie": 2,
+  "Laurent Bonnevay": 2,
+  "Oullins Centre": 3,
+  "St-Genis-Laval Hôp. Sud": 3,
   
   // Niveau 3: Stations secondaires - visibles à partir de Y zoom
-  "Ampère - V.Hugo": 3,
+  "Ampère - Victor Hugo": 3,
   "Croix-Paquet": 3,
   "Croix-Rousse": 3,
   "Hénon": 3,
   "Cuire": 3,
-  "Gare de Vaise": 3,
+  "Gare de Vaise-G.Collomb": 3,
   "Gorge de Loup": 3,
   "Valmy": 3,
 };
@@ -102,10 +109,16 @@ const getStationLevel = (stationName: string): number => {
 interface StaticMapProps {
   userProfile: UserProfile;
   geoJsonData: any; // Les données GeoJSON passées par le parent
+  pathStations: string[]; // Le chemin calculé (IDs des stations)
 }
 
-const StaticMap: React.FC<StaticMapProps> = ({ userProfile, geoJsonData }) => {
+const StaticMap: React.FC<StaticMapProps> = ({ userProfile, geoJsonData, pathStations }) => {
   const svgRef = useRef<SVGSVGElement>(null);
+
+  // Mapping inverse : nom de station -> ID
+  const stationNameToId: Record<string, string> = Object.fromEntries(
+    Object.entries(stationIdToName).map(([id, name]) => [name, id])
+  );
 
   useEffect(() => {
     if (!svgRef.current) return;
@@ -172,13 +185,31 @@ const StaticMap: React.FC<StaticMapProps> = ({ userProfile, geoJsonData }) => {
       .append("path")
       .attr("d", (d: any) => pathGenerator(d)) // D3 GeoPath fait tout le travail de dessin !
       .attr("fill", "none")
-      // Ton JSON contient la couleur dans properties.lines[0].color
-      // Attention : la couleur est souvent sans '#', ex: "0077c0". On ajoute le #.
+      // Vérifier si la ligne fait partie du chemin
       .attr("stroke", (d: any) => {
-          const colorCode = d.properties.lines?.[0]?.color;
-          return colorCode ? `#${colorCode}` : "#999";
+          const linkIsInPath = isLinkInPath(d, pathStations, stations, stationNameToId);
+          
+          if (linkIsInPath) {
+            // Ligne active : utiliser la couleur selon le mode choisi
+            const colorCode = d.properties.lines?.[0]?.color;
+            if (userProfile.colorMode === 'custom') {
+              return userProfile.lineColor;
+            } else {
+              return colorCode ? `#${colorCode}` : "#999";
+            }
+          } else {
+            // Ligne inactive : gris
+            return "#999";
+          }
       })
-      .attr("stroke-width", 6)
+      .attr("stroke-width", (d: any) => {
+          const linkIsInPath = isLinkInPath(d, pathStations, stations, stationNameToId);
+          return linkIsInPath ? 6 : 3;
+      })
+      .attr("opacity", (d: any) => {
+          const linkIsInPath = isLinkInPath(d, pathStations, stations, stationNameToId);
+          return linkIsInPath ? 1 : 0.4;
+      })
       .attr("stroke-linecap", "round")
       .attr("stroke-linejoin", "round");
 
@@ -249,7 +280,7 @@ const StaticMap: React.FC<StaticMapProps> = ({ userProfile, geoJsonData }) => {
         .attr("font-size", "18px");
     }
 
-}, [userProfile, geoJsonData]); // On recharge si les données changent
+}, [userProfile, geoJsonData, pathStations]); // On recharge si les données changent
 
   return (
     <div style={{ width: '100%', height: '100%', background: '#f9f9f9' }}>

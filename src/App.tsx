@@ -22,10 +22,10 @@ const App: React.FC = () => {
     profession: 'etudiant',
     domicile: 'vieux_lyon',
     travail: 'cordeliers',
-    mapType: 'geographique',
+    mapType: 'schematisee',
     geometry: 'octilineaire',
-    lineColor: '#e60042',
-    modeAffichage: 'mobile'
+    lineColor: '#e60042',    colorMode: 'custom',    modeAffichage: 'mobile',
+    basemap: 'cartodb-light'
   });
 
 
@@ -88,7 +88,11 @@ const handleDownload = useCallback(() => {
           />
         ) : (
           // --- MODE D3 (Schématique / Artistique) ---
-          <StaticMap userProfile={userProfile} geoJsonData={getActiveData()}/>
+          <StaticMap 
+            userProfile={userProfile} 
+            geoJsonData={getActiveData()}
+            pathStations={findShortestPath(userProfile.domicile, userProfile.travail, rawData.links as any)}
+          />
         )}
 
       </div>

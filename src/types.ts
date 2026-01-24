@@ -41,5 +41,7 @@ export interface UserProfile {
   mapType: 'schematisee' | 'geographique';
   geometry: 'droites' | 'curviligne' | 'topographique' | 'rectiligne' | 'octilineaire';
   lineColor: string;
+  colorMode: 'custom' | 'original'; // Mode couleur : personnalisée ou originale des lignes
   modeAffichage: 'mobile' | 'print';
+  basemap?: 'osm' | 'cartodb-light' | 'cartodb-dark' | 'satellite';
 }

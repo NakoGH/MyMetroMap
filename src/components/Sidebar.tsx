@@ -29,15 +29,18 @@ const stationsList = [
     { "id": "jean_mace", "name": "Jean Macé" },
     { "id": "la_soie", "name": "Vaulx-en-Velin La Soie" },
     { "id": "laennec", "name": "Laennec" },
+    { "id": "laurent_bonnevay", "name": "Laurent Bonnevay" },
     { "id": "massena", "name": "Masséna" },
     { "id": "mermoz", "name": "Mermoz-Pinel" },
     { "id": "monplaisir", "name": "Monplaisir - Lumière" },
+    { "id": "oullins_centre", "name": "Oullins Centre" },
     { "id": "parilly", "name": "Parilly" },
     { "id": "part_dieu", "name": "Part-Dieu" },
     { "id": "perrache", "name": "Perrache" },
     { "id": "republique", "name": "République" },
     { "id": "sans_souci", "name": "Sans Souci" },
     { "id": "saxe_gambetta", "name": "Saxe-Gambetta" },
+    { "id": "st_genis_laval", "name": "St-Genis-Laval Hôp. Sud" },
     { "id": "stade_gerland", "name": "Stade de Gerland" },
     { "id": "valmy", "name": "Valmy" },
     { "id": "vieux_lyon", "name": "Vieux Lyon" }
@@ -66,6 +69,18 @@ export default function Sidebar({ userProfile, handleChange, handleDownload }: {
             <option value="geographique">Géographique (Réel)</option>
           </select>
         </div>
+
+        {userProfile.mapType === 'geographique' && (
+          <div style={{marginBottom: '15px'}}>
+            <label style={{display:'block', marginBottom:'5px', fontWeight:'bold'}}>Fond de carte</label>
+            <select name="basemap" onChange={handleChange} value={userProfile.basemap || 'cartodb-light'} style={{width:'100%', padding:'8px'}}>
+              <option value="osm">OpenStreetMap</option>
+              <option value="cartodb-light">CartoDB Clair</option>
+              <option value="cartodb-dark">CartoDB Sombre</option>
+              <option value="satellite">Satellite (ESRI)</option>
+            </select>
+          </div>
+        )}
 
         <div style={{marginBottom: '15px'}}>
           <label style={{display:'block', marginBottom:'5px', fontWeight:'bold', }}>Géométrie</label>
@@ -127,9 +142,19 @@ export default function Sidebar({ userProfile, handleChange, handleDownload }: {
         <hr style={{border:'0', borderTop:'1px solid #ddd', margin:'20px 0'}}/>
 
         <div style={{marginBottom: '15px'}}>
-            <label style={{display:'block', marginBottom:'5px', fontWeight:'bold'}}>Couleur Lignes</label>
-            <input type="color" name="lineColor" onChange={handleChange} value={userProfile.lineColor} style={{width:'100%', height:'40px'}} />
+            <label style={{display:'block', marginBottom:'5px', fontWeight:'bold'}}>Mode couleur du tracé</label>
+            <select name="colorMode" onChange={handleChange} value={userProfile.colorMode} style={{width:'100%', padding:'8px'}}>
+              <option value="custom">Couleur personnalisée</option>
+              <option value="original">Couleurs originales des lignes</option>
+            </select>
         </div>
+
+        {userProfile.colorMode === 'custom' && (
+          <div style={{marginBottom: '15px'}}>
+              <label style={{display:'block', marginBottom:'5px', fontWeight:'bold'}}>Couleur personnalisée</label>
+              <input type="color" name="lineColor" onChange={handleChange} value={userProfile.lineColor} style={{width:'100%', height:'40px'}} />
+          </div>
+        )}
         <button 
           onClick={handleDownload}
           style={{
