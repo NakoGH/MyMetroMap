@@ -41,12 +41,12 @@ const LeafletMap: React.FC<LeafletMapProps> = ({ userProfile, pathStations }) =>
       zoom={13} 
       style={{ height: "100%", width: "100%", borderRadius: '8px' }}
     >
-      {/* 1. LE FOND DE CARTE (Tuiles OpenStreetMap Gratuites) */}
+      {/* 1. LE FOND DE CARTE (OSM) */}
       <TileLayer
         attribution='&copy; <a href="https://www.openstreetmap.org/copyright">OSM</a>'
-        url="https://{s}.tile.openstreetmap.org/{z}/{x}/{y}.png"
-        // Astuce : utilise une version "CartoDB Positron" pour un fond gris clair très pro :
-        // url="https://{s}.basemaps.cartocdn.com/light_all/{z}/{x}/{y}{r}.png"
+        // url="https://{s}.tile.openstreetmap.org/{z}/{x}/{y}.png"
+        // version "CartoDB Positron" pour un fond gris clair
+        url="https://{s}.basemaps.cartocdn.com/light_all/{z}/{x}/{y}{r}.png"
       />
 
       {/* 2. LES LIGNES */}
@@ -103,7 +103,7 @@ const LeafletMap: React.FC<LeafletMapProps> = ({ userProfile, pathStations }) =>
             position={[s.coords.geo.lat, s.coords.geo.lon]}
           >
              <Tooltip permanent direction="bottom">
-               {s.id === userProfile.domicile ? "Maison 🏠" : "Travail 💼"}
+               {s.id === userProfile.domicile ? "Domicile 🏠" : "Travail 💼"}
              </Tooltip>
           </Marker>
       ))}

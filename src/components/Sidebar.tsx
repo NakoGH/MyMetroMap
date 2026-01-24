@@ -57,7 +57,7 @@ export default function Sidebar({ userProfile, handleChange, handleDownload }: {
 
     return (
       <div style={{ width: '320px', padding: '20px', background: '#f8f9fa', height: '100vh', boxSizing: 'border-box' }}>
-        <h2 style={{color: '#333'}}>Mon Profil TCL</h2>
+        <h2 style={{color: '#333'}}>Mon Profil</h2>
 
         <div style={{marginBottom: '15px'}}>
           <label style={{display:'block', marginBottom:'5px', fontWeight:'bold'}}>Type de carte</label>
@@ -68,11 +68,11 @@ export default function Sidebar({ userProfile, handleChange, handleDownload }: {
         </div>
 
         <div style={{marginBottom: '15px'}}>
-          <label style={{display:'block', marginBottom:'5px', fontWeight:'bold'}}>Géométrie</label>
-          <select name="geometry" onChange={handleChange} value={userProfile.geometry} style={{width:'100%', padding:'8px'}}>
-            <option value="octilineaire">Octilinéaire (Standard)</option>
-            <option value="curviligne">Curviligne (Organique)</option>
-            <option value="rectiligne">Rectiligne (Circuit / 8-bit)</option>
+          <label style={{display:'block', marginBottom:'5px', fontWeight:'bold', }}>Géométrie</label>
+          <select name="geometry" onChange={handleChange} value={userProfile.geometry} style={{width:'100%', padding:'8px'}} disabled={userProfile.mapType === "geographique"}>
+            <option value="octilineaire">Octilinéaire</option>
+            <option value="curviligne">Curviligne</option>
+            <option value="rectiligne">Rectiligne</option>
           </select>
         </div>
 
@@ -85,7 +85,15 @@ export default function Sidebar({ userProfile, handleChange, handleDownload }: {
                 onChange={(e) => setSearchDomicile(e.target.value)}
                 style={{width:'100%', padding:'8px', marginBottom:'5px', boxSizing:'border-box'}}
             />
-            <select name="domicile" onChange={handleChange} value={userProfile.domicile} style={{width:'100%', padding:'8px'}}>
+            <select 
+                name="domicile" 
+                onChange={(e) => {
+                    handleChange(e);
+                    setSearchDomicile("");
+                }} 
+                value={userProfile.domicile} 
+                style={{width:'100%', padding:'8px'}}
+            >
                 {filteredStationsDomicile.map(station => (
                     <option key={station.id} value={station.id}>{station.name}</option>
                 ))}
@@ -101,7 +109,15 @@ export default function Sidebar({ userProfile, handleChange, handleDownload }: {
                 onChange={(e) => setSearchTravail(e.target.value)}
                 style={{width:'100%', padding:'8px', marginBottom:'5px', boxSizing:'border-box'}}
             />
-            <select name="travail" onChange={handleChange} value={userProfile.travail} style={{width:'100%', padding:'8px'}}>
+            <select 
+                name="travail" 
+                onChange={(e) => {
+                    handleChange(e);
+                    setSearchTravail("");
+                }} 
+                value={userProfile.travail} 
+                style={{width:'100%', padding:'8px'}}
+            >
                 {filteredStationsTravail.map(station => (
                     <option key={station.id} value={station.id}>{station.name}</option>
                 ))}
