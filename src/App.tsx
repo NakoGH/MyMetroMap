@@ -33,7 +33,7 @@ const App: React.FC = () => {
   const getActiveData = () => {
     switch (userProfile.geometry) {
       case 'octilineaire': return dataOcti;
-      case 'curviligne': return dataCurvi;
+      case 'concentrique': return dataCurvi;
       case 'rectiligne': return dataRecti;
       default: return dataOcti;
     }

@@ -61,7 +61,7 @@ const MapCanvas: React.FC<MapCanvasProps> = ({ userProfile }) => {
 
     // --- 2. CONFIGURATION DES COURBES ---
     let curveType: d3.CurveFactory = d3.curveLinear; // Type spécifique D3
-    if (userProfile.geometry === 'curviligne') {
+    if (userProfile.geometry === 'concentrique') {
         curveType = d3.curveCatmullRom.alpha(0.5);
     } else if (userProfile.geometry === 'topographique') {
         curveType = d3.curveStepBefore;

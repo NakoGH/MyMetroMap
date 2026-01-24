@@ -77,7 +77,7 @@ export default function Sidebar({ userProfile, handleChange, handleDownload }: {
               <option value="osm">OpenStreetMap</option>
               <option value="cartodb-light">CartoDB Clair</option>
               <option value="cartodb-dark">CartoDB Sombre</option>
-              <option value="satellite">Satellite (ESRI)</option>
+              <option value="satellite">Satellite</option>
             </select>
           </div>
         )}
@@ -86,7 +86,7 @@ export default function Sidebar({ userProfile, handleChange, handleDownload }: {
           <label style={{display:'block', marginBottom:'5px', fontWeight:'bold', }}>Géométrie</label>
           <select name="geometry" onChange={handleChange} value={userProfile.geometry} style={{width:'100%', padding:'8px'}} disabled={userProfile.mapType === "geographique"}>
             <option value="octilineaire">Octilinéaire</option>
-            <option value="curviligne">Curviligne</option>
+            <option value="concentrique">Concentrique</option>
             <option value="rectiligne">Rectiligne</option>
           </select>
         </div>

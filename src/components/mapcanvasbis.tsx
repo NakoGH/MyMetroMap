@@ -90,7 +90,7 @@ const MapCanvas: React.FC<MapCanvasProps> = ({ userProfile }) => {
         let curveType: d3.CurveFactory = d3.curveLinear; // Par défaut (Octilinéaire/Direct)
 
         switch (userProfile.geometry) {
-            case 'curviligne':
+            case 'concentrique':
                 // Lignes fluides, style "biologique" ou "rivière"
                 curveType = d3.curveCatmullRom.alpha(0.5); 
                 break;
