@@ -2,6 +2,7 @@ import React, { useEffect, useRef } from 'react';
 import * as d3 from 'd3';
 import type { UserProfile } from '../types';
 import { isLinkInPath } from '../utils';
+import fondMetro from '../assets/fond-metro.svg';
 // import metroData from '../data/lyon_metro.json';
 
 // Mapping des IDs vers les noms de stations (tels qu'ils apparaissent dans les GeoJSON)
@@ -132,6 +133,15 @@ const StaticMap: React.FC<StaticMapProps> = ({ userProfile, geoJsonData, pathSta
     // Groupe principal pour tout le contenu (zoomable)
     const g = svg.append("g");
 
+    g.append("image")
+      .attr("href", fondMetro)
+      .attr("x", 0)
+      .attr("y", 0)
+      .attr("width", width)
+      .attr("height", height)
+      .attr("preserveAspectRatio", "xMidYMid slice")
+      .style("pointer-events", "none");
+
     // Configuration du zoom
     const zoom = d3.zoom<SVGSVGElement, unknown>()
       .scaleExtent([0.5, 8]) // Zoom min 0.5x, max 8x
@@ -164,8 +174,6 @@ const StaticMap: React.FC<StaticMapProps> = ({ userProfile, geoJsonData, pathSta
     svg.call(zoom as any);
 
     // 1. CONFIGURATION DE LA PROJECTION
-    // C'est l'étape clé : on transforme Lat/Lon en X/Y pixels.
-    // .fitSize() va automatiquement centrer et zoomer le GeoJSON pour qu'il remplisse le SVG !
     const projection = d3.geoMercator()
       .fitSize([width, height], geoJsonData);
 
@@ -195,11 +203,11 @@ const StaticMap: React.FC<StaticMapProps> = ({ userProfile, geoJsonData, pathSta
             if (userProfile.colorMode === 'custom') {
               return userProfile.lineColor;
             } else {
-              return colorCode ? `#${colorCode}` : "#999";
+              return colorCode ? `#${colorCode}` : "#f9f9f9";
             }
           } else {
             // Ligne inactive : gris
-            return "#999";
+            return "#f9f9f9";
           }
       })
       .attr("stroke-width", (d: any) => {
@@ -216,8 +224,14 @@ const StaticMap: React.FC<StaticMapProps> = ({ userProfile, geoJsonData, pathSta
     // 4. DESSIN DES STATIONS (LAYER 2)
     const stationsGroup = g.append("g").attr("class", "stations-layer");
     
+    // Ne garder que les stations faisant partie du chemin
+    const filteredStations = stations.filter((d: any) => {
+      const id = stationNameToId[d.properties.station_label];
+      return id && pathStations.includes(id);
+    });
+
     const stationNodes = stationsGroup.selectAll("g")
-      .data(stations)
+      .data(filteredStations)
       .enter()
       .append("g")
       .attr("transform", (d: any) => {
@@ -283,8 +297,14 @@ const StaticMap: React.FC<StaticMapProps> = ({ userProfile, geoJsonData, pathSta
 }, [userProfile, geoJsonData, pathStations]); // On recharge si les données changent
 
   return (
-    <div style={{ width: '100%', height: '100%', background: '#f9f9f9' }}>
-        <svg ref={svgRef} width="100%" height="100%" viewBox="0 0 800 600" preserveAspectRatio="xMidYMid meet"/>
+    <div
+      style={{
+        width: '100%',
+        height: '100%',
+        backgroundColor: '#f9f9f9'
+      }}
+    >
+      <svg ref={svgRef} width="100%" height="100%" viewBox="0 0 800 600" preserveAspectRatio="xMidYMid meet" />
     </div>
   );
 };

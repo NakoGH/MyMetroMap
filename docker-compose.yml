@@ -1,0 +1,16 @@
+services:
+  my-metro-map:
+    build:
+      context: .
+      dockerfile: Dockerfile
+    container_name: my-metro-map
+    ports:
+      - "3200:80"
+    restart: unless-stopped
+    networks:
+      - caddy_net
+      
+networks:
+  caddy_net:
+    external: true
+    name: caddy_net

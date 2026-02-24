@@ -59,8 +59,8 @@ export default function Sidebar({ userProfile, handleChange, handleDownload }: {
     );
 
     return (
-      <div style={{ width: '320px', padding: '20px', background: '#f8f9fa', height: '100vh', boxSizing: 'border-box' }}>
-        <h2 style={{color: '#333'}}>Mon Profil</h2>
+      <div style={{ width: '320px', padding: '20px', background: '#f8f9fa', height: '100vh', boxSizing: 'border-box', borderRadius: '0 10px 10px 0', boxShadow: '2px 0 5px rgba(0,0,0,0.1)', overflowY: 'auto', marginLeft: '20px' }}>
+        <h1 className="text-2xl font-bold mb-5">Mon Profil</h1>
 
         <div style={{marginBottom: '15px'}}>
           <label style={{display:'block', marginBottom:'5px', fontWeight:'bold'}}>Type de carte</label>
@@ -79,6 +79,21 @@ export default function Sidebar({ userProfile, handleChange, handleDownload }: {
               <option value="cartodb-dark">CartoDB Sombre</option>
               <option value="satellite">Satellite</option>
             </select>
+          </div>
+        )}
+
+        {userProfile.mapType === 'geographique' && (
+          <div style={{marginBottom: '15px'}}>
+            <label style={{display:'flex', alignItems:'center', cursor:'pointer'}}>
+              <input 
+                type="checkbox" 
+                name="showBusLines" 
+                checked={userProfile.showBusLines || false}
+                onChange={handleChange}
+                style={{marginRight: '8px', cursor:'pointer', width: '18px', height: '18px'}}
+              />
+              <span style={{fontWeight:'bold'}}>Afficher les lignes de bus</span>
+            </label>
           </div>
         )}
 
@@ -155,6 +170,15 @@ export default function Sidebar({ userProfile, handleChange, handleDownload }: {
               <input type="color" name="lineColor" onChange={handleChange} value={userProfile.lineColor} style={{width:'100%', height:'40px'}} />
           </div>
         )}
+
+        <div>
+          <label htmlFor="">Inactive color lignes</label>
+          <select name="inactiveLineColor" id="">
+            <option value="#f9f9f9">#f9f9f9</option>
+            <option value="#e0e0e0">#e0e0e0</option>
+          </select>
+        </div>
+        
         <button 
           onClick={handleDownload}
           style={{

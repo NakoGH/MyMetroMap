@@ -1,0 +1,147 @@
+<svg
+	id="Calque_1"
+	data-name="Calque 1"
+	xmlns="http://www.w3.org/2000/svg"
+	xmlns:xlink="http://www.w3.org/1999/xlink"
+	viewBox="0 0 3594.98 3817.24"
+	width="100%"
+	height="100%"
+	preserveAspectRatio="xMidYMid meet"
+>
+	<defs>
+		<style>
+			.cls-1,
+			.cls-4,
+			.cls-5 {
+				fill: none;
+			}
+
+			.cls-2 {
+				fill: #fff;
+			}
+
+			.cls-3 {
+				clip-path: url(#clip-path);
+			}
+
+			.cls-4 {
+				stroke: #c9e6fa;
+				stroke-miterlimit: 3.86;
+				stroke-width: 57.87px;
+			}
+
+			.cls-5 {
+				stroke: #fff;
+				stroke-width: 3.53px;
+			}
+
+			.cls-6,
+			.cls-7,
+			.cls-8,
+			.cls-9 {
+				fill: #006eb8;
+			}
+
+			.cls-7,
+			.cls-8,
+			.cls-9 {
+				font-family: "TCL-Italic", "TCL Italic";
+				font-style: italic;
+				font-size: 30.61px;
+			}
+		</style>
+
+		<clipPath id="clip-path" transform="translate(0 727.88)">
+			<rect class="cls-1" width="3274.02" height="2777.95" />
+		</clipPath>
+	</defs>
+
+	<title>fond-metro</title>
+
+
+	<g class="cls-3">
+		<path
+			class="cls-4"
+			d="M3595,142.57H1709.71c-179,0-345,166.52-345,369V2165.41"
+			transform="translate(0 727.88)"
+		/>
+
+		<path
+			class="cls-4"
+			d="M1062.62,567.38c-32.67-47.91-75.13-90-114.74-126.83l-30.81-30.8a162.21,162.21,0,0,1,0-229.39l887.79-887.78"
+			transform="translate(0 727.88)"
+		/>
+
+		<path
+			class="cls-4"
+			d="M1683.3,3089.36V2626.83c0-309.76-564.73-552.59-564.73-847.17V730.74c0-60.75-23-115-56-163.36"
+			transform="translate(0 727.88)"
+		/>
+	</g>
+
+	<polygon
+		class="cls-5"
+		points="1152.55 1430.23 1157.9 1430.23 1157.9 1429.05 1153.7 1429.05 1153.7 1416.74 1152.55 1416.74 1152.55 1430.23"
+	/>
+
+	<polygon
+		class="cls-6"
+		points="2510.36 869.67 2517.77 860.85 2522.62 860.85 2515.73 867.93 2528.74 867.93 2528.74 871.33 2515.73 871.33 2522.62 878.41 2517.77 878.41 2510.36 869.67"
+	/>
+
+	<text class="cls-7" transform="translate(2537.48 880.55)">L</text>
+	<text class="cls-7" transform="translate(2550.64 880.55)">e </text>
+	<text class="cls-7" transform="translate(2574.15 880.55)">R</text>
+	<text class="cls-7" transform="translate(2592.49 880.55)">hône</text>
+
+	<polygon
+		class="cls-6"
+		points="1365.43 1752.01 1356.61 1744.6 1356.61 1739.75 1363.69 1746.64 1363.69 1733.63 1367.08 1733.63 1367.08 1746.64 1374.17 1739.75 1374.17 1744.6 1365.43 1752.01"
+	/>
+
+	<text class="cls-7" transform="translate(1353.5 1597.12) rotate(90)">L</text>
+	<text class="cls-7" transform="translate(1353.5 1610.28) rotate(90)">e </text>
+	<text class="cls-7" transform="translate(1353.5 1633.79) rotate(90)">R</text>
+	<text class="cls-7" transform="translate(1353.5 1652.13) rotate(90)">hône</text>
+
+	<polygon
+		class="cls-6"
+		points="1519.08 3040.02 1507.6 3041.01 1504.17 3037.59 1514.05 3037.45 1504.86 3028.25 1507.25 3025.85 1516.45 3035.05 1516.59 3025.17 1520.02 3028.6 1519.08 3040.02"
+	/>
+
+	<g class="cls-3">
+		<text
+			class="cls-8"
+			transform="matrix(0.71, 0.71, -0.71, 0.71, 1406.97, 2944.88)"
+		>
+			L
+		</text>
+		<text
+			class="cls-8"
+			transform="matrix(0.71, 0.71, -0.71, 0.71, 1416.28, 2954.19)"
+		>
+			e 
+		</text>
+		<text
+			class="cls-8"
+			transform="matrix(0.71, 0.71, -0.71, 0.71, 1432.9, 2970.81)"
+		>
+			R
+		</text>
+		<text
+			class="cls-8"
+			transform="matrix(0.71, 0.71, -0.71, 0.71, 1445.87, 2983.78)"
+		>
+			rhône
+		</text>
+	</g>
+
+	<polygon
+		class="cls-6"
+		points="896.64 929.22 895.65 917.74 899.08 914.31 899.22 924.19 908.41 915 910.81 917.39 901.61 926.59 911.49 926.73 908.06 930.16 896.64 929.22"
+	/>
+
+	<text class="cls-9" transform="translate(923.85 918.01) rotate(-45)">L</text>
+	<text class="cls-9" transform="translate(933.16 908.7) rotate(-45)">a Saône</text>
+
+</svg>

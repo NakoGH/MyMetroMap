@@ -6,7 +6,6 @@ import L from 'leaflet';
 import type { UserProfile, NetworkData, Link } from '../types';
 import rawData from '../data/lyon_metro.json';
 
-// Correction d'un bug connu avec les icônes par défaut de Leaflet dans React
 import icon from 'leaflet/dist/images/marker-icon.png';
 import iconShadow from 'leaflet/dist/images/marker-shadow.png';
 
@@ -23,9 +22,10 @@ const data: NetworkData = rawData as unknown as NetworkData;
 interface LeafletMapProps {
   userProfile: UserProfile;
   pathStations: string[]; // On reçoit le chemin calculé (Dijkstra) depuis le parent
+  busData?: NetworkData; // Données de bus optionnelles
 }
 
-const LeafletMap: React.FC<LeafletMapProps> = ({ userProfile, pathStations }) => {
+const LeafletMap: React.FC<LeafletMapProps> = ({ userProfile, pathStations, busData }) => {
   
   // Fonction utilitaire pour savoir si un lien est actif (même logique que D3)
   const isLinkActive = (link: Link) => {
@@ -66,7 +66,7 @@ const LeafletMap: React.FC<LeafletMapProps> = ({ userProfile, pathStations }) =>
 
   return (
     <MapContainer 
-      center={[45.7565, 4.8325]} // Centre sur Lyon (Bellecour)
+      center={[45.7565, 4.8325]} // Centre sur Lyon Bellecour)(
       zoom={13} 
       style={{ height: "100%", width: "100%", borderRadius: '8px' }}
     >
@@ -103,12 +103,38 @@ const LeafletMap: React.FC<LeafletMapProps> = ({ userProfile, pathStations }) =>
         );
       })}
 
+      {/* 2b. LES LIGNES DE BUS (si activées) */}
+      {userProfile.showBusLines && busData && busData.links.map((link, i) => {
+        const source = busData.stations.find(s => s.id === link.source);
+        const target = busData.stations.find(s => s.id === link.target);
+
+        if (!source || !target) return null;
+
+        return (
+          <Polyline
+            key={`bus-${i}`}
+            positions={[
+              [source.coords.geo.lat, source.coords.geo.lon],
+              [target.coords.geo.lat, target.coords.geo.lon]
+            ]}
+            pathOptions={{
+              color: link.color || '#778186',
+              weight: 2,
+              opacity: 0.6,
+              dashArray: '5, 5' // Lignes en pointillés pour différencier des lignes de métro
+            }}
+          />
+        );
+      })}
+
       {/* 3. LES STATIONS */}
-      {data.stations.map((station) => (
+      {data.stations
+        .filter(s => pathStations.includes(s.id))
+        .map((station) => (
         <CircleMarker
           key={station.id}
           center={[station.coords.geo.lat, station.coords.geo.lon]}
-          radius={station.importance === 1 ? 6 : 4}
+          radius={4}
           pathOptions={{
             color: 'black',
             weight: 1,
@@ -119,6 +145,26 @@ const LeafletMap: React.FC<LeafletMapProps> = ({ userProfile, pathStations }) =>
           {/* Tooltip au survol */}
           <Tooltip direction="top" offset={[0, -5]} opacity={1}>
             {station.name}
+          </Tooltip>
+        </CircleMarker>
+      ))}
+
+      {/* 3b. LES STATIONS DE BUS (si activées) */}
+      {userProfile.showBusLines && busData && busData.stations.map((station) => (
+        <CircleMarker
+          key={`bus-station-${station.id}`}
+          center={[station.coords.geo.lat, station.coords.geo.lon]}
+          radius={2}
+          pathOptions={{
+            color: '#778186',
+            weight: 1,
+            fillColor: '#778186',
+            fillOpacity: 0.7
+          }}
+        >
+          <Tooltip direction="top" offset={[0, -5]} opacity={0.9}>
+            {station.name}<br/>
+            <small>Bus: {station.lines.join(', ')}</small>
           </Tooltip>
         </CircleMarker>
       ))}
