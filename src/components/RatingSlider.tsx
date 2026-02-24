@@ -1,21 +1,24 @@
-import { useState } from "react";
 import { Slider } from "./ui/slider";
 
-export default function RatingSlider() {
-    const [value, setValue] = useState([3]);
+interface RatingSliderProps {
+    value: number;
+    onChange: (value: number) => void;
+}
+
+export default function RatingSlider({ value, onChange }: RatingSliderProps) {
     return (
         <div>
             <span className="text-muted-foreground text-sm">
-                {value.join(", ")} / 5
+                {value} / 5
             </span>
             <Slider
                 id="slider-temperature"
-                value={value}
-                onValueChange={setValue}
+                value={[value]}
+                onValueChange={(values) => onChange(values[0])}
                 min={1}
                 max={5}
                 step={1}
-                />
+            />
         </div>
     );
 }

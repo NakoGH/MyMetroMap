@@ -78,7 +78,10 @@ const handleDownload = useCallback(() => {
 
   return (
     <>
-      <Header handleChangeUserProfil={handleChangeUserProfile} />
+      <Header 
+        handleChangeUserProfil={handleChangeUserProfile} 
+        currentUserProfile={userProfile}
+      />
 
       <div style={{ display: 'flex', fontFamily: 'Arial, sans-serif', justifyContent:'center', height: '100vh' }}>
         <Sidebar 

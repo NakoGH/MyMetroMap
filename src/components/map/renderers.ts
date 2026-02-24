@@ -194,7 +194,8 @@ export const setupZoom = (
       // Taille adaptative des labels
       g.selectAll(".station-label")
         .attr("font-size", `${10 / Math.sqrt(k)}px`);
-    });
+    }
+);
   
   svg.call(zoom as any);
 };

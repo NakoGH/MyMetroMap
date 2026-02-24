@@ -1,0 +1,31 @@
+// Prisma schema for Metro Map Survey Responses
+
+generator client {
+  provider = "prisma-client-js"
+}
+
+datasource db {
+  provider = "postgresql"
+  url      = env("DATABASE_URL")
+}
+
+model SurveyResponse {
+  id           Int      @id @default(autoincrement())
+  createdAt    DateTime @default(now())
+  
+  // Rating questions (1-5 scale)
+  question1    Int      // Vous comptez utiliser la carte pour vous déplacer
+  question2    Int      // Votre carte vous semble claire et agréable à utiliser
+  question3    Int      // Le processus de création de la carte est intuitif et rapide
+  question4    Int      // Les fonds de carte proposés et les styles de schématisation vous conviennent
+  question5    Int      // Les couleurs possibles pour les lignes vous conviennent
+  
+  // Open-ended feedback
+  openFeedback String   @db.Text
+  
+  // User context (stored as JSON)
+  userProfile  Json     // profession, domicile, travail, mapType, etc.
+  mapConfig    Json     // basemap, colorMode, lineColor, geometry, etc.
+  
+  @@map("survey_responses")
+}

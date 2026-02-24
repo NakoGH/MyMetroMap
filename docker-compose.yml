@@ -1,4 +1,46 @@
 services:
+  # PostgreSQL Database
+  postgres:
+    image: postgres:16-alpine
+    container_name: metro-postgres
+    environment:
+      POSTGRES_USER: metroadmin
+      POSTGRES_PASSWORD: metropassword
+      POSTGRES_DB: metrodb
+    volumes:
+      - postgres_data:/var/lib/postgresql/data
+    ports:
+      - "5432:5432"
+    healthcheck:
+      test: ["CMD-SHELL", "pg_isready -U metroadmin -d metrodb"]
+      interval: 10s
+      timeout: 5s
+      retries: 5
+    networks:
+      - caddy_net
+    restart: unless-stopped
+
+  # Backend API
+  backend:
+    build:
+      context: .
+      dockerfile: Dockerfile.backend
+    container_name: metro-backend
+    environment:
+      DATABASE_URL: postgresql://metroadmin:metropassword@postgres:5432/metrodb
+      PORT: 3001
+      NODE_ENV: production
+      CORS_ORIGIN: http://localhost:3200
+    ports:
+      - "3001:3001"
+    depends_on:
+      postgres:
+        condition: service_healthy
+    networks:
+      - caddy_net
+    restart: unless-stopped
+
+  # Frontend (Nginx)
   my-metro-map:
     build:
       context: .
@@ -6,10 +48,15 @@ services:
     container_name: my-metro-map
     ports:
       - "3200:80"
+    depends_on:
+      - backend
     restart: unless-stopped
     networks:
       - caddy_net
-      
+
+volumes:
+  postgres_data:
+
 networks:
   caddy_net:
     external: true
