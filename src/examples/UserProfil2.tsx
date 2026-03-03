@@ -1,5 +1,4 @@
 import type { UserProfile } from "../types";
-import type UserProfil1 from "./UserProfil1";
 
 const UserProfil2: UserProfile = {
     profession: 'etudiant',
