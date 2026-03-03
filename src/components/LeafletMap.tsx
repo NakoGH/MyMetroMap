@@ -1,6 +1,6 @@
 import React from 'react';
 import 'leaflet/dist/leaflet.css';
-import { MapContainer, TileLayer, Polyline, CircleMarker, Tooltip, Marker } from 'react-leaflet';
+import { MapContainer, TileLayer, Polyline, CircleMarker, Tooltip, Marker, GeoJSON } from 'react-leaflet';
 import 'leaflet/dist/leaflet.css';
 import L from 'leaflet';
 import type { UserProfile, NetworkData, Link } from '../types';
@@ -21,11 +21,12 @@ const data: NetworkData = rawData as unknown as NetworkData;
 
 interface LeafletMapProps {
   userProfile: UserProfile;
-  pathStations: string[]; // On reçoit le chemin calculé (Dijkstra) depuis le parent
-  busData?: NetworkData; // Données de bus optionnelles
+  pathStations: string[];
+  busData?: NetworkData;
+  busGeoJsonData?: any; // GeoJSON FeatureCollection des lignes de bus
 }
 
-const LeafletMap: React.FC<LeafletMapProps> = ({ userProfile, pathStations, busData }) => {
+const LeafletMap: React.FC<LeafletMapProps> = ({ userProfile, pathStations, busData, busGeoJsonData }) => {
   
   // Fonction utilitaire pour savoir si un lien est actif (même logique que D3)
   const isLinkActive = (link: Link) => {
@@ -76,8 +77,8 @@ const LeafletMap: React.FC<LeafletMapProps> = ({ userProfile, pathStations, busD
         url={basemapConfig.url}
       />
 
-      {/* 2. LES LIGNES */}
-      {data.links.map((link, i) => {
+      {/* 2. LES LIGNES DE MÉTRO */}
+      {userProfile.showMetroLines !== false && data.links.map((link, i) => {
         const source = data.stations.find(s => s.id === link.source);
         const target = data.stations.find(s => s.id === link.target);
 
@@ -103,8 +104,46 @@ const LeafletMap: React.FC<LeafletMapProps> = ({ userProfile, pathStations, busD
         );
       })}
 
-      {/* 2b. LES LIGNES DE BUS (si activées) */}
-      {userProfile.showBusLines && busData && busData.links.map((link, i) => {
+      {/* 2b. LIGNES DE BUS VIA GEOJSON (si activées et données topo disponibles) */}
+      {userProfile.showBusLines && busGeoJsonData && (
+        <GeoJSON
+          key="bus-geojson"
+          data={busGeoJsonData}
+          style={(feature) => {
+            if (feature?.geometry.type === 'LineString') {
+              const color = feature.properties?.lines?.[0]?.color;
+              return {
+                color: color ? `#${color}` : '#778186',
+                weight: 2,
+                opacity: 0.5,
+                dashArray: '5, 5',
+              };
+            }
+            // Points : style invisible, rendu via pointToLayer
+            return { opacity: 0, fillOpacity: 0 };
+          }}
+          pointToLayer={(_feature, latlng) => {
+            return L.circleMarker(latlng, {
+              radius: 2,
+              color: '#778186',
+              weight: 1,
+              fillColor: '#778186',
+              fillOpacity: 0.7,
+            });
+          }}
+          onEachFeature={(feature, layer) => {
+            if (feature.geometry.type === 'Point' && feature.properties?.station_label) {
+              layer.bindTooltip(
+                feature.properties.station_label,
+                { direction: 'top', offset: [0, -5], opacity: 0.9 }
+              );
+            }
+          }}
+        />
+      )}
+
+      {/* 2c. LIGNES DE BUS LEGACY (fallback si pas de GeoJSON) */}
+      {userProfile.showBusLines && !busGeoJsonData && busData && busData.links.map((link, i) => {
         const source = busData.stations.find(s => s.id === link.source);
         const target = busData.stations.find(s => s.id === link.target);
 
@@ -127,8 +166,8 @@ const LeafletMap: React.FC<LeafletMapProps> = ({ userProfile, pathStations, busD
         );
       })}
 
-      {/* 3. LES STATIONS */}
-      {data.stations
+      {/* 3. LES STATIONS DE MÉTRO */}
+      {userProfile.showMetroLines !== false && data.stations
         .filter(s => pathStations.includes(s.id))
         .map((station) => (
         <CircleMarker
@@ -149,8 +188,8 @@ const LeafletMap: React.FC<LeafletMapProps> = ({ userProfile, pathStations, busD
         </CircleMarker>
       ))}
 
-      {/* 3b. LES STATIONS DE BUS (si activées) */}
-      {userProfile.showBusLines && busData && busData.stations.map((station) => (
+      {/* 3b. STATIONS DE BUS LEGACY (fallback si pas de GeoJSON) */}
+      {userProfile.showBusLines && !busGeoJsonData && busData && busData.stations.map((station) => (
         <CircleMarker
           key={`bus-station-${station.id}`}
           center={[station.coords.geo.lat, station.coords.geo.lon]}
@@ -170,7 +209,7 @@ const LeafletMap: React.FC<LeafletMapProps> = ({ userProfile, pathStations, busD
       ))}
 
       {/* 4. MARQUEURS SPÉCIAUX (DOMICILE / TRAVAIL) */}
-      {data.stations
+      {userProfile.showMetroLines !== false && data.stations
         .filter(s => s.id === userProfile.domicile || s.id === userProfile.travail)
         .map(s => (
           <Marker 

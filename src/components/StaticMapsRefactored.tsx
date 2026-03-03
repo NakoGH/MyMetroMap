@@ -11,7 +11,8 @@ import type { StaticMapProps } from './map/types';
 import { 
   MAP_DIMENSIONS, 
   ZOOM_CONFIG, 
-  DEFAULT_METRO_STYLE 
+  DEFAULT_METRO_STYLE,
+  DEFAULT_BUS_STYLE 
 } from './map/constants';
 import { 
   separateFeaturesByType 
@@ -58,31 +59,57 @@ const StaticMap: React.FC<StaticMapProps> = ({
     // 3. SÉPARATION DES DONNÉES MÉTRO
     const { lines: metroLines, stations: metroStations } = separateFeaturesByType(geoJsonData);
 
-    // 4. RENDU DES LIGNES DE MÉTRO
-    renderLines(
-      g,
-      metroLines,
-      metroStations,
-      pathGenerator,
-      pathStations,
-      userProfile,
-      'metro',
-      DEFAULT_METRO_STYLE
-    );
+    // 4. RENDU DES LIGNES DE BUS (sous le métro, si activé)
+    if (userProfile.showBusLines && busGeoJsonData) {
+      const { lines: busLines, stations: busStations } = separateFeaturesByType(busGeoJsonData);
 
-    // 5. RENDU DES STATIONS DE MÉTRO
-    const stationNodes = renderStations(
-      g,
-      metroStations,
-      projection,
-      pathStations,
-      'metro'
-    );
+      renderLines(
+        g,
+        busLines,
+        busStations,
+        pathGenerator,
+        [],           // pas de pathfinding sur les bus
+        userProfile,
+        'bus',
+        DEFAULT_BUS_STYLE
+      );
 
-    // 6. MARQUEURS UTILISATEUR (Domicile/Travail)
-    renderUserMarkers(stationNodes, userProfile);
+      renderStations(
+        g,
+        busStations,
+        projection,
+        [],           // toutes visibles, pas de filtre path
+        'bus'
+      );
+    }
 
-    // 7. CONFIGURATION DU ZOOM SÉMANTIQUE
+    // 5. RENDU DES LIGNES DE MÉTRO (par-dessus les bus)
+    if (userProfile.showMetroLines !== false) {
+      renderLines(
+        g,
+        metroLines,
+        metroStations,
+        pathGenerator,
+        pathStations,
+        userProfile,
+        'metro',
+        DEFAULT_METRO_STYLE
+      );
+
+      // 6. RENDU DES STATIONS DE MÉTRO
+      const stationNodes = renderStations(
+        g,
+        metroStations,
+        projection,
+        pathStations,
+        'metro'
+      );
+
+      // 7. MARQUEURS UTILISATEUR (Domicile/Travail)
+      renderUserMarkers(stationNodes, userProfile);
+    }
+
+    // 8. CONFIGURATION DU ZOOM SÉMANTIQUE
     setupZoom(svg, g, ZOOM_CONFIG.scaleExtent, ZOOM_CONFIG.labelThresholds);
 
   }, [userProfile, geoJsonData, pathStations, busGeoJsonData]);

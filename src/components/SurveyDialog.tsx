@@ -162,7 +162,7 @@ export default function SurveyDialog({ currentUserProfile }: SurveyDialogProps) 
                                     onChange={(val) => setFormData({...formData, question5: val})}
                                 />
                             </Field>
-                            <Field>
+                            <Field className="mb-4">
                                 <Label htmlFor="openFeedback">Quels attributs esthétiques manquants auriez-vous voulu modifier ?</Label>
                                 <Textarea 
                                     id="openFeedback" 
@@ -171,6 +171,7 @@ export default function SurveyDialog({ currentUserProfile }: SurveyDialogProps) 
                                     rows={4}
                                     value={formData.openFeedback}
                                     onChange={(e) => setFormData({...formData, openFeedback: e.target.value})}
+                                    className="mb-4"
                                 />
                             </Field>
                         </FieldGroup>

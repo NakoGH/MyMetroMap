@@ -82,10 +82,13 @@ export const renderStations = (
 ): d3.Selection<SVGGElement, GeoJsonFeature, SVGGElement, unknown> => {
   const stationsGroup = g.append("g").attr("class", `${layerName}-stations-layer`);
   
-  const filteredStations = filterStationsInPath(stations, pathStations);
+  // Pour les bus (pas de path), afficher toutes les stations ; pour le métro, filtrer
+  const displayedStations = pathStations.length > 0
+    ? filterStationsInPath(stations, pathStations)
+    : stations;
   
   const stationNodes = stationsGroup.selectAll("g")
-    .data(filteredStations)
+    .data(displayedStations)
     .enter()
     .append("g")
     .attr("class", "station-node")
@@ -97,29 +100,32 @@ export const renderStations = (
       return `translate(${x}, ${y})`;
     });
   
-  // Cercle de la station
+  // Cercle de la station (plus petit pour les bus)
+  const isBus = layerName === 'bus';
   stationNodes.append("circle")
-    .attr("r", 4)
+    .attr("r", isBus ? 2 : 4)
     .attr("fill", "white")
-    .attr("stroke", "#333")
-    .attr("stroke-width", 2);
+    .attr("stroke", isBus ? "#999" : "#333")
+    .attr("stroke-width", isBus ? 1 : 2);
   
   // Label de la station
   stationNodes.append("text")
     .attr("class", (d: any) => {
+      if (isBus) return `station-label bus-station-label`;
       const level = getStationLevel(d.properties.station_label);
       return `station-label station-label-level-${level}`;
     })
     .text((d: any) => d.properties.station_label)
     .attr("dy", -10)
     .attr("text-anchor", "middle")
-    .attr("font-size", "10px")
+    .attr("font-size", isBus ? "7px" : "10px")
     .attr("font-family", "Arial, sans-serif")
-    .attr("font-weight", "bold")
+    .attr("font-weight", isBus ? "normal" : "bold")
     .style("paint-order", "stroke")
     .style("stroke", "white")
     .style("stroke-width", "3px")
     .style("opacity", (d: any) => {
+      if (isBus) return 0; // Labels bus masqués par défaut, visibles au zoom
       const level = getStationLevel(d.properties.station_label);
       return level === 1 ? 1 : 0; // Seul niveau 1 visible au démarrage
     });
@@ -194,6 +200,13 @@ export const setupZoom = (
       // Taille adaptative des labels
       g.selectAll(".station-label")
         .attr("font-size", `${10 / Math.sqrt(k)}px`);
+      
+      // Labels bus : visibles uniquement à fort zoom
+      g.selectAll(".bus-station-label")
+        .transition()
+        .duration(200)
+        .style("opacity", k > 3 ? 0.8 : 0)
+        .attr("font-size", `${7 / Math.sqrt(k)}px`);
     }
 );
   

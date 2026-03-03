@@ -11,6 +11,7 @@ import dataOcti from './data/lyon_metro_octi.json';
 import dataRecti from './data/lyon_metro_orthln.json';
 import dataCurvi from './data/lyon_metro_orth.json';
 import busData from './data/lyon_bus.json';
+import busTopoData from './data/lyonbus_filtre_topo.json';
 
 import type { UserProfile } from './types';
 import { toPng } from 'html-to-image';
@@ -27,6 +28,7 @@ const App: React.FC = () => {
     colorMode: 'custom',
     modeAffichage: 'mobile',
     basemap: 'cartodb-light',
+    showMetroLines: true,
     showBusLines: false
   });
 
@@ -96,17 +98,18 @@ const handleDownload = useCallback(() => {
           {userProfile.mapType === 'geographique' ? (
             // --- MODE LEAFLET (Carte réelle) ---
             <LeafletMap 
-            userProfile={userProfile} 
-            // On calcule le chemin ici pour le passer au composant Leaflet
-            pathStations={findShortestPath(userProfile.domicile, userProfile.travail, rawData.links as any)}
-            busData={busData as any}
+              userProfile={userProfile} 
+              pathStations={findShortestPath(userProfile.domicile, userProfile.travail, rawData.links as any)}
+              busData={busData as any}
+              busGeoJsonData={busTopoData}
             />
           ) : (
             // --- MODE D3 (Schématique / Artistique) ---
             <StaticMap 
-            userProfile={userProfile} 
-            geoJsonData={getActiveData()}
-            pathStations={findShortestPath(userProfile.domicile, userProfile.travail, rawData.links as any)}
+              userProfile={userProfile} 
+              geoJsonData={getActiveData()}
+              pathStations={findShortestPath(userProfile.domicile, userProfile.travail, rawData.links as any)}
+              busGeoJsonData={busTopoData}
             />
           )}
 

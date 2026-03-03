@@ -1,50 +1,6 @@
 import { useState } from "react";
 import type { UserProfile } from "../types";
-
-const stationsList = [
-    { "id": "ampere", "name": "Ampère - V.Hugo" },
-    { "id": "bellecour", "name": "Bellecour" },
-    { "id": "brotteaux", "name": "Brotteaux" },
-    { "id": "charpennes", "name": "Charpennes" },
-    { "id": "cordeliers", "name": "Cordeliers" },
-    { "id": "croix_paquet", "name": "Croix-Paquet" },
-    { "id": "croix_rousse", "name": "Croix-Rousse" },
-    { "id": "cuire", "name": "Cuire" },
-    { "id": "cusset", "name": "Cusset" },
-    { "id": "debourg", "name": "Debourg" },
-    { "id": "flachet", "name": "Flachet" },
-    { "id": "foch", "name": "Foch" },
-    { "id": "garibaldi", "name": "Garibaldi" },
-    { "id": "gare_oullins", "name": "Gare d'Oullins" },
-    { "id": "gare_vaise", "name": "Gare de Vaise" },
-    { "id": "gare_venissieux", "name": "Gare de Vénissieux" },
-    { "id": "gorge_loup", "name": "Gorge de Loup" },
-    { "id": "grange_blanche", "name": "Grange Blanche" },
-    { "id": "gratte_ciel", "name": "Gratte-Ciel" },
-    { "id": "guichard", "name": "Place Guichard" },
-    { "id": "guillotiere", "name": "Guillotière" },
-    { "id": "henon", "name": "Hénon" },
-    { "id": "hotel_de_ville", "name": "Hôtel de Ville" },
-    { "id": "jean_jaures", "name": "Place Jean Jaurès" },
-    { "id": "jean_mace", "name": "Jean Macé" },
-    { "id": "la_soie", "name": "Vaulx-en-Velin La Soie" },
-    { "id": "laennec", "name": "Laennec" },
-    { "id": "laurent_bonnevay", "name": "Laurent Bonnevay" },
-    { "id": "massena", "name": "Masséna" },
-    { "id": "mermoz", "name": "Mermoz-Pinel" },
-    { "id": "monplaisir", "name": "Monplaisir - Lumière" },
-    { "id": "oullins_centre", "name": "Oullins Centre" },
-    { "id": "parilly", "name": "Parilly" },
-    { "id": "part_dieu", "name": "Part-Dieu" },
-    { "id": "perrache", "name": "Perrache" },
-    { "id": "republique", "name": "République" },
-    { "id": "sans_souci", "name": "Sans Souci" },
-    { "id": "saxe_gambetta", "name": "Saxe-Gambetta" },
-    { "id": "st_genis_laval", "name": "St-Genis-Laval Hôp. Sud" },
-    { "id": "stade_gerland", "name": "Stade de Gerland" },
-    { "id": "valmy", "name": "Valmy" },
-    { "id": "vieux_lyon", "name": "Vieux Lyon" }
-]
+import { stationsList } from "../data/stations";
 
 export default function Sidebar({ userProfile, handleChange, handleDownload }: { userProfile: UserProfile; handleChange: (e: React.ChangeEvent<HTMLSelectElement | HTMLInputElement>) => void; handleDownload: () => void }) {
     const [searchDomicile, setSearchDomicile] = useState("");
@@ -82,20 +38,31 @@ export default function Sidebar({ userProfile, handleChange, handleDownload }: {
           </div>
         )}
 
-        {userProfile.mapType === 'geographique' && (
-          <div style={{marginBottom: '15px'}}>
-            <label style={{display:'flex', alignItems:'center', cursor:'pointer'}}>
-              <input 
-                type="checkbox" 
-                name="showBusLines" 
-                checked={userProfile.showBusLines || false}
-                onChange={handleChange}
-                style={{marginRight: '8px', cursor:'pointer', width: '18px', height: '18px'}}
-              />
-              <span style={{fontWeight:'bold'}}>Afficher les lignes de bus</span>
-            </label>
-          </div>
-        )}
+        <div style={{marginBottom: '15px'}}>
+          <label style={{display:'flex', alignItems:'center', cursor:'pointer'}}>
+            <input 
+              type="checkbox" 
+              name="showMetroLines" 
+              checked={userProfile.showMetroLines !== false}
+              onChange={handleChange}
+              style={{marginRight: '8px', cursor:'pointer', width: '18px', height: '18px'}}
+            />
+            <span style={{fontWeight:'bold'}}>Afficher les lignes de métro</span>
+          </label>
+        </div>
+
+        <div style={{marginBottom: '15px'}}>
+          <label style={{display:'flex', alignItems:'center', cursor:'pointer'}}>
+            <input 
+              type="checkbox" 
+              name="showBusLines" 
+              checked={userProfile.showBusLines || false}
+              onChange={handleChange}
+              style={{marginRight: '8px', cursor:'pointer', width: '18px', height: '18px'}}
+            />
+            <span style={{fontWeight:'bold'}}>Afficher les lignes de bus</span>
+          </label>
+        </div>
 
         <div style={{marginBottom: '15px'}}>
           <label style={{display:'block', marginBottom:'5px', fontWeight:'bold', }}>Géométrie</label>

@@ -40,6 +40,10 @@ export default function UserProfileDialog({ onChangeProfile }: UserProfileDialog
                         <h3 className="font-bold">Profil 2 - Étudiant</h3>
                         <Button onClick={() => handleChangerUser(2)}>Profil 2</Button>
                     </div>
+                    <div className="p-4 rounded bg-gray-100">
+                        <h3 className="font-bold">Profil 3 - Étudiant</h3>
+                        <Button onClick={() => handleChangerUser(3)}>Profil 3</Button>
+                    </div>
                 </div>
             </DialogContent>
         </Dialog>

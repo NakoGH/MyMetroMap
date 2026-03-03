@@ -44,5 +44,6 @@ export interface UserProfile {
   colorMode: 'custom' | 'original'; // Mode couleur : personnalisée ou originale des lignes
   modeAffichage: 'mobile' | 'print';
   basemap?: 'osm' | 'cartodb-light' | 'cartodb-dark' | 'satellite';
+  showMetroLines?: boolean; // Afficher ou non les lignes de métro
   showBusLines?: boolean; // Afficher ou non les lignes de bus
 }
