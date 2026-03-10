@@ -1,7 +1,6 @@
-import React from 'react';
+import React, { useMemo } from 'react';
 import 'leaflet/dist/leaflet.css';
 import { MapContainer, TileLayer, Polyline, CircleMarker, Tooltip, Marker, GeoJSON } from 'react-leaflet';
-import 'leaflet/dist/leaflet.css';
 import L from 'leaflet';
 import type { UserProfile, NetworkData, Link } from '../types';
 import rawData from '../data/lyon_metro.json';
@@ -35,6 +34,55 @@ const LeafletMap: React.FC<LeafletMapProps> = ({ userProfile, pathStations, busD
     const tIndex = pathStations.indexOf(link.target);
     return sIndex !== -1 && tIndex !== -1 && Math.abs(sIndex - tIndex) === 1;
   };
+
+  // ── Mapping GeoJSON hex Point id → bus network node ID ────────────────
+  const geoIdToBusId = useMemo(() => {
+    if (!busGeoJsonData || !busData) return new Map<string, string>();
+    const map = new Map<string, string>();
+
+    // suffix numérique → station ID  (ex: "764" → "duchere_balmont_764")
+    const suffixToStationId: Record<string, string> = {};
+    const seen = new Set<string>();
+    for (const s of busData.stations) {
+      if (seen.has(s.id)) continue;
+      seen.add(s.id);
+      const parts = s.id.split('_');
+      suffixToStationId[parts[parts.length - 1]] = s.id;
+    }
+
+    const points = (busGeoJsonData.features || []).filter((f: any) => f.geometry.type === 'Point');
+    for (const p of points) {
+      const hexId: string = p.properties.id;
+      if (p.properties.station_id) {
+        // Station étiquetée → station_id suffix
+        const busId = suffixToStationId[p.properties.station_id];
+        if (busId) map.set(hexId, busId);
+      } else {
+        // Nœud de routage → derniers 8 caractères hex → nœud_SUFFIX_SUFFIX
+        const suffix = hexId.slice(-8);
+        map.set(hexId, `n\u0153ud_${suffix}_${suffix}`);
+      }
+    }
+    return map;
+  }, [busGeoJsonData, busData]);
+
+  // ── Set des IDs de features GeoJSON actives (sur le chemin) ───────────
+  const activeBusFeatureIds = useMemo(() => {
+    if (!busGeoJsonData || pathStations.length < 2) return new Set<string>();
+    const activeSet = new Set<string>();
+    for (const f of busGeoJsonData.features || []) {
+      if (f.geometry.type !== 'LineString') continue;
+      const fromBusId = geoIdToBusId.get(f.properties.from);
+      const toBusId = geoIdToBusId.get(f.properties.to);
+      if (!fromBusId || !toBusId) continue;
+      const idx1 = pathStations.indexOf(fromBusId);
+      const idx2 = pathStations.indexOf(toBusId);
+      if (idx1 !== -1 && idx2 !== -1 && Math.abs(idx1 - idx2) === 1) {
+        activeSet.add(f.properties.id);
+      }
+    }
+    return activeSet;
+  }, [busGeoJsonData, pathStations, geoIdToBusId]);
 
   // Configuration des fonds de carte
   const getBasemapConfig = () => {
@@ -104,31 +152,45 @@ const LeafletMap: React.FC<LeafletMapProps> = ({ userProfile, pathStations, busD
         );
       })}
 
-      {/* 2b. LIGNES DE BUS VIA GEOJSON (si activées et données topo disponibles) */}
+      {/* 2b. LIGNES DE BUS (GeoJSON complet + highlighting chemin) */}
       {userProfile.showBusLines && busGeoJsonData && (
         <GeoJSON
-          key="bus-geojson"
+          key={`bus-geojson-${activeBusFeatureIds.size}-${pathStations.length}-${userProfile.colorMode}-${userProfile.lineColor}`}
           data={busGeoJsonData}
           style={(feature) => {
             if (feature?.geometry.type === 'LineString') {
+              const hasPath = pathStations.length >= 2;
+              const featureId = feature.properties?.id as string;
+              const isActive = hasPath && activeBusFeatureIds.has(featureId);
               const color = feature.properties?.lines?.[0]?.color;
+
+              if (isActive) {
+                return {
+                  color: userProfile.colorMode === 'custom'
+                    ? userProfile.lineColor
+                    : (color ? `#${color}` : '#778186'),
+                  weight: 5,
+                  opacity: 0.9,
+                };
+              }
+              // Lignes inactives / pas de chemin
               return {
-                color: color ? `#${color}` : '#778186',
+                color: hasPath ? '#ccc' : (color ? `#${color}` : '#778186'),
                 weight: 2,
-                opacity: 0.5,
+                opacity: hasPath ? 0.25 : 0.5,
                 dashArray: '5, 5',
               };
             }
             // Points : style invisible, rendu via pointToLayer
-            return { opacity: 0, fillOpacity: 0 };
+            return { opacity: 0, fillOpacity: 0, weight: 0 };
           }}
           pointToLayer={(_feature, latlng) => {
             return L.circleMarker(latlng, {
-              radius: 2,
+              radius: 3,
               color: '#778186',
               weight: 1,
-              fillColor: '#778186',
-              fillOpacity: 0.7,
+              fillColor: '#fff',
+              fillOpacity: 0.8,
             });
           }}
           onEachFeature={(feature, layer) => {
@@ -141,30 +203,6 @@ const LeafletMap: React.FC<LeafletMapProps> = ({ userProfile, pathStations, busD
           }}
         />
       )}
-
-      {/* 2c. LIGNES DE BUS LEGACY (fallback si pas de GeoJSON) */}
-      {userProfile.showBusLines && !busGeoJsonData && busData && busData.links.map((link, i) => {
-        const source = busData.stations.find(s => s.id === link.source);
-        const target = busData.stations.find(s => s.id === link.target);
-
-        if (!source || !target) return null;
-
-        return (
-          <Polyline
-            key={`bus-${i}`}
-            positions={[
-              [source.coords.geo.lat, source.coords.geo.lon],
-              [target.coords.geo.lat, target.coords.geo.lon]
-            ]}
-            pathOptions={{
-              color: link.color || '#778186',
-              weight: 2,
-              opacity: 0.6,
-              dashArray: '5, 5' // Lignes en pointillés pour différencier des lignes de métro
-            }}
-          />
-        );
-      })}
 
       {/* 3. LES STATIONS DE MÉTRO */}
       {userProfile.showMetroLines !== false && data.stations
@@ -188,32 +226,47 @@ const LeafletMap: React.FC<LeafletMapProps> = ({ userProfile, pathStations, busD
         </CircleMarker>
       ))}
 
-      {/* 3b. STATIONS DE BUS LEGACY (fallback si pas de GeoJSON) */}
-      {userProfile.showBusLines && !busGeoJsonData && busData && busData.stations.map((station) => (
+      {/* 3b. STATIONS DE BUS SUR LE CHEMIN */}
+      {userProfile.showBusLines && busData && busData.stations
+        .filter(s => pathStations.includes(s.id))
+        .map((station) => (
         <CircleMarker
-          key={`bus-station-${station.id}`}
+          key={`bus-path-station-${station.id}`}
           center={[station.coords.geo.lat, station.coords.geo.lon]}
-          radius={2}
+          radius={4}
           pathOptions={{
             color: '#778186',
             weight: 1,
-            fillColor: '#778186',
-            fillOpacity: 0.7
+            fillColor: 'white',
+            fillOpacity: 1
           }}
         >
-          <Tooltip direction="top" offset={[0, -5]} opacity={0.9}>
-            {station.name}<br/>
-            <small>Bus: {station.lines.join(', ')}</small>
+          <Tooltip direction="top" offset={[0, -5]} opacity={1}>
+            🚌 {station.name}
           </Tooltip>
         </CircleMarker>
       ))}
 
       {/* 4. MARQUEURS SPÉCIAUX (DOMICILE / TRAVAIL) */}
-      {userProfile.showMetroLines !== false && data.stations
+      {data.stations
         .filter(s => s.id === userProfile.domicile || s.id === userProfile.travail)
         .map(s => (
           <Marker 
             key={`marker-${s.id}`} 
+            position={[s.coords.geo.lat, s.coords.geo.lon]}
+          >
+             <Tooltip permanent direction="bottom">
+               {s.id === userProfile.domicile ? "Domicile 🏠" : "Travail 💼"}
+             </Tooltip>
+          </Marker>
+      ))}
+
+      {/* 4b. MARQUEURS BUS (DOMICILE / TRAVAIL si station bus) */}
+      {busData && busData.stations
+        .filter(s => s.id === userProfile.domicile || s.id === userProfile.travail)
+        .map(s => (
+          <Marker 
+            key={`bus-marker-${s.id}`} 
             position={[s.coords.geo.lat, s.coords.geo.lon]}
           >
              <Tooltip permanent direction="bottom">
