@@ -7,6 +7,20 @@
 
 export { stationIdToName, stationNameToId, stationLevels } from '../../data/stations';
 
+import busRawData from '../../data/lyon_bus.json';
+
+/**
+ * Mapping nom de station bus → ID interne bus
+ * (ex: "Duchère Balmont" → "duchere_balmont_764")
+ */
+export const busStationNameToId: Record<string, string> = (() => {
+  const map: Record<string, string> = {};
+  for (const s of (busRawData as any).stations) {
+    if (!map[s.name]) map[s.name] = s.id;
+  }
+  return map;
+})();
+
 // Configuration du zoom
 export const ZOOM_CONFIG = {
   scaleExtent: [0.5, 8] as [number, number],

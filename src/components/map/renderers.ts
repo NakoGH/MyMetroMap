@@ -11,7 +11,7 @@ import {
   getStationLevel, 
   filterStationsInPath 
 } from './helpers';
-import { stationIdToName, DEFAULT_METRO_STYLE } from './constants';
+import { stationIdToName, stationNameToId, busStationNameToId, DEFAULT_METRO_STYLE } from './constants';
 
 /**
  * Rend l'image de fond
@@ -43,7 +43,8 @@ export const renderLines = (
   pathStations: string[],
   userProfile: UserProfile,
   layerName: string = 'metro',
-  style: LayerStyle = DEFAULT_METRO_STYLE
+  style: LayerStyle = DEFAULT_METRO_STYLE,
+  nameToId: Record<string, string> = stationNameToId
 ): void => {
   const linesGroup = g.append("g").attr("class", `${layerName}-lines-layer`);
   
@@ -54,15 +55,15 @@ export const renderLines = (
     .attr("d", (d: any) => pathGenerator(d))
     .attr("fill", "none")
     .attr("stroke", (d: any) => {
-      const isActive = isLinkInPath(d, pathStations, stations);
+      const isActive = isLinkInPath(d, pathStations, stations, nameToId);
       return getLineColor(d, isActive, userProfile);
     })
     .attr("stroke-width", (d: any) => {
-      const isActive = isLinkInPath(d, pathStations, stations);
+      const isActive = isLinkInPath(d, pathStations, stations, nameToId);
       return isActive ? style.strokeWidth.active : style.strokeWidth.inactive;
     })
     .attr("opacity", (d: any) => {
-      const isActive = isLinkInPath(d, pathStations, stations);
+      const isActive = isLinkInPath(d, pathStations, stations, nameToId);
       return isActive ? style.opacity.active : style.opacity.inactive;
     })
     .attr("stroke-linecap", "round")
@@ -78,13 +79,14 @@ export const renderStations = (
   stations: GeoJsonFeature[],
   projection: d3.GeoProjection,
   pathStations: string[],
-  layerName: string = 'metro'
+  layerName: string = 'metro',
+  nameToId: Record<string, string> = stationNameToId
 ): d3.Selection<SVGGElement, GeoJsonFeature, SVGGElement, unknown> => {
   const stationsGroup = g.append("g").attr("class", `${layerName}-stations-layer`);
   
   // Pour les bus (pas de path), afficher toutes les stations ; pour le métro, filtrer
   const displayedStations = pathStations.length > 0
-    ? filterStationsInPath(stations, pathStations)
+    ? filterStationsInPath(stations, pathStations, nameToId)
     : stations;
   
   const stationNodes = stationsGroup.selectAll("g")

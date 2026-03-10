@@ -14,12 +14,14 @@ export const getStationLevel = (stationName: string): number => {
 };
 
 /**
- * Vérifie si une LineString fait partie du chemin actif
+ * Vérifie si une LineString fait partie du chemin actif.
+ * Accepte un nameToId optionnel pour supporter metro ET bus.
  */
 export const isLinkInPath = (
   lineFeature: GeoJsonFeature,
   pathStations: string[],
-  stations: GeoJsonFeature[]
+  stations: GeoJsonFeature[],
+  nameToId: Record<string, string> = stationNameToId
 ): boolean => {
   if (pathStations.length < 2) return true;
   
@@ -42,8 +44,8 @@ export const isLinkInPath = (
   
   if (!startStation || !endStation) return false;
   
-  const startStationId = stationNameToId[startStation.properties.station_label || ''];
-  const endStationId = stationNameToId[endStation.properties.station_label || ''];
+  const startStationId = nameToId[startStation.properties.station_label || ''];
+  const endStationId = nameToId[endStation.properties.station_label || ''];
   
   if (!startStationId || !endStationId) return false;
   
@@ -72,14 +74,16 @@ export const getLineColor = (
 };
 
 /**
- * Filtre les stations qui font partie du chemin
+ * Filtre les stations qui font partie du chemin.
+ * Accepte un nameToId optionnel pour supporter metro ET bus.
  */
 export const filterStationsInPath = (
   stations: GeoJsonFeature[],
-  pathStations: string[]
+  pathStations: string[],
+  nameToId: Record<string, string> = stationNameToId
 ): GeoJsonFeature[] => {
   return stations.filter((station) => {
-    const id = stationNameToId[station.properties.station_label || ''];
+    const id = nameToId[station.properties.station_label || ''];
     return id && pathStations.includes(id);
   });
 };
