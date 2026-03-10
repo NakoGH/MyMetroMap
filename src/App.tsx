@@ -29,7 +29,8 @@ const App: React.FC = () => {
     modeAffichage: 'mobile',
     basemap: 'cartodb-light',
     showMetroLines: true,
-    showBusLines: false
+    showBusLines: false,
+    pathfindingMode: 'metro'
   });
 
 
@@ -99,7 +100,7 @@ const handleDownload = useCallback(() => {
             // --- MODE LEAFLET (Carte réelle) ---
             <LeafletMap 
               userProfile={userProfile} 
-              pathStations={findShortestPath(userProfile.domicile, userProfile.travail, rawData.links as any)}
+              pathStations={findShortestPath(userProfile.domicile, userProfile.travail, rawData.links as any, (busData as any).links ?? [], userProfile.pathfindingMode ?? 'metro')}
               busData={busData as any}
               busGeoJsonData={busTopoData}
             />
@@ -108,7 +109,7 @@ const handleDownload = useCallback(() => {
             <StaticMap 
               userProfile={userProfile} 
               geoJsonData={getActiveData()}
-              pathStations={findShortestPath(userProfile.domicile, userProfile.travail, rawData.links as any)}
+              pathStations={findShortestPath(userProfile.domicile, userProfile.travail, rawData.links as any, (busData as any).links ?? [], userProfile.pathfindingMode ?? 'metro')}
               busGeoJsonData={busTopoData}
             />
           )}

@@ -1,16 +1,44 @@
-import { useState } from "react";
+import { useMemo, useState } from "react";
 import type { UserProfile } from "../types";
 import { stationsList } from "../data/stations";
+import busData from "../data/lyon_bus.json";
+
+/** Bus stations extraites du JSON, dédupliquées par ID */
+const busStationsList: { id: string; name: string }[] = (() => {
+  const seen = new Set<string>();
+  const list: { id: string; name: string }[] = [];
+  for (const s of (busData as any).stations) {
+    if (!seen.has(s.id)) {
+      seen.add(s.id);
+      list.push({ id: s.id, name: s.name });
+    }
+  }
+  return list.sort((a, b) => a.name.localeCompare(b.name));
+})();
+
+/** Combinaison des deux réseaux, préfixée pour distinguer */
+const allStationsList = [
+  ...stationsList.map(s => ({ id: s.id, name: `🚇 ${s.name}`, network: 'metro' as const })),
+  ...busStationsList.map(s => ({ id: s.id, name: `🚌 ${s.name}`, network: 'bus' as const })),
+];
 
 export default function Sidebar({ userProfile, handleChange, handleDownload }: { userProfile: UserProfile; handleChange: (e: React.ChangeEvent<HTMLSelectElement | HTMLInputElement>) => void; handleDownload: () => void }) {
     const [searchDomicile, setSearchDomicile] = useState("");
     const [searchTravail, setSearchTravail] = useState("");
 
-    const filteredStationsDomicile = stationsList.filter(station => 
+    // Sélection dynamique de la liste de stations selon le mode de pathfinding
+    const activeStations = useMemo(() => {
+      const mode = userProfile.pathfindingMode ?? 'metro';
+      if (mode === 'metro') return stationsList.map(s => ({ ...s, network: 'metro' as const }));
+      if (mode === 'bus') return busStationsList.map(s => ({ ...s, network: 'bus' as const }));
+      return allStationsList; // multimodal
+    }, [userProfile.pathfindingMode]);
+
+    const filteredStationsDomicile = activeStations.filter(station => 
         station.name.toLowerCase().includes(searchDomicile.toLowerCase())
     );
 
-    const filteredStationsTravail = stationsList.filter(station => 
+    const filteredStationsTravail = activeStations.filter(station => 
         station.name.toLowerCase().includes(searchTravail.toLowerCase())
     );
 
@@ -62,6 +90,15 @@ export default function Sidebar({ userProfile, handleChange, handleDownload }: {
             />
             <span style={{fontWeight:'bold'}}>Afficher les lignes de bus</span>
           </label>
+        </div>
+
+        <div style={{marginBottom: '15px'}}>
+          <label style={{display:'block', marginBottom:'5px', fontWeight:'bold'}}>Mode itinéraire</label>
+          <select name="pathfindingMode" onChange={handleChange} value={userProfile.pathfindingMode ?? 'metro'} style={{width:'100%', padding:'8px'}}>
+            <option value="metro">🚇 Métro uniquement</option>
+            <option value="bus">🚌 Bus uniquement</option>
+            <option value="multimodal">🔀 Multimodal (Métro + Bus)</option>
+          </select>
         </div>
 
         <div style={{marginBottom: '15px'}}>
