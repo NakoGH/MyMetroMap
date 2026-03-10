@@ -12,7 +12,8 @@ import {
   MAP_DIMENSIONS, 
   ZOOM_CONFIG, 
   DEFAULT_METRO_STYLE,
-  DEFAULT_BUS_STYLE 
+  DEFAULT_BUS_STYLE,
+  busStationNameToId 
 } from './map/constants';
 import { 
   separateFeaturesByType 
@@ -68,18 +69,20 @@ const StaticMap: React.FC<StaticMapProps> = ({
         busLines,
         busStations,
         pathGenerator,
-        [],           // pas de pathfinding sur les bus
+        pathStations,       // maintenant on passe le chemin réel
         userProfile,
         'bus',
-        DEFAULT_BUS_STYLE
+        DEFAULT_BUS_STYLE,
+        busStationNameToId  // mapping nom → ID bus
       );
 
       renderStations(
         g,
         busStations,
         projection,
-        [],           // toutes visibles, pas de filtre path
-        'bus'
+        pathStations,       // maintenant on passe le chemin réel
+        'bus',
+        busStationNameToId  // mapping nom → ID bus
       );
     }
 
