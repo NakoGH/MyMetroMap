@@ -25,7 +25,12 @@ export interface Link {
   line: string;   // Nom de la ligne (ex: "A", "D")
   color?: string; // Couleur hex optionnelle dans le JSON
   id?: string;    // ID généré dynamiquement (ex: "bellecour-ampere")
+  mode?: 'metro' | 'bus' | 'transfer'; // Type de réseau
+  weight?: number; // Poids pour le pathfinding (défaut = 1)
 }
+
+// Mode de recherche d'itinéraire
+export type PathfindingMode = 'metro' | 'bus' | 'multimodal';
 
 // Le format global du JSON
 export interface NetworkData {
@@ -46,4 +51,5 @@ export interface UserProfile {
   basemap?: 'osm' | 'cartodb-light' | 'cartodb-dark' | 'satellite';
   showMetroLines?: boolean; // Afficher ou non les lignes de métro
   showBusLines?: boolean; // Afficher ou non les lignes de bus
+  pathfindingMode?: PathfindingMode; // Mode de pathfinding : métro seul, bus seul, ou multimodal
 }
