@@ -117,7 +117,7 @@ const LeafletMap: React.FC<LeafletMapProps> = ({ userProfile, pathStations, busD
     <MapContainer 
       center={[45.7565, 4.8325]} // Centre sur Lyon Bellecour)(
       zoom={13} 
-      style={{ height: "100%", width: "100%", borderRadius: '8px' }}
+      style={{ height: "100%", width: "100%"}}
     >
       {/* 1. LE FOND DE CARTE */}
       <TileLayer

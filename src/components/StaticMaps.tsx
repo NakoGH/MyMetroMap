@@ -69,7 +69,7 @@ const StaticMap: React.FC<StaticMapProps> = ({
         busLines,
         busStations,
         pathGenerator,
-        pathStations,       // maintenant on passe le chemin réel
+        pathStations,       
         userProfile,
         'bus',
         DEFAULT_BUS_STYLE,
@@ -80,7 +80,7 @@ const StaticMap: React.FC<StaticMapProps> = ({
         g,
         busStations,
         projection,
-        pathStations,       // maintenant on passe le chemin réel
+        pathStations,       
         'bus',
         busStationNameToId  // mapping nom → ID bus
       );

@@ -9,21 +9,10 @@ interface HeaderProps {
 
 export default function Header({ handleChangeUserProfil, currentUserProfile }: HeaderProps) {
     return (
-        <header style={{ 
-            padding: '10px 20px', 
-            fontFamily: 'Arial, sans-serif', 
-            backgroundColor: '#282c34', 
-            color: 'white', 
-            borderRadius: '10px', 
-            boxShadow: '0 2px 5px rgba(0,0,0,0.1)', 
-            justifyContent: 'space-between', 
-            display: 'flex', 
-            alignItems: 'center', 
-            margin: '20px' 
-        }}>
-            <h1 className="text-4xl">My Metro Map</h1>
+        <header className="sticky top-0 z-50 flex items-center justify-between bg-[#282c34] px-5 py-1.5 text-white ">
+            <h1 className="text-3xl font-semibold">My Metro Map</h1>
             <div className="flex">
-                <div className="m-3">
+                <div className="">
                     <SurveyDialog currentUserProfile={currentUserProfile} />
                 </div>
                 <UserProfileDialog onChangeProfile={handleChangeUserProfil} />

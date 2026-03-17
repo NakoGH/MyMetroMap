@@ -1,8 +1,10 @@
 import React, { useState, type ChangeEvent, useRef, useCallback } from 'react';
 import LeafletMap from './components/LeafletMap';
-import StaticMap from './components/StaticMapsRefactored';
+import StaticMap from './components/StaticMaps';
 import Sidebar from './components/Sidebar';
+import Legend from './components/Legend';
 import Header from './components/Header';
+import { SidebarProvider } from './components/ui/sidebar';
 
 import { findShortestPath } from './pathfinding';
 
@@ -79,14 +81,22 @@ const handleDownload = useCallback(() => {
     setUserProfile(profile);
   };
 
+  const pathStations = findShortestPath(
+    userProfile.domicile,
+    userProfile.travail,
+    rawData.links as any,
+    (busData as any).links ?? [],
+    userProfile.pathfindingMode ?? 'metro'
+  );
+
   return (
-    <>
+    <div className="flex h-screen flex-col overflow-hidden">
       <Header 
         handleChangeUserProfil={handleChangeUserProfile} 
         currentUserProfile={userProfile}
       />
 
-      <div style={{ display: 'flex', fontFamily: 'Arial, sans-serif', justifyContent:'center', height: '100vh' }}>
+      <SidebarProvider className="min-h-0 flex-1 font-sans">
         <Sidebar 
           userProfile={userProfile} 
           handleChange={handleChange} 
@@ -94,29 +104,29 @@ const handleDownload = useCallback(() => {
           />
 
         {/* MAP AREA */}
-        <div ref={mapContainerRef} style={{ flex: 1, padding: '20px', background: '#fff', position: 'relative', zIndex: 0 }}>
-          
+        <div ref={mapContainerRef} className="relative z-0 h-full min-h-0 flex-1 bg-white">
+          <Legend userProfile={userProfile} hasPath={pathStations.length > 1} />
           {userProfile.mapType === 'geographique' ? (
             // --- MODE LEAFLET (Carte réelle) ---
-            <LeafletMap 
-              userProfile={userProfile} 
-              pathStations={findShortestPath(userProfile.domicile, userProfile.travail, rawData.links as any, (busData as any).links ?? [], userProfile.pathfindingMode ?? 'metro')}
-              busData={busData as any}
-              busGeoJsonData={busTopoData}
-            />
+              <LeafletMap 
+                userProfile={userProfile} 
+                pathStations={pathStations}
+                busData={busData as any}
+                busGeoJsonData={busTopoData}
+                />
           ) : (
             // --- MODE D3 (Schématique / Artistique) ---
-            <StaticMap 
-              userProfile={userProfile} 
-              geoJsonData={getActiveData()}
-              pathStations={findShortestPath(userProfile.domicile, userProfile.travail, rawData.links as any, (busData as any).links ?? [], userProfile.pathfindingMode ?? 'metro')}
-              busGeoJsonData={busTopoData}
-            />
+              <StaticMap 
+                userProfile={userProfile} 
+                geoJsonData={getActiveData()}
+                pathStations={pathStations}
+                busGeoJsonData={busTopoData}
+                />
           )}
 
         </div>
-      </div>
-    </>
+      </SidebarProvider>
+    </div>
   );
 };
 

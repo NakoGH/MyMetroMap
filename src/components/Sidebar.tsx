@@ -2,6 +2,15 @@ import { useMemo, useState } from "react";
 import type { UserProfile } from "../types";
 import { stationsList } from "../data/stations";
 import busData from "../data/lyon_bus.json";
+import {
+  Sidebar as UISidebar,
+  SidebarContent,
+  SidebarFooter,
+  SidebarGroup,
+  SidebarHeader,
+  SidebarSeparator,
+} from "./ui/sidebar";
+import { Button } from "./ui/button";
 
 /** Bus stations extraites du JSON, dédupliquées par ID */
 const busStationsList: { id: string; name: string }[] = (() => {
@@ -43,160 +52,164 @@ export default function Sidebar({ userProfile, handleChange, handleDownload }: {
     );
 
     return (
-      <div style={{ width: '320px', padding: '20px', background: '#f8f9fa', height: '100vh', boxSizing: 'border-box', borderRadius: '0 10px 10px 0', boxShadow: '2px 0 5px rgba(0,0,0,0.1)', overflowY: 'auto', marginLeft: '20px' }}>
-        <h1 className="text-2xl font-bold mb-5">Mon Profil</h1>
+      <UISidebar collapsible="none" className="w-80 border-r bg-sidebar" variant="floating">
+        <SidebarHeader className="px-5 pt-5 pb-2">
+          <h1 className="text-2xl font-bold">Mon Profil</h1>
+        </SidebarHeader>
 
-        <div style={{marginBottom: '15px'}}>
-          <label style={{display:'block', marginBottom:'5px', fontWeight:'bold'}}>Type de carte</label>
-          <select name="mapType" onChange={handleChange} value={userProfile.mapType} style={{width:'100%', padding:'8px'}}>
-            <option value="schematisee">Schématisée (Metro Map)</option>
-            <option value="geographique">Géographique (Réel)</option>
-          </select>
-        </div>
+        <SidebarContent className="px-5 pb-4">
+          <SidebarGroup className="p-0">
 
-        {userProfile.mapType === 'geographique' && (
-          <div style={{marginBottom: '15px'}}>
-            <label style={{display:'block', marginBottom:'5px', fontWeight:'bold'}}>Fond de carte</label>
-            <select name="basemap" onChange={handleChange} value={userProfile.basemap || 'cartodb-light'} style={{width:'100%', padding:'8px'}}>
-              <option value="osm">OpenStreetMap</option>
-              <option value="cartodb-light">CartoDB Clair</option>
-              <option value="cartodb-dark">CartoDB Sombre</option>
-              <option value="satellite">Satellite</option>
+          <div className="mb-4">
+            <label className="mb-1 block font-bold">Type de carte</label>
+            <select name="mapType" onChange={handleChange} value={userProfile.mapType} className="w-full rounded border px-2 py-2">
+              <option value="schematisee">Schématisée (Metro Map)</option>
+              <option value="geographique">Géographique (Réel)</option>
             </select>
           </div>
-        )}
 
-        <div style={{marginBottom: '15px'}}>
-          <label style={{display:'flex', alignItems:'center', cursor:'pointer'}}>
-            <input 
-              type="checkbox" 
-              name="showMetroLines" 
-              checked={userProfile.showMetroLines !== false}
-              onChange={handleChange}
-              style={{marginRight: '8px', cursor:'pointer', width: '18px', height: '18px'}}
-            />
-            <span style={{fontWeight:'bold'}}>Afficher les lignes de métro</span>
-          </label>
-        </div>
+          {userProfile.mapType === 'geographique' && (
+            <div className="mb-4">
+              <label className="mb-1 block font-bold">Fond de carte</label>
+              <select name="basemap" onChange={handleChange} value={userProfile.basemap || 'cartodb-light'} className="w-full rounded border px-2 py-2">
+                <option value="osm">OpenStreetMap</option>
+                <option value="cartodb-light">CartoDB Clair</option>
+                <option value="cartodb-dark">CartoDB Sombre</option>
+                <option value="satellite">Satellite</option>
+              </select>
+            </div>
+          )}
 
-        <div style={{marginBottom: '15px'}}>
-          <label style={{display:'flex', alignItems:'center', cursor:'pointer'}}>
-            <input 
-              type="checkbox" 
-              name="showBusLines" 
-              checked={userProfile.showBusLines || false}
-              onChange={handleChange}
-              style={{marginRight: '8px', cursor:'pointer', width: '18px', height: '18px'}}
-            />
-            <span style={{fontWeight:'bold'}}>Afficher les lignes de bus</span>
-          </label>
-        </div>
+          <div className="mb-4"> 
+            <h2 className="text-md font-bold">Modes de transport</h2>
+            <div className="mb-4">
+              <label className="flex cursor-pointer items-center">
+                <input 
+                  type="checkbox" 
+                  name="showMetroLines" 
+                  checked={userProfile.showMetroLines !== false}
+                  onChange={handleChange} 
+                  className="ml-1 mr-2 h-4.5 w-4.5 cursor-pointer"
+                  />
+                <span className="font-bold">Afficher les lignes de métro</span>
+              </label>
+            </div>
 
-        <div style={{marginBottom: '15px'}}>
-          <label style={{display:'block', marginBottom:'5px', fontWeight:'bold'}}>Mode itinéraire</label>
-          <select name="pathfindingMode" onChange={handleChange} value={userProfile.pathfindingMode ?? 'metro'} style={{width:'100%', padding:'8px'}}>
-            <option value="metro">🚇 Métro uniquement</option>
-            <option value="bus">🚌 Bus uniquement</option>
-            <option value="multimodal">🔀 Multimodal (Métro + Bus)</option>
-          </select>
-        </div>
-
-        <div style={{marginBottom: '15px'}}>
-          <label style={{display:'block', marginBottom:'5px', fontWeight:'bold', }}>Géométrie</label>
-          <select name="geometry" onChange={handleChange} value={userProfile.geometry} style={{width:'100%', padding:'8px'}} disabled={userProfile.mapType === "geographique"}>
-            <option value="octilineaire">Octilinéaire</option>
-            <option value="concentrique">Concentrique</option>
-            <option value="rectiligne">Rectiligne</option>
-          </select>
-        </div>
-
-        <div style={{marginBottom: '15px'}}>
-            <label style={{display:'block', marginBottom:'5px', fontWeight:'bold'}}>Domicile</label>
-            <input 
-                type="text" 
-                placeholder="🔍 Rechercher une station..." 
-                value={searchDomicile}
-                onChange={(e) => setSearchDomicile(e.target.value)}
-                style={{width:'100%', padding:'8px', marginBottom:'5px', boxSizing:'border-box'}}
-            />
-            <select 
-                name="domicile" 
-                onChange={(e) => {
-                    handleChange(e);
-                    setSearchDomicile("");
-                }} 
-                value={userProfile.domicile} 
-                style={{width:'100%', padding:'8px'}}
-            >
-                {filteredStationsDomicile.map(station => (
-                    <option key={station.id} value={station.id}>{station.name}</option>
-                ))}
-            </select>
-        </div>
-
-        <div style={{marginBottom: '15px'}}>
-            <label style={{display:'block', marginBottom:'5px', fontWeight:'bold'}}>Travail</label>
-            <input 
-                type="text" 
-                placeholder="🔍 Rechercher une station..." 
-                value={searchTravail}
-                onChange={(e) => setSearchTravail(e.target.value)}
-                style={{width:'100%', padding:'8px', marginBottom:'5px', boxSizing:'border-box'}}
-            />
-            <select 
-                name="travail" 
-                onChange={(e) => {
-                    handleChange(e);
-                    setSearchTravail("");
-                }} 
-                value={userProfile.travail} 
-                style={{width:'100%', padding:'8px'}}
-            >
-                {filteredStationsTravail.map(station => (
-                    <option key={station.id} value={station.id}>{station.name}</option>
-                ))}
-            </select>
-        </div>
-
-        <hr style={{border:'0', borderTop:'1px solid #ddd', margin:'20px 0'}}/>
-
-        <div style={{marginBottom: '15px'}}>
-            <label style={{display:'block', marginBottom:'5px', fontWeight:'bold'}}>Mode couleur du tracé</label>
-            <select name="colorMode" onChange={handleChange} value={userProfile.colorMode} style={{width:'100%', padding:'8px'}}>
-              <option value="custom">Couleur personnalisée</option>
-              <option value="original">Couleurs originales des lignes</option>
-            </select>
-        </div>
-
-        {userProfile.colorMode === 'custom' && (
-          <div style={{marginBottom: '15px'}}>
-              <label style={{display:'block', marginBottom:'5px', fontWeight:'bold'}}>Couleur personnalisée</label>
-              <input type="color" name="lineColor" onChange={handleChange} value={userProfile.lineColor} style={{width:'100%', height:'40px'}} />
+            <div className="mb-4">
+              <label className="flex cursor-pointer items-center">
+                <input 
+                  type="checkbox" 
+                  name="showBusLines" 
+                  checked={userProfile.showBusLines || false}
+                  onChange={handleChange}
+                  className="ml-1 mr-2 h-4.5 w-4.5 cursor-pointer"
+                />
+                <span className="font-bold">Afficher les lignes de bus</span>
+              </label>
+            </div>
           </div>
-        )}
 
-        <div>
-          <label htmlFor="">Inactive color lignes</label>
-          <select name="inactiveLineColor" id="">
-            <option value="#f9f9f9">#f9f9f9</option>
-            <option value="#e0e0e0">#e0e0e0</option>
-          </select>
-        </div>
-        
-        <button 
-          onClick={handleDownload}
-          style={{
-            marginTop: '20px', 
-            width: '100%', 
-            padding: '10px', 
-            background: '#333', 
-            color: '#fff', 
-            border: 'none', 
-            cursor: 'pointer'
-          }}
-        >
-          📸 Télécharger ma carte
-        </button>
-      </div>
+          <div className="mb-4">
+            <label className="mb-1 block font-bold">Mode itinéraire</label>
+            <select name="pathfindingMode" onChange={handleChange} value={userProfile.pathfindingMode ?? 'metro'} className="w-full rounded border px-2 py-2">
+              <option value="metro">🚇 Métro uniquement</option>
+              <option value="bus">🚌 Bus uniquement</option>
+              <option value="multimodal">🔀 Multimodal (Métro + Bus)</option>
+            </select>
+          </div>
+
+          { userProfile.mapType === 'schematisee' ? (
+
+            <div className="mb-4">
+              <label className="mb-1 block font-bold">Géométrie</label>
+              <select name="geometry" onChange={handleChange} value={userProfile.geometry} className="w-full rounded border px-2 py-2">
+                <option value="octilineaire">Octilinéaire</option>
+                <option value="concentrique">Concentrique</option>
+                <option value="rectiligne">Rectiligne</option>
+              </select>
+            </div>
+          ) : ( null )}
+
+          <div className="mb-4">
+              <label className="mb-1 block font-bold">Domicile</label>
+              <input 
+                  type="text" 
+                  placeholder="🔍 Rechercher une station..." 
+                  value={searchDomicile}
+                  onChange={(e) => setSearchDomicile(e.target.value)}
+                  className="mb-1 w-full rounded border px-2 py-2"
+              />
+              <select 
+                  name="domicile" 
+                  onChange={(e) => {
+                      handleChange(e);
+                      setSearchDomicile("");
+                  }} 
+                  value={userProfile.domicile} 
+                  className="w-full rounded border px-2 py-2"
+              >
+                  {filteredStationsDomicile.map(station => (
+                      <option key={station.id} value={station.id}>{station.name}</option>
+                  ))}
+              </select>
+          </div>
+
+          <div className="mb-4">
+              <label className="mb-1 block font-bold">Travail</label>
+              <input 
+                  type="text" 
+                  placeholder="🔍 Rechercher une station..." 
+                  value={searchTravail}
+                  onChange={(e) => setSearchTravail(e.target.value)}
+                  className="mb-1 w-full rounded border px-2 py-2"
+              />
+              <select 
+                  name="travail" 
+                  onChange={(e) => {
+                      handleChange(e);
+                      setSearchTravail("");
+                  }} 
+                  value={userProfile.travail} 
+                  className="w-full rounded border px-2 py-2"
+              >
+                  {filteredStationsTravail.map(station => (
+                      <option key={station.id} value={station.id}>{station.name}</option>
+                  ))}
+              </select>
+          </div>
+
+          <SidebarSeparator className="my-4" />
+
+          <div className="mb-4">
+              <label className="mb-1 block font-bold">Mode couleur du tracé</label>
+              <select name="colorMode" onChange={handleChange} value={userProfile.colorMode} className="w-full rounded border px-2 py-2">
+                <option value="custom">Couleur personnalisée</option>
+                <option value="original">Couleurs originales des lignes</option>
+              </select>
+          </div>
+
+          {userProfile.colorMode === 'custom' && (
+            <div className="mb-4">
+                <label className="mb-1 block font-bold">Couleur personnalisée</label>
+                <input type="color" name="lineColor" onChange={handleChange} value={userProfile.lineColor} className="h-10 w-full" />
+            </div>
+          )}
+
+          <div>
+            <label htmlFor="">Inactive color lignes</label>
+            <select name="inactiveLineColor" id="" className="w-full rounded border px-2 py-2">
+              <option value="#f9f9f9">#f9f9f9</option>
+              <option value="#e0e0e0">#e0e0e0</option>
+            </select>
+          </div>
+          </SidebarGroup>
+        </SidebarContent>
+
+        <SidebarFooter className="p-5 pt-2">
+          <Button onClick={handleDownload} className="w-full">
+            📸 Télécharger ma carte
+          </Button>
+        </SidebarFooter>
+      </UISidebar>
   );
 }
