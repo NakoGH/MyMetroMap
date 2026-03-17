@@ -14,7 +14,7 @@ import {
 } from "@/components/ui/dialog"
 import { Label } from "./ui/label";
 import { Textarea } from "./ui/textarea";
-import RatingSlider from "./RatingSlider";
+import StarRating from "./StarRating";
 
 interface SurveyDialogProps {
     currentUserProfile: UserProfile;
@@ -129,35 +129,35 @@ export default function SurveyDialog({ currentUserProfile }: SurveyDialogProps) 
                             <Label className="font-stretch-200%">De 1 à 5 je me reconnais dans ces affirmations</Label>
                             <Field>
                                 <Label htmlFor="question-1">Vous comptez utiliser la carte pour vous déplacer</Label>
-                                <RatingSlider 
+                                <StarRating
                                     value={formData.question1} 
                                     onChange={(val) => setFormData({...formData, question1: val})}
                                 />
                             </Field>
                             <Field>
                                 <Label htmlFor="question-2">Votre carte vous semble claire et agréable à utiliser</Label>
-                                <RatingSlider 
+                                <StarRating 
                                     value={formData.question2} 
                                     onChange={(val) => setFormData({...formData, question2: val})}
                                 />
                             </Field>
                             <Field>
                                 <Label htmlFor="question-3">Le processus de création de la carte est intuitif et rapide</Label>
-                                <RatingSlider 
+                                <StarRating 
                                     value={formData.question3} 
                                     onChange={(val) => setFormData({...formData, question3: val})}
                                 />
                             </Field>
                             <Field>
                                 <Label htmlFor="question-4">Les fonds de carte proposés et les styles de schématisation vous conviennent</Label>
-                                <RatingSlider 
+                                <StarRating 
                                     value={formData.question4} 
                                     onChange={(val) => setFormData({...formData, question4: val})}
                                 />
                             </Field>
                             <Field>
                                 <Label htmlFor="question-5">Les couleurs possibles pour les lignes vous conviennent</Label>
-                                <RatingSlider 
+                                <StarRating 
                                     value={formData.question5} 
                                     onChange={(val) => setFormData({...formData, question5: val})}
                                 />
