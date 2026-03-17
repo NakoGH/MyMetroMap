@@ -11,7 +11,7 @@ import {
   getStationLevel, 
   filterStationsInPath 
 } from './helpers';
-import { stationIdToName, stationNameToId, busStationNameToId, DEFAULT_METRO_STYLE } from './constants';
+import { stationIdToName, stationNameToId, DEFAULT_METRO_STYLE } from './constants';
 
 /**
  * Rend l'image de fond
