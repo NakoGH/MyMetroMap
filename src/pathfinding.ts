@@ -168,7 +168,7 @@ const dijkstra = (
 
   while (u !== null) {
     path.unshift(u);
-    const prev = previous[u];
+    const prev:any = previous[u];
     if (prev !== null) {
       const edge = previousEdge[u]!;
       segments.unshift({ from: prev, to: u, mode: edge.mode, line: edge.line });
