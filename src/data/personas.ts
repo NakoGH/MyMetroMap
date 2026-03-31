@@ -9,7 +9,10 @@ export const persona1: UserProfile = {
     lineColor: '#e60042',
     colorMode: 'custom',
     modeAffichage: 'mobile',
-    basemap: 'cartodb-light'
+    basemap: 'cartodb-light',
+    showMetroLines: true,
+    showBusLines: false,
+    pathfindingMode: 'metro'
 };
 
 export const persona2: UserProfile = {
@@ -21,12 +24,15 @@ export const persona2: UserProfile = {
     lineColor: '#e60042',
     colorMode: 'custom',
     modeAffichage: 'mobile',
-    basemap: 'cartodb-light'
+    basemap: 'cartodb-light',
+    showMetroLines: true,
+    showBusLines: false,
+    pathfindingMode: 'metro'
 };
 
 export const persona3: UserProfile = {
     profession: 'travailleur',
-    domicile: 'gerland',
+    domicile: 'stade_gerland',
     travail: 'cordeliers',
     mapType: 'geographique',
     geometry: 'octilineaire',
@@ -35,7 +41,8 @@ export const persona3: UserProfile = {
     modeAffichage: 'mobile',
     basemap: 'cartodb-light',
     showMetroLines: true,
-    showBusLines: true
+    showBusLines: true,
+    pathfindingMode: 'multimodal'
 };
 
 export const personas = {

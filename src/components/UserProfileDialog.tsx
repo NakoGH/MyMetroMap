@@ -6,7 +6,7 @@ import {
   DialogContent,
   DialogHeader,
   DialogTrigger,
-} from "@/components/ui/dialog"
+} from "@/components/ui/dialog";
 import { personas, type PersonaId } from "../data/personas";
 
 interface UserProfileDialogProps {
@@ -22,27 +22,45 @@ export default function UserProfileDialog({ onChangeProfile }: UserProfileDialog
         setOpenDialog(false);
     };
 
+    const getProfileDescription = (profileNumber: PersonaId) => {
+        const profile = personas[profileNumber];
+
+        const activeModes: string[] = [];
+        if (profile.showMetroLines !== false) activeModes.push("metro");
+        if (profile.showBusLines === true) activeModes.push("bus");
+
+        const displayModes = activeModes.length > 0 ? activeModes.join(" + ") : "aucun";
+        const pathMode = profile.pathfindingMode ?? "metro";
+
+        return `${profile.profession} - ${profile.domicile} vers ${profile.travail}
+    Affichage: ${displayModes}
+    Itineraire: ${pathMode}`;
+    };
+
     return (
         <Dialog open={openDialog} onOpenChange={setOpenDialog}>
-            <DialogTrigger>
+            <DialogTrigger asChild className="mt-4">
                 <Button className="bg-black text-white font-bold">Exemple de Profil utilisateur</Button>
             </DialogTrigger>
-            <DialogContent>
-                <DialogHeader>
+            <DialogContent className="w-[95vw] max-h-[85vh] max-w-5xl overflow-y-auto">
+                <DialogHeader className="text-2xl">
                     Exemples de profils utilisateurs
                 </DialogHeader>
-                <div className="flex flex-row gap-4">
-                    <div className="p-4 rounded bg-gray-100">
+                <div className="grid grid-cols-1 gap-4 md:grid-cols-2 lg:grid-cols-2">
+                        <div className="flex min-w-0 flex-col gap-3 rounded bg-gray-100 p-4">
                         <h3 className="font-bold">Profil 1 - Étudiant</h3>
-                        <Button onClick={() => handleChangerUser(1)}>Profil 1</Button>
+                            <p className="text-sm text-gray-700 wrap-break-word whitespace-pre-line">{getProfileDescription(1)}</p>
+                            <Button className="mt-auto w-full" onClick={() => handleChangerUser(1)}>Choisir ce profil</Button>
                     </div>
-                    <div className="p-4 rounded bg-gray-100">
+                        <div className="flex min-w-0 flex-col gap-3 rounded bg-gray-100 p-4">
                         <h3 className="font-bold">Profil 2 - Étudiant</h3>
-                        <Button onClick={() => handleChangerUser(2)}>Profil 2</Button>
+                            <p className="text-sm text-gray-700 wrap-break-word whitespace-pre-line">{getProfileDescription(2)}</p>
+                            <Button className="mt-auto w-full" onClick={() => handleChangerUser(2)}>Choisir ce profil</Button>
                     </div>
-                    <div className="p-4 rounded bg-gray-100">
-                        <h3 className="font-bold">Profil 3 - Étudiant</h3>
-                        <Button onClick={() => handleChangerUser(3)}>Profil 3</Button>
+                        <div className="flex min-w-0 flex-col gap-3 rounded bg-gray-100 p-4">
+                        <h3 className="font-bold">Profil 3 - Travailleur</h3>
+                            <p className="text-sm text-gray-700 wrap-break-word whitespace-pre-line">{getProfileDescription(3)}</p>
+                            <Button className="mt-auto w-full" onClick={() => handleChangerUser(3)}>Choisir ce profil</Button>
                     </div>
                 </div>
             </DialogContent>

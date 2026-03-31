@@ -9,13 +9,15 @@ interface HeaderProps {
 
 export default function Header({ handleChangeUserProfil, currentUserProfile }: HeaderProps) {
     return (
-        <header className="sticky top-0 z-50 flex items-center justify-between bg-[#282c34] px-5 py-1.5 text-white ">
+        <header className="sticky top-0 z-50 flex items-center justify-between bg-[#3a3f4b] px-5 py-1.5 text-white">
             <h1 className="text-3xl font-semibold">My Metro Map</h1>
-            <div className="flex">
+            <div className="flex justify-center">
                 <div className="">
                     <SurveyDialog currentUserProfile={currentUserProfile} />
                 </div>
-                <UserProfileDialog onChangeProfile={handleChangeUserProfil} />
+                <div className="justify-center">
+                    <UserProfileDialog onChangeProfile={handleChangeUserProfil} />
+                </div>
             </div>
         </header>
     );
