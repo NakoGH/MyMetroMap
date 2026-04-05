@@ -9,6 +9,7 @@ export interface StaticMapProps {
   geoJsonData: any;
   pathStations: string[];
   busGeoJsonData?: any;
+  onSvgReady?: (svg: SVGSVGElement | null) => void;
 }
 
 export interface LayerConfig {

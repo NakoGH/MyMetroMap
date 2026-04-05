@@ -52,6 +52,7 @@ export const renderLines = (
     .data(lines)
     .enter()
     .append("path")
+    .attr("class", `${layerName}-line zoom-line`)
     .attr("d", (d: any) => pathGenerator(d))
     .attr("fill", "none")
     .attr("stroke", (d: any) => {
@@ -59,6 +60,10 @@ export const renderLines = (
       return getLineColor(d, isActive, userProfile);
     })
     .attr("stroke-width", (d: any) => {
+      const isActive = isLinkInPath(d, pathStations, stations, nameToId);
+      return isActive ? style.strokeWidth.active : style.strokeWidth.inactive;
+    })
+    .attr("data-base-stroke-width", (d: any) => {
       const isActive = isLinkInPath(d, pathStations, stations, nameToId);
       return isActive ? style.strokeWidth.active : style.strokeWidth.inactive;
     })
@@ -104,11 +109,16 @@ export const renderStations = (
   
   // Cercle de la station (plus petit pour les bus)
   const isBus = layerName === 'bus';
+  const baseRadius = isBus ? 2 : 4;
+  const baseStrokeWidth = isBus ? 1 : 2;
   stationNodes.append("circle")
-    .attr("r", isBus ? 2 : 4)
+    .attr("class", "station-circle zoom-station-circle")
+    .attr("r", baseRadius)
+    .attr("data-base-radius", baseRadius)
+    .attr("data-base-stroke-width", baseStrokeWidth)
     .attr("fill", "white")
     .attr("stroke", isBus ? "#999" : "#333")
-    .attr("stroke-width", isBus ? 1 : 2);
+    .attr("stroke-width", baseStrokeWidth);
   
   // Label de la station
   stationNodes.append("text")
@@ -123,6 +133,8 @@ export const renderStations = (
     .attr("font-size", isBus ? "7px" : "10px")
     .attr("font-family", "Arial, sans-serif")
     .attr("font-weight", isBus ? "normal" : "bold")
+    .attr("data-base-font-size", isBus ? 7 : 10)
+    .attr("data-base-stroke-width", 3)
     .style("paint-order", "stroke")
     .style("stroke", "white")
     .style("stroke-width", "3px")
@@ -153,6 +165,7 @@ export const renderUserMarkers = (
       .attr("dy", -25)
       .attr("text-anchor", "middle")
       .attr("font-size", "18px")
+      .attr("data-base-font-size", 18)
       .attr("class", "user-marker home-marker");
   }
   
@@ -164,6 +177,7 @@ export const renderUserMarkers = (
       .attr("dy", domicileName === travailName ? -40 : -25)
       .attr("text-anchor", "middle")
       .attr("font-size", "18px")
+      .attr("data-base-font-size", 18)
       .attr("class", "user-marker work-marker");
   }
 };
@@ -175,8 +189,21 @@ export const setupZoom = (
   svg: d3.Selection<SVGSVGElement, unknown, null, undefined>,
   g: d3.Selection<SVGGElement, unknown, null, undefined>,
   scaleExtent: [number, number],
-  labelThresholds: { level1: number; level2: number; level3: number }
+  labelThresholds: { level1: number; level2: number; level3: number },
+  transitionDuration: number,
+  semantic: {
+    lineStrokeWidth: { min: number; max: number };
+    stationRadius: { min: number; max: number };
+    stationStrokeWidth: { min: number; max: number };
+    markerFontSize: { min: number; max: number };
+    labelFontSize: { min: number; max: number };
+    labelStrokeWidth: { min: number; max: number };
+  }
 ): void => {
+  const clamp = (value: number, min: number, max: number): number => {
+    return Math.max(min, Math.min(max, value));
+  };
+
   const zoom = d3.zoom<SVGSVGElement, unknown>()
     .scaleExtent(scaleExtent)
     .on("zoom", (event) => {
@@ -185,30 +212,54 @@ export const setupZoom = (
       
       // Zoom sémantique: affichage conditionnel des labels
       g.selectAll(".station-label-level-1")
-        .transition()
-        .duration(200)
         .style("opacity", 1);
       
       g.selectAll(".station-label-level-2")
-        .transition()
-        .duration(200)
         .style("opacity", k > labelThresholds.level2 ? 1 : 0);
       
       g.selectAll(".station-label-level-3")
-        .transition()
-        .duration(200)
         .style("opacity", k > labelThresholds.level3 ? 1 : 0);
       
       // Taille adaptative des labels
-      g.selectAll(".station-label")
-        .attr("font-size", `${10 / Math.sqrt(k)}px`);
+      g.selectAll<SVGTextElement, unknown>(".station-label")
+        .attr("font-size", function () {
+          const baseFontSize = Number(this.getAttribute("data-base-font-size") ?? 10);
+          return `${clamp(baseFontSize / k, semantic.labelFontSize.min, semantic.labelFontSize.max)}px`;
+        })
+        .style("stroke-width", function () {
+          const baseStrokeWidth = Number(this.getAttribute("data-base-stroke-width") ?? 3);
+          return `${clamp(baseStrokeWidth / k, semantic.labelStrokeWidth.min, semantic.labelStrokeWidth.max)}px`;
+        });
       
       // Labels bus : visibles uniquement à fort zoom
       g.selectAll(".bus-station-label")
-        .transition()
-        .duration(200)
-        .style("opacity", k > 3 ? 0.8 : 0)
-        .attr("font-size", `${7 / Math.sqrt(k)}px`);
+        .style("opacity", k > 3 ? 0.8 : 0);
+
+      // True semantic zoom: épaisseur de lignes constante en pixels écran.
+      g.selectAll<SVGPathElement, unknown>(".zoom-line")
+        .attr("stroke-width", function () {
+          const baseStrokeWidth = Number(this.getAttribute("data-base-stroke-width") ?? 1);
+          return clamp(baseStrokeWidth / k, semantic.lineStrokeWidth.min, semantic.lineStrokeWidth.max);
+        });
+
+      // True semantic zoom: taille des stations constante en pixels écran.
+      g.selectAll<SVGCircleElement, unknown>(".zoom-station-circle")
+        .attr("r", function () {
+          const baseRadius = Number(this.getAttribute("data-base-radius") ?? 2);
+          return clamp(baseRadius / k, semantic.stationRadius.min, semantic.stationRadius.max);
+        })
+        .attr("stroke-width", function () {
+          const baseStrokeWidth = Number(this.getAttribute("data-base-stroke-width") ?? 1);
+          return clamp(baseStrokeWidth / k, semantic.stationStrokeWidth.min, semantic.stationStrokeWidth.max);
+        });
+
+      // True semantic zoom: icônes domicile/travail constantes en pixels écran.
+      g.selectAll<SVGTextElement, unknown>(".user-marker")
+        .attr("font-size", function () {
+          const baseFontSize = Number(this.getAttribute("data-base-font-size") ?? 18);
+          return `${clamp(baseFontSize / k, semantic.markerFontSize.min, semantic.markerFontSize.max)}px`;
+        })
+        .style("transition", `font-size ${transitionDuration}ms linear`);
     }
 );
   

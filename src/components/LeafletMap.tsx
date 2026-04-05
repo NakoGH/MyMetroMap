@@ -2,7 +2,7 @@ import React, { useMemo } from 'react';
 import 'leaflet/dist/leaflet.css';
 import { MapContainer, TileLayer, Polyline, CircleMarker, Tooltip, Marker, GeoJSON } from 'react-leaflet';
 import L from 'leaflet';
-import type { UserProfile, NetworkData, Link } from '../types';
+import type { UserProfile, NetworkData, Link, DisplayMode } from '../types';
 import rawData from '../data/lyon_metro.json';
 
 import icon from 'leaflet/dist/images/marker-icon.png';
@@ -26,14 +26,60 @@ interface LeafletMapProps {
 }
 
 const LeafletMap: React.FC<LeafletMapProps> = ({ userProfile, pathStations, busData, busGeoJsonData }) => {
+  const displayMode: DisplayMode = userProfile.displayMode ?? 'full-network';
+  const isPathMode = displayMode === 'path';
+  const isSelectedLinesMode = displayMode === 'selected-lines';
+  const isFullNetworkMode = displayMode === 'full-network';
+
+  const isMetroNetworkVisible = isFullNetworkMode ? true : userProfile.showMetroLines !== false;
+  const isBusNetworkVisible = isFullNetworkMode ? true : userProfile.showBusLines === true;
+
+  const visibleMetroLines = isFullNetworkMode ? undefined : userProfile.metroVisibleLines;
+  const visibleBusLines = isFullNetworkMode ? undefined : userProfile.busVisibleLines;
+
+  const hasVisibleMetroLines = !visibleMetroLines || visibleMetroLines.length > 0;
+  const hasVisibleBusLines = !visibleBusLines || visibleBusLines.length > 0;
+
+  const isMetroLineVisible = (line: string) => {
+    if (!visibleMetroLines) return true;
+    return visibleMetroLines.includes(line);
+  };
+
+  const isBusLineVisible = (label?: string) => {
+    if (!visibleBusLines) return true;
+    if (!label) return true;
+    return visibleBusLines.includes(label);
+  };
   
   // Fonction utilitaire pour savoir si un lien est actif (même logique que D3)
   const isLinkActive = (link: Link) => {
+    if (!isPathMode) return true;
     if (pathStations.length < 2) return true;
     const sIndex = pathStations.indexOf(link.source);
     const tIndex = pathStations.indexOf(link.target);
     return sIndex !== -1 && tIndex !== -1 && Math.abs(sIndex - tIndex) === 1;
   };
+
+  const displayedMetroStations = useMemo(() => {
+    if (!isMetroNetworkVisible || !hasVisibleMetroLines) return [];
+
+    if (isPathMode) {
+      return data.stations.filter((station) => pathStations.includes(station.id));
+    }
+
+    if (isFullNetworkMode) {
+      return data.stations;
+    }
+
+    if (isSelectedLinesMode) {
+      const selectedLines = new Set(visibleMetroLines ?? []);
+      return data.stations.filter((station) =>
+        Array.isArray(station.lines) && station.lines.some((line) => selectedLines.has(line))
+      );
+    }
+
+    return data.stations;
+  }, [hasVisibleMetroLines, isFullNetworkMode, isMetroNetworkVisible, isPathMode, isSelectedLinesMode, pathStations, visibleMetroLines]);
 
   // ── Mapping GeoJSON hex Point id → bus network node ID ────────────────
   const geoIdToBusId = useMemo(() => {
@@ -68,7 +114,7 @@ const LeafletMap: React.FC<LeafletMapProps> = ({ userProfile, pathStations, busD
 
   // ── Set des IDs de features GeoJSON actives (sur le chemin) ───────────
   const activeBusFeatureIds = useMemo(() => {
-    if (!busGeoJsonData || pathStations.length < 2) return new Set<string>();
+    if (!isPathMode || !busGeoJsonData || pathStations.length < 2) return new Set<string>();
     const activeSet = new Set<string>();
     for (const f of busGeoJsonData.features || []) {
       if (f.geometry.type !== 'LineString') continue;
@@ -82,7 +128,7 @@ const LeafletMap: React.FC<LeafletMapProps> = ({ userProfile, pathStations, busD
       }
     }
     return activeSet;
-  }, [busGeoJsonData, pathStations, geoIdToBusId]);
+  }, [busGeoJsonData, geoIdToBusId, isPathMode, pathStations]);
 
   // Configuration des fonds de carte
   const getBasemapConfig = () => {
@@ -126,7 +172,9 @@ const LeafletMap: React.FC<LeafletMapProps> = ({ userProfile, pathStations, busD
       />
 
       {/* 2. LES LIGNES DE MÉTRO */}
-      {userProfile.showMetroLines !== false && data.links.map((link, i) => {
+      {isMetroNetworkVisible && hasVisibleMetroLines && data.links
+        .filter((link) => isMetroLineVisible(link.line))
+        .map((link, i) => {
         const source = data.stations.find(s => s.id === link.source);
         const target = data.stations.find(s => s.id === link.target);
 
@@ -153,16 +201,25 @@ const LeafletMap: React.FC<LeafletMapProps> = ({ userProfile, pathStations, busD
       })}
 
       {/* 2b. LIGNES DE BUS (GeoJSON complet + highlighting chemin) */}
-      {userProfile.showBusLines && busGeoJsonData && (
+      {isBusNetworkVisible && hasVisibleBusLines && busGeoJsonData && (
         <GeoJSON
           key={`bus-geojson-${activeBusFeatureIds.size}-${pathStations.length}-${userProfile.colorMode}-${userProfile.lineColor}`}
           data={busGeoJsonData}
           style={(feature) => {
             if (feature?.geometry.type === 'LineString') {
-              const hasPath = pathStations.length >= 2;
+              const hasPath = isPathMode && pathStations.length >= 2;
               const featureId = feature.properties?.id as string;
               const isActive = hasPath && activeBusFeatureIds.has(featureId);
               const color = feature.properties?.lines?.[0]?.color;
+              const lineLabel = feature.properties?.lines?.[0]?.label as string | undefined;
+
+              if (!isBusLineVisible(lineLabel)) {
+                return {
+                  color: '#000000',
+                  weight: 0,
+                  opacity: 0,
+                };
+              }
 
               if (isActive) {
                 return {
@@ -173,6 +230,17 @@ const LeafletMap: React.FC<LeafletMapProps> = ({ userProfile, pathStations, busD
                   opacity: 0.9,
                 };
               }
+
+              if (!hasPath) {
+                return {
+                  color: userProfile.colorMode === 'custom'
+                    ? userProfile.lineColor
+                    : (color ? `#${color}` : '#778186'),
+                  weight: 3,
+                  opacity: 0.75,
+                };
+              }
+
               // Lignes inactives / pas de chemin
               return {
                 color: hasPath ? '#ccc' : (color ? `#${color}` : '#778186'),
@@ -186,11 +254,11 @@ const LeafletMap: React.FC<LeafletMapProps> = ({ userProfile, pathStations, busD
           }}
           pointToLayer={(_feature, latlng) => {
             return L.circleMarker(latlng, {
-              radius: 3,
+              radius: hasVisibleBusLines && isPathMode ? 3 : 0,
               color: '#778186',
               weight: 1,
               fillColor: '#fff',
-              fillOpacity: 0.8,
+              fillOpacity: hasVisibleBusLines && isPathMode ? 0.8 : 0,
             });
           }}
           onEachFeature={(feature, layer) => {
@@ -205,8 +273,7 @@ const LeafletMap: React.FC<LeafletMapProps> = ({ userProfile, pathStations, busD
       )}
 
       {/* 3. LES STATIONS DE MÉTRO */}
-      {userProfile.showMetroLines !== false && data.stations
-        .filter(s => pathStations.includes(s.id))
+      {isMetroNetworkVisible && hasVisibleMetroLines && displayedMetroStations
         .map((station) => (
         <CircleMarker
           key={station.id}
@@ -227,7 +294,7 @@ const LeafletMap: React.FC<LeafletMapProps> = ({ userProfile, pathStations, busD
       ))}
 
       {/* 3b. STATIONS DE BUS SUR LE CHEMIN */}
-      {userProfile.showBusLines && busData && busData.stations
+      {isPathMode && isBusNetworkVisible && hasVisibleBusLines && busData && busData.stations
         .filter(s => pathStations.includes(s.id))
         .map((station) => (
         <CircleMarker
@@ -248,7 +315,7 @@ const LeafletMap: React.FC<LeafletMapProps> = ({ userProfile, pathStations, busD
       ))}
 
       {/* 4. MARQUEURS SPÉCIAUX (DOMICILE / TRAVAIL) */}
-      {data.stations
+      {isPathMode && data.stations
         .filter(s => s.id === userProfile.domicile || s.id === userProfile.travail)
         .map(s => (
           <Marker 
@@ -262,7 +329,7 @@ const LeafletMap: React.FC<LeafletMapProps> = ({ userProfile, pathStations, busD
       ))}
 
       {/* 4b. MARQUEURS BUS (DOMICILE / TRAVAIL si station bus) */}
-      {busData && busData.stations
+      {isPathMode && busData && busData.stations
         .filter(s => s.id === userProfile.domicile || s.id === userProfile.travail)
         .map(s => (
           <Marker 

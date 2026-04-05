@@ -1,5 +1,5 @@
 import { useMemo, useState } from "react";
-import type { UserProfile } from "../types";
+import type { DisplayMode, UserProfile } from "../types";
 import { stationsList } from "../data/stations";
 import busData from "../data/lyon_bus.json";
 import {
@@ -31,9 +31,36 @@ const allStationsList = [
   ...busStationsList.map(s => ({ id: s.id, name: `🚌 ${s.name}`, network: 'bus' as const })),
 ];
 
-export default function Sidebar({ userProfile, handleChange, handleDownload }: { userProfile: UserProfile; handleChange: (e: React.ChangeEvent<HTMLSelectElement | HTMLInputElement>) => void; handleDownload: () => void }) {
+interface SidebarProps {
+  userProfile: UserProfile;
+  handleChange: (e: React.ChangeEvent<HTMLSelectElement | HTMLInputElement>) => void;
+  handleDownload: (format: 'png' | 'svg') => void;
+  metroLineOptions: string[];
+  busLineOptions: string[];
+  onMetroVisibleLinesChange: (lines: string[]) => void;
+  onBusVisibleLinesChange: (lines: string[]) => void;
+}
+
+export default function Sidebar({
+  userProfile,
+  handleChange,
+  handleDownload,
+  metroLineOptions,
+  busLineOptions,
+  onMetroVisibleLinesChange,
+  onBusVisibleLinesChange,
+}: SidebarProps) {
     const [searchDomicile, setSearchDomicile] = useState("");
     const [searchTravail, setSearchTravail] = useState("");
+  const [exportFormat, setExportFormat] = useState<'png' | 'svg'>('svg');
+
+    const handleMultiSelectChange = (
+      e: React.ChangeEvent<HTMLSelectElement>,
+      onChange: (lines: string[]) => void,
+    ) => {
+      const values = Array.from(e.target.selectedOptions).map((option) => option.value);
+      onChange(values);
+    };
 
     // Sélection dynamique de la liste de stations selon le mode de pathfinding
     const activeStations = useMemo(() => {
@@ -82,31 +109,95 @@ export default function Sidebar({ userProfile, handleChange, handleDownload }: {
 
           <div className="mb-4"> 
             <h2 className="text-md font-bold">Modes de transport</h2>
-            <div className="mb-4">
-              <label className="flex cursor-pointer items-center">
-                <input 
-                  type="checkbox" 
-                  name="showMetroLines" 
-                  checked={userProfile.showMetroLines !== false}
-                  onChange={handleChange} 
-                  className="ml-1 mr-2 h-4.5 w-4.5 cursor-pointer"
-                  />
-                <span className="font-bold">Afficher les lignes de métro</span>
-              </label>
-            </div>
 
             <div className="mb-4">
-              <label className="flex cursor-pointer items-center">
-                <input 
-                  type="checkbox" 
-                  name="showBusLines" 
-                  checked={userProfile.showBusLines || false}
-                  onChange={handleChange}
-                  className="ml-1 mr-2 h-4.5 w-4.5 cursor-pointer"
-                />
-                <span className="font-bold">Afficher les lignes de bus</span>
-              </label>
+              <label className="mb-1 block font-bold">Mode d'affichage</label>
+              <select
+                name="displayMode"
+                onChange={handleChange}
+                value={userProfile.displayMode ?? 'full-network'}
+                className="w-full rounded border px-2 py-2"
+              >
+                <option value={'path' satisfies DisplayMode}>Trajet calcule</option>
+                <option value={'selected-lines' satisfies DisplayMode}>Lignes selectionnees (completes)</option>
+                <option value={'full-network' satisfies DisplayMode}>Reseau complet (metro + bus)</option>
+              </select>
+              <p className="mt-1 text-xs text-muted-foreground">
+                En mode reseau complet, les filtres ligne par ligne sont ignores.
+              </p>
             </div>
+
+            {userProfile.displayMode !== 'full-network' && (
+              <div className="mb-4">
+                <label className="flex cursor-pointer items-center">
+                  <input 
+                    type="checkbox" 
+                    name="showMetroLines" 
+                    checked={userProfile.showMetroLines !== false}
+                    onChange={handleChange} 
+                    className="ml-1 mr-2 h-4.5 w-4.5 cursor-pointer"
+                    />
+                  <span className="font-bold">Afficher les lignes de métro</span>
+                </label>
+              </div>
+            )}
+
+            {userProfile.showMetroLines !== false && userProfile.displayMode !== 'full-network' && (
+              <div className="mb-4">
+                <label className="mb-1 block text-sm font-semibold">Lignes metro visibles</label>
+                <select
+                  multiple
+                  size={Math.min(6, Math.max(3, metroLineOptions.length))}
+                  value={userProfile.metroVisibleLines ?? metroLineOptions}
+                  onChange={(e) => handleMultiSelectChange(e, onMetroVisibleLinesChange)}
+                  className="w-full rounded border px-2 py-2"
+                >
+                  {metroLineOptions.map((line) => (
+                    <option key={line} value={line}>{line}</option>
+                  ))}
+                </select>
+                <p className="mt-1 text-xs text-muted-foreground">Ctrl/Cmd + clic pour sélectionner plusieurs lignes.</p>
+              </div>
+            )}
+
+            {userProfile.displayMode !== 'full-network' && (
+              <div className="mb-4">
+                <label className="flex cursor-pointer items-center">
+                  <input 
+                    type="checkbox" 
+                    name="showBusLines" 
+                    checked={userProfile.showBusLines || false}
+                    onChange={handleChange}
+                    className="ml-1 mr-2 h-4.5 w-4.5 cursor-pointer"
+                  />
+                  <span className="font-bold">Afficher les lignes de bus</span>
+                </label>
+              </div>
+            )}
+
+            {userProfile.displayMode === 'full-network' && (
+              <p className="mb-4 text-xs text-muted-foreground">
+                En reseau complet, metro et bus sont affiches en entier.
+              </p>
+            )}
+
+            {userProfile.showBusLines && userProfile.displayMode !== 'full-network' && (
+              <div className="mb-4">
+                <label className="mb-1 block text-sm font-semibold">Lignes bus visibles</label>
+                <select
+                  multiple
+                  size={Math.min(10, Math.max(4, busLineOptions.length))}
+                  value={userProfile.busVisibleLines ?? busLineOptions}
+                  onChange={(e) => handleMultiSelectChange(e, onBusVisibleLinesChange)}
+                  className="w-full rounded border px-2 py-2"
+                >
+                  {busLineOptions.map((line) => (
+                    <option key={line} value={line}>{line}</option>
+                  ))}
+                </select>
+                <p className="mt-1 text-xs text-muted-foreground">Ctrl/Cmd + clic pour sélectionner plusieurs lignes.</p>
+              </div>
+            )}
           </div>
 
           <div className="mb-4">
@@ -206,9 +297,19 @@ export default function Sidebar({ userProfile, handleChange, handleDownload }: {
         </SidebarContent>
 
         <SidebarFooter className="p-5 pt-2">
-          <Button onClick={handleDownload} className="w-full">
-            📸 Télécharger ma carte
-          </Button>
+          <div className="flex w-full flex-col gap-2">
+            <select
+              value={exportFormat}
+              onChange={(e) => setExportFormat(e.target.value as 'png' | 'svg')}
+              className="w-full rounded border px-2 py-2"
+            >
+              <option value="svg">SVG</option>
+              <option value="png">PNG</option>
+            </select>
+            <Button onClick={() => handleDownload(exportFormat)} className="w-full">
+              📸 Exporter la carte
+            </Button>
+          </div>
         </SidebarFooter>
       </UISidebar>
   );
