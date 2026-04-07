@@ -36,6 +36,7 @@ const LeafletMap: React.FC<LeafletMapProps> = ({ userProfile, pathStations, busD
 
   const visibleMetroLines = isFullNetworkMode ? undefined : userProfile.metroVisibleLines;
   const visibleBusLines = isFullNetworkMode ? undefined : userProfile.busVisibleLines;
+  const showStationLabels = userProfile.showStationLabels !== false;
 
   const hasVisibleMetroLines = !visibleMetroLines || visibleMetroLines.length > 0;
   const hasVisibleBusLines = !visibleBusLines || visibleBusLines.length > 0;
@@ -262,7 +263,7 @@ const LeafletMap: React.FC<LeafletMapProps> = ({ userProfile, pathStations, busD
             });
           }}
           onEachFeature={(feature, layer) => {
-            if (feature.geometry.type === 'Point' && feature.properties?.station_label) {
+            if (showStationLabels && feature.geometry.type === 'Point' && feature.properties?.station_label) {
               layer.bindTooltip(
                 feature.properties.station_label,
                 { direction: 'top', offset: [0, -5], opacity: 0.9 }
@@ -286,10 +287,11 @@ const LeafletMap: React.FC<LeafletMapProps> = ({ userProfile, pathStations, busD
             fillOpacity: 1
           }}
         >
-          {/* Tooltip au survol */}
-          <Tooltip direction="top" offset={[0, -5]} opacity={1}>
-            {station.name}
-          </Tooltip>
+          {showStationLabels && (
+            <Tooltip direction="top" offset={[0, -5]} opacity={1}>
+              {station.name}
+            </Tooltip>
+          )}
         </CircleMarker>
       ))}
 
@@ -308,9 +310,11 @@ const LeafletMap: React.FC<LeafletMapProps> = ({ userProfile, pathStations, busD
             fillOpacity: 1
           }}
         >
-          <Tooltip direction="top" offset={[0, -5]} opacity={1}>
-            🚌 {station.name}
-          </Tooltip>
+          {showStationLabels && (
+            <Tooltip direction="top" offset={[0, -5]} opacity={1}>
+              🚌 {station.name}
+            </Tooltip>
+          )}
         </CircleMarker>
       ))}
 

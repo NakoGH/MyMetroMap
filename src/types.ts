@@ -52,6 +52,7 @@ export interface UserProfile {
   basemap?: 'osm' | 'cartodb-light' | 'cartodb-dark' | 'satellite';
   showMetroLines?: boolean; // Afficher ou non les lignes de métro
   showBusLines?: boolean; // Afficher ou non les lignes de bus
+  showStationLabels?: boolean; // Afficher ou non les labels de stations
   metroVisibleLines?: string[]; // Lignes metro visibles (ex: ['A', 'B'])
   busVisibleLines?: string[]; // Lignes bus visibles (ex: ['C1', 'C2'])
   displayMode?: DisplayMode; // Mode d'affichage: trajet, lignes sélectionnées, ou réseau complet

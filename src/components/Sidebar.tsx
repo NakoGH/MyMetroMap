@@ -181,6 +181,19 @@ export default function Sidebar({
               </p>
             )}
 
+            <div className="mb-4">
+              <label className="flex cursor-pointer items-center">
+                <input
+                  type="checkbox"
+                  name="showStationLabels"
+                  checked={userProfile.showStationLabels !== false}
+                  onChange={handleChange}
+                  className="ml-1 mr-2 h-4.5 w-4.5 cursor-pointer"
+                />
+                <span className="font-bold">Afficher les labels de stations</span>
+              </label>
+            </div>
+
             {userProfile.showBusLines && userProfile.displayMode !== 'full-network' && (
               <div className="mb-4">
                 <label className="mb-1 block text-sm font-semibold">Lignes bus visibles</label>

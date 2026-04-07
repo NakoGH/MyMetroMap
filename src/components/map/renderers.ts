@@ -94,7 +94,8 @@ export const renderStations = (
       ? feature.properties.lines
           .map((line) => line?.label)
           .filter((label): label is string => typeof label === 'string' && label.length > 0)
-      : []
+      : [],
+  showStationLabels: boolean = true
 ): d3.Selection<SVGGElement, GeoJsonFeature, SVGGElement, unknown> => {
   const stationsGroup = g.append("g").attr("class", `${layerName}-stations-layer`);
   
@@ -131,29 +132,31 @@ export const renderStations = (
     .attr("stroke", isBus ? "#999" : "#333")
     .attr("stroke-width", baseStrokeWidth);
   
-  // Label de la station
-  stationNodes.append("text")
-    .attr("class", (d: any) => {
-      if (isBus) return `station-label bus-station-label`;
-      const level = getStationLevel(d.properties.station_label);
-      return `station-label station-label-level-${level}`;
-    })
-    .text((d: any) => d.properties.station_label)
-    .attr("dy", -10)
-    .attr("text-anchor", "middle")
-    .attr("font-size", isBus ? "7px" : "10px")
-    .attr("font-family", "Arial, sans-serif")
-    .attr("font-weight", isBus ? "normal" : "bold")
-    .attr("data-base-font-size", isBus ? 7 : 10)
-    .attr("data-base-stroke-width", 3)
-    .style("paint-order", "stroke")
-    .style("stroke", "white")
-    .style("stroke-width", "3px")
-    .style("opacity", (d: any) => {
-      if (isBus) return 0; // Labels bus masqués par défaut, visibles au zoom
-      const level = getStationLevel(d.properties.station_label);
-      return level === 1 ? 1 : 0; // Seul niveau 1 visible au démarrage
-    });
+  if (showStationLabels) {
+    // Label de la station
+    stationNodes.append("text")
+      .attr("class", (d: any) => {
+        if (isBus) return `station-label bus-station-label`;
+        const level = getStationLevel(d.properties.station_label);
+        return `station-label station-label-level-${level}`;
+      })
+      .text((d: any) => d.properties.station_label)
+      .attr("dy", -10)
+      .attr("text-anchor", "middle")
+      .attr("font-size", isBus ? "7px" : "10px")
+      .attr("font-family", "Arial, sans-serif")
+      .attr("font-weight", isBus ? "normal" : "bold")
+      .attr("data-base-font-size", isBus ? 7 : 10)
+      .attr("data-base-stroke-width", 3)
+      .style("paint-order", "stroke")
+      .style("stroke", "white")
+      .style("stroke-width", "3px")
+      .style("opacity", (d: any) => {
+        if (isBus) return 0; // Labels bus masqués par défaut, visibles au zoom
+        const level = getStationLevel(d.properties.station_label);
+        return level === 1 ? 1 : 0; // Seul niveau 1 visible au démarrage
+      });
+  }
   
   return stationNodes;
 };

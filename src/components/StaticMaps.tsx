@@ -103,6 +103,7 @@ const StaticMap: React.FC<StaticMapProps> = ({
 
     const hasVisibleMetroLines = !visibleMetroLines || visibleMetroLines.length > 0;
     const hasVisibleBusLines = !visibleBusLines || visibleBusLines.length > 0;
+    const showStationLabels = userProfile.showStationLabels !== false;
 
     const isVisibleBySelection = (labels: string[], visibleLines?: string[]) => {
       if (!visibleLines) return true;
@@ -164,7 +165,8 @@ const StaticMap: React.FC<StaticMapProps> = ({
             busStationNameToId,  // mapping nom → ID bus
             visibleBusLines,
             busLines,
-            getFeatureLabels
+            getFeatureLabels,
+            showStationLabels
           );
         }
       }
@@ -193,7 +195,8 @@ const StaticMap: React.FC<StaticMapProps> = ({
         undefined,
         visibleMetroLines,
         filteredMetroLines,
-        getFeatureLabels
+        getFeatureLabels,
+        showStationLabels
       );
 
       // 7. MARQUEURS UTILISATEUR (Domicile/Travail)
