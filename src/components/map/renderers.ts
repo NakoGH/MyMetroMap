@@ -9,7 +9,8 @@ import {
   getLineColor, 
   isLinkInPath, 
   getStationLevel, 
-  filterStationsInPath 
+  filterStationsInPath,
+  filterStationsByLines
 } from './helpers';
 import { stationIdToName, stationNameToId, DEFAULT_METRO_STYLE } from './constants';
 
@@ -85,13 +86,23 @@ export const renderStations = (
   projection: d3.GeoProjection,
   pathStations: string[],
   layerName: string = 'metro',
-  nameToId: Record<string, string> = stationNameToId
+  nameToId: Record<string, string> = stationNameToId,
+  visibleLines?: string[],
+  linesForSelection: GeoJsonFeature[] = [],
+  getFeatureLabels: (feature: GeoJsonFeature) => string[] = (feature) =>
+    Array.isArray(feature.properties.lines)
+      ? feature.properties.lines
+          .map((line) => line?.label)
+          .filter((label): label is string => typeof label === 'string' && label.length > 0)
+      : []
 ): d3.Selection<SVGGElement, GeoJsonFeature, SVGGElement, unknown> => {
   const stationsGroup = g.append("g").attr("class", `${layerName}-stations-layer`);
   
-  // Pour les bus (pas de path), afficher toutes les stations ; pour le métro, filtrer
+  // Priorité: filtre par chemin, sinon filtre par lignes visibles, sinon toutes les stations.
   const displayedStations = pathStations.length > 0
     ? filterStationsInPath(stations, pathStations, nameToId)
+    : visibleLines
+      ? filterStationsByLines(stations, visibleLines, linesForSelection, getFeatureLabels)
     : stations;
   
   const stationNodes = stationsGroup.selectAll("g")

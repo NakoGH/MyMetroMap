@@ -89,6 +89,46 @@ export const filterStationsInPath = (
 };
 
 /**
+ * Filtre les stations selon les lignes visibles.
+ * Une station est conservée si elle correspond à une extrémité de segment
+ * appartenant à au moins une ligne visible.
+ */
+export const filterStationsByLines = (
+  stations: GeoJsonFeature[],
+  visibleLines: string[],
+  lines: GeoJsonFeature[],
+  getFeatureLabels: (feature: GeoJsonFeature) => string[]
+): GeoJsonFeature[] => {
+  if (visibleLines.length === 0 || lines.length === 0) return [];
+
+  const tolerance = 0.0001;
+  const matchesCoords = (a: number[], b: number[]): boolean => {
+    return Math.abs(a[0] - b[0]) < tolerance && Math.abs(a[1] - b[1]) < tolerance;
+  };
+
+  const linesWithVisibleLabels = lines.filter((line) => {
+    const labels = getFeatureLabels(line);
+    return labels.some((label) => visibleLines.includes(label));
+  });
+
+  if (linesWithVisibleLabels.length === 0) return [];
+
+  return stations.filter((station) => {
+    const stationCoords = station.geometry.coordinates as number[];
+    if (stationCoords.length < 2) return false;
+
+    return linesWithVisibleLabels.some((line) => {
+      const coords = line.geometry.coordinates as number[][];
+      if (!coords || coords.length < 2) return false;
+
+      const start = coords[0];
+      const end = coords[coords.length - 1];
+      return matchesCoords(stationCoords, start) || matchesCoords(stationCoords, end);
+    });
+  });
+};
+
+/**
  * Sépare les features GeoJSON par type de géométrie
  */
 export const separateFeaturesByType = (geoJsonData: any) => {

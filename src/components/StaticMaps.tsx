@@ -85,6 +85,10 @@ const StaticMap: React.FC<StaticMapProps> = ({
     };
 
     const isBusLabel = (label: string) => /^C\d/.test(label) || /^C\d+E$/.test(label);
+    const getMetroLabelsOnly = (feature: any): string[] => {
+      return getFeatureLabels(feature).filter((label) => !isBusLabel(label));
+    };
+
     const isMergedOctiData = userProfile.geometry === 'octilineaire';
     const displayMode = userProfile.displayMode ?? 'full-network';
     const isPathMode = displayMode === 'path';
@@ -111,7 +115,7 @@ const StaticMap: React.FC<StaticMapProps> = ({
       : [];
 
     const metroLines = isMergedOctiData
-      ? rawLines.filter((line: any) => !getFeatureLabels(line).some((label) => isBusLabel(label)))
+      ? rawLines.filter((line: any) => getMetroLabelsOnly(line).length > 0)
       : rawLines;
 
     const filteredMetroLines = metroLines.filter((line: any) =>
@@ -157,7 +161,10 @@ const StaticMap: React.FC<StaticMapProps> = ({
             projection,
             effectivePathStations,
             'bus',
-            busStationNameToId  // mapping nom → ID bus
+            busStationNameToId,  // mapping nom → ID bus
+            visibleBusLines,
+            busLines,
+            getFeatureLabels
           );
         }
       }
@@ -182,7 +189,11 @@ const StaticMap: React.FC<StaticMapProps> = ({
         metroStations,
         projection,
         effectivePathStations,
-        'metro'
+        'metro',
+        undefined,
+        visibleMetroLines,
+        filteredMetroLines,
+        getFeatureLabels
       );
 
       // 7. MARQUEURS UTILISATEUR (Domicile/Travail)
