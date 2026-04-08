@@ -83,6 +83,20 @@ const App: React.FC = () => {
     localStorage.setItem(STORAGE_KEY, JSON.stringify(userProfile));
   }, [userProfile]);
 
+  useEffect(() => {
+    const slug = new URLSearchParams(window.location.search).get('share');
+    if (!slug) return;
+    const apiUrl = import.meta.env.VITE_API_URL ?? '/api';
+    fetch(`${apiUrl}/maps/${slug}`)
+      .then((r) => r.json())
+      .then(({ success, data }) => {
+        if (success) {
+          setUserProfile({ ...DEFAULT_PROFILE, ...data.userProfile });
+        }
+      })
+      .catch((err) => console.error('Failed to load shared map:', err));
+  }, []);
+
 
   // 2. FONCTION POUR SÉLECTIONNER LE BON FICHIER
   const getActiveData = () => {
