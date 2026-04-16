@@ -29,3 +29,12 @@ model SurveyResponse {
   
   @@map("survey_responses")
 }
+
+model SavedMap {
+  id          Int      @id @default(autoincrement())
+  slug        String   @unique
+  createdAt   DateTime @default(now())
+  userProfile Json
+
+  @@map("saved_maps")
+}

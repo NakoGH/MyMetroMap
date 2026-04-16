@@ -126,7 +126,8 @@ export default function SurveyDialog({ currentUserProfile }: SurveyDialogProps) 
                     </DialogHeader>
                     <div className=" -mx-4 max-h-[50vh] overflow-y-auto px-4">
                         <FieldGroup>
-                            <Label className="font-stretch-200%">De 1 à 5 je me reconnais dans ces affirmations</Label>
+                            <Label className="font-stretch-200%">De 1 à 5 je me reconnais dans ces affirmations </Label>
+                            <Label className="font-stretch-200%">(5/5 Je me reconnais totalement)</Label>
                             <Field>
                                 <Label htmlFor="question-1">Vous comptez utiliser la carte pour vous déplacer</Label>
                                 <StarRating

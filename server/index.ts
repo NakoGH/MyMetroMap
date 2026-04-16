@@ -4,6 +4,7 @@ import dotenv from 'dotenv';
 import path from 'path';
 import { fileURLToPath } from 'url';
 import surveyRoutes from './routes/survey.js';
+import mapsRoutes from './routes/maps.js';
 
 // ES modules compatibility
 const __filename = fileURLToPath(import.meta.url);
@@ -31,6 +32,7 @@ app.use((req: Request, _res: Response, next: NextFunction) => {
 
 // API Routes
 app.use('/api', surveyRoutes);
+app.use('/api', mapsRoutes);
 
 // Health check
 app.get('/health', (_req: Request, res: Response) => {
