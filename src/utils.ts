@@ -40,3 +40,33 @@ export function isLinkInPath(
   
   return index1 !== -1 && index2 !== -1 && Math.abs(index1 - index2) === 1;
 }
+
+  export function downloadDataUrl(dataUrl: string, filename: string): void {
+    const link = document.createElement('a');
+    link.href = dataUrl;
+    link.download = filename;
+    link.click();
+  }
+
+  export function exportSvgElement(svgElement: SVGSVGElement, filename: string): void {
+    const clonedSvg = svgElement.cloneNode(true) as SVGSVGElement;
+
+    if (!clonedSvg.getAttribute('xmlns')) {
+      clonedSvg.setAttribute('xmlns', 'http://www.w3.org/2000/svg');
+    }
+    if (!clonedSvg.getAttribute('xmlns:xlink')) {
+      clonedSvg.setAttribute('xmlns:xlink', 'http://www.w3.org/1999/xlink');
+    }
+
+    const serializer = new XMLSerializer();
+    const svgString = serializer.serializeToString(clonedSvg);
+    const blob = new Blob([svgString], { type: 'image/svg+xml;charset=utf-8' });
+    const objectUrl = URL.createObjectURL(blob);
+
+    const link = document.createElement('a');
+    link.href = objectUrl;
+    link.download = filename;
+    link.click();
+
+    URL.revokeObjectURL(objectUrl);
+  }

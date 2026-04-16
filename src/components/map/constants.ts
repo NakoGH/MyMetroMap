@@ -29,7 +29,33 @@ export const ZOOM_CONFIG = {
     level2: 0.8,   // Visibles à partir de 0.8x
     level3: 2      // Visibles à partir de 2x
   },
-  transitionDuration: 200
+  transitionDuration: 200,
+  semantic: {
+    lineStrokeWidth: {
+      min: 1,
+      max: 8
+    },
+    stationRadius: {
+      min: 1,
+      max: 6
+    },
+    stationStrokeWidth: {
+      min: 0.5,
+      max: 3
+    },
+    markerFontSize: {
+      min: 10,
+      max: 20
+    },
+    labelFontSize: {
+      min: 5,
+      max: 12
+    },
+    labelStrokeWidth: {
+      min: 0.5,
+      max: 4
+    }
+  }
 };
 
 // Configuration des dimensions
