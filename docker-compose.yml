@@ -27,7 +27,7 @@ services:
       dockerfile: Dockerfile.backend
     container_name: metro-backend
     environment:
-      DATABASE_URL: postgresql://metroadmin:metropassword@postgres:5432/metrodb
+      DATABASE_URL: $DATABASE_URL
       PORT: 3001
       NODE_ENV: production
       CORS_ORIGIN: http://localhost:3200

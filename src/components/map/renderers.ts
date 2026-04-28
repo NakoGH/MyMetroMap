@@ -10,26 +10,46 @@ import {
   isLinkInPath, 
   getStationLevel, 
   filterStationsInPath,
-  filterStationsByLines
+  filterStationsByLines,
+  getActiveSegmentTokensForPath,
+  resolveStationId
 } from './helpers';
-import { stationIdToName, stationNameToId, DEFAULT_METRO_STYLE } from './constants';
+import { stationNameToId, DEFAULT_METRO_STYLE } from './constants';
 
 /**
  * Rend l'image de fond
  */
+export interface BackgroundRenderOptions {
+  opacity?: number;
+  scale?: number;
+  offsetX?: number;
+  offsetY?: number;
+}
+
 export const renderBackground = (
   g: d3.Selection<SVGGElement, unknown, null, undefined>,
   backgroundUrl: string,
   width: number,
-  height: number
+  height: number,
+  options: BackgroundRenderOptions = {}
 ): void => {
-  g.append("image")
+  const opacity = Math.max(0, Math.min(1, options.opacity ?? 1));
+  const scale = options.scale ?? 1;
+  const currentOffsetX = options.offsetX ?? 0;
+  const currentOffsetY = options.offsetY ?? 0;
+
+  const backgroundGroup = g.append("g")
+    .attr("class", "background-layer")
+    .attr("transform", `translate(${currentOffsetX}, ${currentOffsetY}) scale(${scale})`);
+
+  backgroundGroup.append("image")
     .attr("href", backgroundUrl)
     .attr("x", 0)
     .attr("y", 0)
     .attr("width", width)
     .attr("height", height)
     .attr("preserveAspectRatio", "xMidYMid slice")
+    .style("opacity", opacity)
     .style("pointer-events", "none");
 };
 
@@ -48,6 +68,32 @@ export const renderLines = (
   nameToId: Record<string, string> = stationNameToId
 ): void => {
   const linesGroup = g.append("g").attr("class", `${layerName}-lines-layer`);
+  const activeTokens = getActiveSegmentTokensForPath(lines, stations, pathStations, nameToId);
+
+  const getSegmentTokens = (feature: GeoJsonFeature): string[] => {
+    const tokens: string[] = [];
+    const id = String(feature.properties.id || '');
+    const from = String(feature.properties.from || '');
+    const to = String(feature.properties.to || '');
+
+    if (id) tokens.push(`id:${id}`);
+    if (from && to) {
+      tokens.push(from < to ? `edge:${from}::${to}` : `edge:${to}::${from}`);
+    }
+
+    return tokens;
+  };
+
+  const isSegmentActive = (feature: GeoJsonFeature): boolean => {
+    if (pathStations.length < 2) return true;
+    if (activeTokens.size > 0) {
+      const tokens = getSegmentTokens(feature);
+      if (tokens.some((token) => activeTokens.has(token))) return true;
+    }
+
+    // Fallback legacy for datasets without from/to metadata.
+    return isLinkInPath(feature, pathStations, stations, nameToId);
+  };
   
   linesGroup.selectAll("path")
     .data(lines)
@@ -57,19 +103,19 @@ export const renderLines = (
     .attr("d", (d: any) => pathGenerator(d))
     .attr("fill", "none")
     .attr("stroke", (d: any) => {
-      const isActive = isLinkInPath(d, pathStations, stations, nameToId);
-      return getLineColor(d, isActive, userProfile);
+      const isActive = isSegmentActive(d);
+      return getLineColor(d, isActive, userProfile, layerName === 'bus' ? 'bus' : 'metro');
     })
     .attr("stroke-width", (d: any) => {
-      const isActive = isLinkInPath(d, pathStations, stations, nameToId);
+      const isActive = isSegmentActive(d);
       return isActive ? style.strokeWidth.active : style.strokeWidth.inactive;
     })
     .attr("data-base-stroke-width", (d: any) => {
-      const isActive = isLinkInPath(d, pathStations, stations, nameToId);
+      const isActive = isSegmentActive(d);
       return isActive ? style.strokeWidth.active : style.strokeWidth.inactive;
     })
     .attr("opacity", (d: any) => {
-      const isActive = isLinkInPath(d, pathStations, stations, nameToId);
+      const isActive = isSegmentActive(d);
       return isActive ? style.opacity.active : style.opacity.inactive;
     })
     .attr("stroke-linecap", "round")
@@ -162,37 +208,38 @@ export const renderStations = (
 };
 
 /**
- * Ajoute les marqueurs utilisateur (domicile/travail)
+ * Ajoute les marqueurs utilisateur (domicile/travail).
+ * Opère directement sur le groupe SVG via les coordonnées projetées,
+ * indépendamment de la visibilité des couches métro ou bus.
  */
 export const renderUserMarkers = (
-  stationNodes: d3.Selection<SVGGElement, GeoJsonFeature, SVGGElement, unknown>,
+  g: d3.Selection<SVGGElement, unknown, null, undefined>,
+  allStations: GeoJsonFeature[],
+  projection: d3.GeoProjection,
   userProfile: UserProfile
 ): void => {
-  const domicileName = stationIdToName[userProfile.domicile];
-  const travailName = stationIdToName[userProfile.travail];
-  
-  // Icône Domicile 🏠
-  if (domicileName) {
-    stationNodes.filter((d: any) => d.properties.station_label === domicileName)
-      .append("text")
-      .text("🏠")
-      .attr("dy", -25)
+  const sameStation = userProfile.domicile === userProfile.travail;
+
+  const addMarker = (station: GeoJsonFeature, emoji: string, dy: number, className: string) => {
+    const [lon, lat] = station.geometry.coordinates as number[];
+    const projected = projection([lon, lat]);
+    if (!projected) return;
+    const [x, y] = projected;
+    g.append("text")
+      .text(emoji)
+      .attr("x", x)
+      .attr("y", y + dy)
       .attr("text-anchor", "middle")
       .attr("font-size", "18px")
       .attr("data-base-font-size", 18)
-      .attr("class", "user-marker home-marker");
-  }
-  
-  // Icône Travail 💼
-  if (travailName) {
-    stationNodes.filter((d: any) => d.properties.station_label === travailName)
-      .append("text")
-      .text("💼")
-      .attr("dy", domicileName === travailName ? -40 : -25)
-      .attr("text-anchor", "middle")
-      .attr("font-size", "18px")
-      .attr("data-base-font-size", 18)
-      .attr("class", "user-marker work-marker");
+      .attr("class", `user-marker ${className}`);
+  };
+
+  for (const station of allStations) {
+    const label = String(station.properties.station_label || '');
+    const id = resolveStationId(label, stationNameToId);
+    if (id === userProfile.domicile) addMarker(station, "🏠", -25, "home-marker");
+    if (id === userProfile.travail) addMarker(station, "💼", sameStation ? -40 : -25, "work-marker");
   }
 };
 

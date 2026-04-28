@@ -1,0 +1,99 @@
+
+> my-metro-app@0.0.0 lint
+> eslint . --max-warnings 0
+
+
+/home/rayan/Projects/PAr-150_MyMetroMap/server/index.ts
+  60:52  error  '_next' is defined but never used  @typescript-eslint/no-unused-vars
+
+/home/rayan/Projects/PAr-150_MyMetroMap/server/types.ts
+  45:16  error  Unexpected any. Specify a different type  @typescript-eslint/no-explicit-any
+  46:14  error  Unexpected any. Specify a different type  @typescript-eslint/no-explicit-any
+
+/home/rayan/Projects/PAr-150_MyMetroMap/src/App.tsx
+   37:71  error  Unexpected any. Specify a different type  @typescript-eslint/no-explicit-any
+   40:24  error  Unexpected any. Specify a different type  @typescript-eslint/no-explicit-any
+   41:17  error  Unexpected any. Specify a different type  @typescript-eslint/no-explicit-any
+  278:22  error  Unexpected any. Specify a different type  @typescript-eslint/no-explicit-any
+  279:17  error  Unexpected any. Specify a different type  @typescript-eslint/no-explicit-any
+  315:37  error  Unexpected any. Specify a different type  @typescript-eslint/no-explicit-any
+
+/home/rayan/Projects/PAr-150_MyMetroMap/src/components/LeafletMap.tsx
+   11:5   error  'DefaultIcon' is never reassigned. Use 'const' instead  prefer-const
+   25:20  error  Unexpected any. Specify a different type                @typescript-eslint/no-explicit-any
+  100:63  error  Unexpected any. Specify a different type                @typescript-eslint/no-explicit-any
+
+/home/rayan/Projects/PAr-150_MyMetroMap/src/components/Sidebar.tsx
+  19:31  error  Unexpected any. Specify a different type  @typescript-eslint/no-explicit-any
+
+/home/rayan/Projects/PAr-150_MyMetroMap/src/components/StaticMaps.tsx
+   84:40  error    Unexpected any. Specify a different type                                                                                 @typescript-eslint/no-explicit-any
+   87:25  error    Unexpected any. Specify a different type                                                                                 @typescript-eslint/no-explicit-any
+  104:42  error    Unexpected any. Specify a different type                                                                                 @typescript-eslint/no-explicit-any
+  131:32  error    Unexpected any. Specify a different type                                                                                 @typescript-eslint/no-explicit-any
+  135:32  error    Unexpected any. Specify a different type                                                                                 @typescript-eslint/no-explicit-any
+  138:57  error    Unexpected any. Specify a different type                                                                                 @typescript-eslint/no-explicit-any
+  142:69  error    Unexpected any. Specify a different type                                                                                 @typescript-eslint/no-explicit-any
+  158:59  error    Unexpected any. Specify a different type                                                                                 @typescript-eslint/no-explicit-any
+  234:6   warning  React Hook useEffect has missing dependencies: 'height' and 'width'. Either include them or remove the dependency array  react-hooks/exhaustive-deps
+
+/home/rayan/Projects/PAr-150_MyMetroMap/src/components/map/constants.ts
+  18:34  error  Unexpected any. Specify a different type  @typescript-eslint/no-explicit-any
+
+/home/rayan/Projects/PAr-150_MyMetroMap/src/components/map/helpers.ts
+  134:53  error  Unexpected any. Specify a different type  @typescript-eslint/no-explicit-any
+  138:32  error  Unexpected any. Specify a different type  @typescript-eslint/no-explicit-any
+  139:35  error  Unexpected any. Specify a different type  @typescript-eslint/no-explicit-any
+  140:35  error  Unexpected any. Specify a different type  @typescript-eslint/no-explicit-any
+
+/home/rayan/Projects/PAr-150_MyMetroMap/src/components/map/renderers.ts
+   73:32  error  Unexpected any. Specify a different type  @typescript-eslint/no-explicit-any
+   98:20  error  Unexpected any. Specify a different type  @typescript-eslint/no-explicit-any
+  100:25  error  Unexpected any. Specify a different type  @typescript-eslint/no-explicit-any
+  104:31  error  Unexpected any. Specify a different type  @typescript-eslint/no-explicit-any
+  108:41  error  Unexpected any. Specify a different type  @typescript-eslint/no-explicit-any
+  112:26  error  Unexpected any. Specify a different type  @typescript-eslint/no-explicit-any
+  155:28  error  Unexpected any. Specify a different type  @typescript-eslint/no-explicit-any
+  179:26  error  Unexpected any. Specify a different type  @typescript-eslint/no-explicit-any
+  184:17  error  Unexpected any. Specify a different type  @typescript-eslint/no-explicit-any
+  195:29  error  Unexpected any. Specify a different type  @typescript-eslint/no-explicit-any
+  217:29  error  Unexpected any. Specify a different type  @typescript-eslint/no-explicit-any
+  229:29  error  Unexpected any. Specify a different type  @typescript-eslint/no-explicit-any
+  321:20  error  Unexpected any. Specify a different type  @typescript-eslint/no-explicit-any
+
+/home/rayan/Projects/PAr-150_MyMetroMap/src/components/map/types.ts
+   9:16  error  Unexpected any. Specify a different type  @typescript-eslint/no-explicit-any
+  11:20  error  Unexpected any. Specify a different type  @typescript-eslint/no-explicit-any
+  18:16  error  Unexpected any. Specify a different type  @typescript-eslint/no-explicit-any
+  48:20  error  Unexpected any. Specify a different type  @typescript-eslint/no-explicit-any
+
+/home/rayan/Projects/PAr-150_MyMetroMap/src/components/ui/button.tsx
+  64:18  error  Fast refresh only works when a file only exports components. Use a new file to share constants or functions between components  react-refresh/only-export-components
+
+/home/rayan/Projects/PAr-150_MyMetroMap/src/components/ui/sidebar.tsx
+  611:26  error  Error: Cannot call impure function during render
+
+`Math.random` is an impure function. Calling an impure function can produce unstable results that update unpredictably when the component happens to re-render. (https://react.dev/reference/rules/components-and-hooks-must-be-pure#components-and-hooks-must-be-idempotent).
+
+/home/rayan/Projects/PAr-150_MyMetroMap/src/components/ui/sidebar.tsx:611:26
+  609 |   // Random width between 50 to 90%.
+  610 |   const width = React.useMemo(() => {
+> 611 |     return `${Math.floor(Math.random() * 40) + 50}%`
+      |                          ^^^^^^^^^^^^^ Cannot call impure function
+  612 |   }, [])
+  613 |
+  614 |   return (  react-hooks/purity
+  725:3   error  Fast refresh only works when a file only exports components. Use a new file to share constants or functions between components                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                 react-refresh/only-export-components
+
+/home/rayan/Projects/PAr-150_MyMetroMap/src/pathfinding.ts
+  171:16  error  Unexpected any. Specify a different type  @typescript-eslint/no-explicit-any
+
+/home/rayan/Projects/PAr-150_MyMetroMap/src/utils.ts
+   6:16  error  Unexpected any. Specify a different type  @typescript-eslint/no-explicit-any
+   8:13  error  Unexpected any. Specify a different type  @typescript-eslint/no-explicit-any
+  20:59  error  Unexpected any. Specify a different type  @typescript-eslint/no-explicit-any
+  22:30  error  Unexpected any. Specify a different type  @typescript-eslint/no-explicit-any
+
+✖ 52 problems (51 errors, 1 warning)
+  1 error and 0 warnings potentially fixable with the `--fix` option.
+

@@ -16,6 +16,12 @@ export interface SurveySubmission {
     modeAffichage?: string;
     basemap?: string;
     showBusLines?: boolean;
+    customBackgroundUrl?: string;
+    customBackgroundOpacity?: number;
+    customBackgroundScale?: number;
+    customBackgroundOffsetX?: number;
+    customBackgroundOffsetY?: number;
+    customBackgroundLocked?: boolean;
   };
   mapConfig: {
     basemap?: string;
@@ -23,6 +29,7 @@ export interface SurveySubmission {
     lineColor?: string;
     geometry?: string;
     mapType?: string;
+    customBackgroundUrl?: string;
   };
 }
 

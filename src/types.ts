@@ -57,4 +57,10 @@ export interface UserProfile {
   busVisibleLines?: string[]; // Lignes bus visibles (ex: ['C1', 'C2'])
   displayMode?: DisplayMode; // Mode d'affichage: trajet, lignes sélectionnées, ou réseau complet
   pathfindingMode?: PathfindingMode; // Mode de pathfinding : métro seul, bus seul, ou multimodal
+  customBackgroundUrl?: string; // URL du fond personnalisé uploadé
+  customBackgroundOpacity?: number; // Opacité du fond personnalisé (0-1)
+  customBackgroundScale?: number; // Zoom du fond personnalisé
+  customBackgroundOffsetX?: number; // Décalage horizontal en px
+  customBackgroundOffsetY?: number; // Décalage vertical en px
+  customBackgroundLocked?: boolean; // Verrouillage de la position du fond personnalisé
 }

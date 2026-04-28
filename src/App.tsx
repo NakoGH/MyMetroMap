@@ -20,6 +20,10 @@ import { toPng, toSvg } from 'html-to-image';
 import { downloadDataUrl, exportSvgElement } from './utils';
 
 type ExportFormat = 'png' | 'svg';
+type BackgroundTransformPatch = Partial<Pick<
+  UserProfile,
+  'customBackgroundOpacity' | 'customBackgroundScale' | 'customBackgroundOffsetX' | 'customBackgroundOffsetY' | 'customBackgroundLocked'
+>>;
 
 const extractMetroLineOptions = (): string[] => {
   const allLines = (rawData.links as Array<{ line?: string }>)
@@ -54,6 +58,27 @@ const loadProfileFromStorage = (): Partial<UserProfile> => {
   }
 };
 
+const normalizeProfile = (profile: Partial<UserProfile>): Partial<UserProfile> => {
+  const normalizeNumber = (value: unknown, fallback: number): number => {
+    if (typeof value === 'number' && Number.isFinite(value)) return value;
+    if (typeof value === 'string') {
+      const parsed = Number(value);
+      if (Number.isFinite(parsed)) return parsed;
+    }
+    return fallback;
+  };
+
+  return {
+    ...profile,
+    customBackgroundOpacity: normalizeNumber(profile.customBackgroundOpacity, 1),
+    customBackgroundScale: normalizeNumber(profile.customBackgroundScale, 1),
+    customBackgroundOffsetX: normalizeNumber(profile.customBackgroundOffsetX, 0),
+    customBackgroundOffsetY: normalizeNumber(profile.customBackgroundOffsetY, 0),
+    customBackgroundLocked:
+      typeof profile.customBackgroundLocked === 'boolean' ? profile.customBackgroundLocked : false,
+  };
+};
+
 const DEFAULT_PROFILE: UserProfile = {
   profession: 'etudiant',
   domicile: 'vieux_lyon',
@@ -71,12 +96,17 @@ const DEFAULT_PROFILE: UserProfile = {
   busVisibleLines: ['C5', 'C6', 'C8'],
   displayMode: 'selected-lines',
   pathfindingMode: 'metro',
+  customBackgroundOpacity: 1,
+  customBackgroundScale: 1,
+  customBackgroundOffsetX: 0,
+  customBackgroundOffsetY: 0,
+  customBackgroundLocked: false,
 };
 
 const App: React.FC = () => {
   const [userProfile, setUserProfile] = useState<UserProfile>(() => ({
     ...DEFAULT_PROFILE,
-    ...loadProfileFromStorage(),
+    ...normalizeProfile(loadProfileFromStorage()),
   }));
 
   useEffect(() => {
@@ -91,7 +121,7 @@ const App: React.FC = () => {
       .then((r) => r.json())
       .then(({ success, data }) => {
         if (success) {
-          setUserProfile({ ...DEFAULT_PROFILE, ...data.userProfile });
+          setUserProfile({ ...DEFAULT_PROFILE, ...normalizeProfile(data.userProfile ?? {}) });
         }
       })
       .catch((err) => console.error('Failed to load shared map:', err));
@@ -179,6 +209,50 @@ const mapContainerRef = useRef<HTMLDivElement>(null);
     }));
   }, []);
 
+  const handleCustomBackgroundUpload = useCallback(async (file: File) => {
+    const formData = new FormData();
+    formData.append('background', file);
+
+    const apiUrl = import.meta.env.VITE_API_URL ?? '/api';
+    const response = await fetch(`${apiUrl}/maps/upload-background`, {
+      method: 'POST',
+      body: formData,
+    });
+
+    const payload = await response.json();
+    if (!response.ok || !payload.success) {
+      throw new Error(payload.error ?? 'Upload du fond impossible');
+    }
+
+    setUserProfile((prev) => ({
+      ...prev,
+      customBackgroundUrl: payload.imageUrl,
+      customBackgroundOffsetX: 0,
+      customBackgroundOffsetY: 0,
+      customBackgroundScale: 1,
+      customBackgroundLocked: false,
+    }));
+  }, []);
+
+  const handleBackgroundTransformChange = useCallback((patch: BackgroundTransformPatch) => {
+    setUserProfile((prev) => ({
+      ...prev,
+      ...patch,
+    }));
+  }, []);
+
+  const handleCustomBackgroundReset = useCallback(() => {
+    setUserProfile((prev) => ({
+      ...prev,
+      customBackgroundUrl: undefined,
+      customBackgroundOpacity: 1,
+      customBackgroundScale: 1,
+      customBackgroundOffsetX: 0,
+      customBackgroundOffsetY: 0,
+      customBackgroundLocked: false,
+    }));
+  }, []);
+
   const pathStations = findShortestPath(
     userProfile.domicile,
     userProfile.travail,
@@ -205,6 +279,9 @@ const mapContainerRef = useRef<HTMLDivElement>(null);
           busLineOptions={BUS_LINE_OPTIONS}
           onMetroVisibleLinesChange={handleMetroVisibleLinesChange}
           onBusVisibleLinesChange={handleBusVisibleLinesChange}
+          onCustomBackgroundUpload={handleCustomBackgroundUpload}
+          onBackgroundTransformChange={handleBackgroundTransformChange}
+          onCustomBackgroundReset={handleCustomBackgroundReset}
           handleDownload={handleDownload} 
           />
 

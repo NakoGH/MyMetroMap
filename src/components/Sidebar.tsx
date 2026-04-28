@@ -39,6 +39,9 @@ interface SidebarProps {
   busLineOptions: string[];
   onMetroVisibleLinesChange: (lines: string[]) => void;
   onBusVisibleLinesChange: (lines: string[]) => void;
+  onCustomBackgroundUpload: (file: File) => Promise<void>;
+  onBackgroundTransformChange: (patch: Partial<Pick<UserProfile, 'customBackgroundOpacity' | 'customBackgroundScale' | 'customBackgroundOffsetX' | 'customBackgroundOffsetY' | 'customBackgroundLocked'>>) => void;
+  onCustomBackgroundReset: () => void;
 }
 
 export default function Sidebar({
@@ -49,17 +52,61 @@ export default function Sidebar({
   busLineOptions,
   onMetroVisibleLinesChange,
   onBusVisibleLinesChange,
+  onCustomBackgroundUpload,
+  onBackgroundTransformChange,
+  onCustomBackgroundReset,
 }: SidebarProps) {
     const [searchDomicile, setSearchDomicile] = useState("");
     const [searchTravail, setSearchTravail] = useState("");
+  const [backgroundUploadError, setBackgroundUploadError] = useState<string | null>(null);
+  const [isUploadingBackground, setIsUploadingBackground] = useState(false);
   const [exportFormat, setExportFormat] = useState<'png' | 'svg'>('svg');
 
-    const handleMultiSelectChange = (
-      e: React.ChangeEvent<HTMLSelectElement>,
+    const nudgeBackground = (deltaX: number, deltaY: number) => {
+      if (userProfile.customBackgroundLocked) return;
+
+      onBackgroundTransformChange({
+        customBackgroundOffsetX: (userProfile.customBackgroundOffsetX ?? 0) + deltaX,
+        customBackgroundOffsetY: (userProfile.customBackgroundOffsetY ?? 0) + deltaY,
+      });
+    };
+
+    const handleBackgroundFileChange = async (e: React.ChangeEvent<HTMLInputElement>) => {
+      const file = e.target.files?.[0];
+      if (!file) return;
+
+      setBackgroundUploadError(null);
+      setIsUploadingBackground(true);
+      try {
+        await onCustomBackgroundUpload(file);
+      } catch (error) {
+        setBackgroundUploadError(error instanceof Error ? error.message : "Erreur d'upload du fond");
+      } finally {
+        setIsUploadingBackground(false);
+        e.target.value = '';
+      }
+    };
+
+    const toggleLineSelection = (
+      line: string,
+      selectedLines: string[],
+      allOptions: string[],
       onChange: (lines: string[]) => void,
     ) => {
-      const values = Array.from(e.target.selectedOptions).map((option) => option.value);
-      onChange(values);
+      const next = selectedLines.includes(line)
+        ? selectedLines.filter((item) => item !== line)
+        : [...selectedLines, line];
+
+      // Keep the order stable to avoid visual jumps between renders.
+      onChange(allOptions.filter((option) => next.includes(option)));
+    };
+
+    const setAllLinesSelection = (
+      shouldSelectAll: boolean,
+      allOptions: string[],
+      onChange: (lines: string[]) => void,
+    ) => {
+      onChange(shouldSelectAll ? allOptions : []);
     };
 
     // Sélection dynamique de la liste de stations selon le mode de pathfinding
@@ -77,6 +124,21 @@ export default function Sidebar({
     const filteredStationsTravail = activeStations.filter(station => 
         station.name.toLowerCase().includes(searchTravail.toLowerCase())
     );
+
+    const currentDomicileStation = activeStations.find((station) => station.id === userProfile.domicile);
+    const currentTravailStation = activeStations.find((station) => station.id === userProfile.travail);
+
+    const domicileOptions = filteredStationsDomicile.some((station) => station.id === userProfile.domicile)
+      ? filteredStationsDomicile
+      : currentDomicileStation
+        ? [currentDomicileStation, ...filteredStationsDomicile]
+        : filteredStationsDomicile;
+
+    const travailOptions = filteredStationsTravail.some((station) => station.id === userProfile.travail)
+      ? filteredStationsTravail
+      : currentTravailStation
+        ? [currentTravailStation, ...filteredStationsTravail]
+        : filteredStationsTravail;
 
     return (
       <UISidebar collapsible="none" className="w-80 border-r bg-sidebar" variant="floating">
@@ -106,6 +168,220 @@ export default function Sidebar({
               </select>
             </div>
           )}
+
+          { userProfile.mapType === 'schematisee' ? (
+
+            <div className="mb-4">
+              <label className="mb-1 block font-bold">Géométrie</label>
+              <select name="geometry" onChange={handleChange} value={userProfile.geometry} className="w-full rounded border px-2 py-2">
+                <option value="octilineaire">Octilinéaire</option>
+                <option value="concentrique">Concentrique</option>
+                <option value="rectiligne">Rectiligne</option>
+              </select>
+            </div>
+          ) : ( null )}
+
+          {userProfile.mapType === 'schematisee' && (
+            <details
+              className="mb-4 rounded border"
+              open={Boolean(userProfile.customBackgroundUrl || isUploadingBackground || backgroundUploadError)}
+            >
+              <summary className="cursor-pointer select-none px-3 py-2 font-bold">Fond personnalisé</summary>
+              <div className="space-y-2 border-t p-3">
+                <input
+                  type="file"
+                  accept="image/png,image/jpeg,image/webp,image/svg+xml"
+                  onChange={handleBackgroundFileChange}
+                  className="w-full text-sm"
+                />
+                {isUploadingBackground && (
+                  <p className="mt-1 text-xs text-muted-foreground">Upload en cours...</p>
+                )}
+                {backgroundUploadError && (
+                  <p className="mt-1 text-xs text-red-600">{backgroundUploadError}</p>
+                )}
+
+                {userProfile.customBackgroundUrl && (
+                  <div className="mt-3 space-y-2">
+                  <label className="flex cursor-pointer items-center">
+                    <input
+                      type="checkbox"
+                      checked={userProfile.customBackgroundLocked === true}
+                      onChange={(e) => onBackgroundTransformChange({ customBackgroundLocked: e.target.checked })}
+                      className="ml-1 mr-2 h-4.5 w-4.5 cursor-pointer"
+                    />
+                    <span className="text-sm font-semibold">Fixer la position</span>
+                  </label>
+
+                  <div>
+                    <label className="mb-1 block text-xs font-semibold">Zoom du fond ({(userProfile.customBackgroundScale ?? 1).toFixed(2)}x)</label>
+                    <input
+                      type="range"
+                      min={0.5}
+                      max={2}
+                      step={0.05}
+                      value={userProfile.customBackgroundScale ?? 1}
+                      onChange={(e) => onBackgroundTransformChange({ customBackgroundScale: Number(e.target.value) })}
+                      className="w-full"
+                    />
+                  </div>
+
+                  <div>
+                    <label className="mb-1 block text-xs font-semibold">Opacité ({Math.round((userProfile.customBackgroundOpacity ?? 1) * 100)}%)</label>
+                    <input
+                      type="range"
+                      min={0.1}
+                      max={1}
+                      step={0.05}
+                      value={userProfile.customBackgroundOpacity ?? 1}
+                      onChange={(e) => onBackgroundTransformChange({ customBackgroundOpacity: Number(e.target.value) })}
+                      className="w-full"
+                    />
+                  </div>
+
+                  <div className="space-y-1">
+                    <p className="text-xs text-muted-foreground">Déplacement par flèches (pas de 10px).</p>
+                    <div className="grid grid-cols-3 gap-1">
+                      <div />
+                      <Button
+                        type="button"
+                        variant="outline"
+                        onClick={() => nudgeBackground(0, -10)}
+                        disabled={userProfile.customBackgroundLocked === true}
+                        aria-label="Déplacer vers le haut"
+                      >
+                        ↑
+                      </Button>
+                      <div />
+                      <Button
+                        type="button"
+                        variant="outline"
+                        onClick={() => nudgeBackground(-10, 0)}
+                        disabled={userProfile.customBackgroundLocked === true}
+                        aria-label="Déplacer vers la gauche"
+                      >
+                        ←
+                      </Button>
+                      <Button
+                        type="button"
+                        variant="outline"
+                        onClick={() =>
+                          onBackgroundTransformChange({
+                            customBackgroundOffsetX: 0,
+                            customBackgroundOffsetY: 0,
+                          })
+                        }
+                      >
+                        Centre
+                      </Button>
+                      <Button
+                        type="button"
+                        variant="outline"
+                        onClick={() => nudgeBackground(10, 0)}
+                        disabled={userProfile.customBackgroundLocked === true}
+                        aria-label="Déplacer vers la droite"
+                      >
+                        →
+                      </Button>
+                      <div />
+                      <Button
+                        type="button"
+                        variant="outline"
+                        onClick={() => nudgeBackground(0, 10)}
+                        disabled={userProfile.customBackgroundLocked === true}
+                        aria-label="Déplacer vers le bas"
+                      >
+                        ↓
+                      </Button>
+                      <div />
+                    </div>
+                  </div>
+                  <p className="text-xs text-muted-foreground">
+                    Position actuelle: X {Math.round(userProfile.customBackgroundOffsetX ?? 0)}, Y {Math.round(userProfile.customBackgroundOffsetY ?? 0)}
+                  </p>
+
+                  <div className="flex gap-2">
+                    <Button
+                      type="button"
+                      variant="outline"
+                      className="w-full"
+                      onClick={() =>
+                        onBackgroundTransformChange({
+                          customBackgroundOffsetX: 0,
+                          customBackgroundOffsetY: 0,
+                          customBackgroundScale: 1,
+                          customBackgroundLocked: false,
+                        })
+                      }
+                    >
+                      Réinitialiser position
+                    </Button>
+                    <Button type="button" variant="destructive" className="w-full" onClick={onCustomBackgroundReset}>
+                      Supprimer le fond
+                    </Button>
+                  </div>
+                  </div>
+                )}
+              </div>
+            </details>
+          )}
+
+          <div className="mb-4">
+            <label className="mb-1 block font-bold">Domicile</label>
+            <input 
+                type="text" 
+                placeholder="🔍 Rechercher une station..." 
+                value={searchDomicile}
+                onChange={(e) => setSearchDomicile(e.target.value)}
+                className="mb-1 w-full rounded border px-2 py-2"
+            />
+            <select 
+                name="domicile" 
+                onChange={(e) => {
+                    handleChange(e);
+                    setSearchDomicile("");
+                }} 
+                value={userProfile.domicile} 
+                className="w-full rounded border px-2 py-2"
+            >
+                {domicileOptions.map(station => (
+                    <option key={station.id} value={station.id}>{station.name}</option>
+                ))}
+            </select>
+          </div>
+
+          <div className="mb-4">
+              <label className="mb-1 block font-bold">Travail</label>
+              <input 
+                  type="text" 
+                  placeholder="🔍 Rechercher une station..." 
+                  value={searchTravail}
+                  onChange={(e) => setSearchTravail(e.target.value)}
+                  className="mb-1 w-full rounded border px-2 py-2"
+              />
+              <select 
+                  name="travail" 
+                  onChange={(e) => {
+                      handleChange(e);
+                      setSearchTravail("");
+                  }} 
+                  value={userProfile.travail} 
+                  className="w-full rounded border px-2 py-2"
+              >
+                    {travailOptions.map(station => (
+                      <option key={station.id} value={station.id}>{station.name}</option>
+                  ))}
+              </select>
+          </div>
+
+          <div className="mb-4">
+            <label className="mb-1 block font-bold">Mode itinéraire</label>
+            <select name="pathfindingMode" onChange={handleChange} value={userProfile.pathfindingMode ?? 'metro'} className="w-full rounded border px-2 py-2">
+              <option value="metro">🚇 Métro uniquement</option>
+              <option value="bus">🚌 Bus uniquement</option>
+              <option value="multimodal">🔀 Multimodal (Métro + Bus)</option>
+            </select>
+          </div>
 
           <div className="mb-4"> 
             <h2 className="text-md font-bold">Modes de transport</h2>
@@ -145,18 +421,48 @@ export default function Sidebar({
             {userProfile.showMetroLines !== false && userProfile.displayMode !== 'full-network' && (
               <div className="mb-4">
                 <label className="mb-1 block text-sm font-semibold">Lignes metro visibles</label>
-                <select
-                  multiple
-                  size={Math.min(6, Math.max(3, metroLineOptions.length))}
-                  value={userProfile.metroVisibleLines ?? metroLineOptions}
-                  onChange={(e) => handleMultiSelectChange(e, onMetroVisibleLinesChange)}
-                  className="w-full rounded border px-2 py-2"
-                >
-                  {metroLineOptions.map((line) => (
-                    <option key={line} value={line}>{line}</option>
-                  ))}
-                </select>
-                <p className="mt-1 text-xs text-muted-foreground">Ctrl/Cmd + clic pour sélectionner plusieurs lignes.</p>
+                <details className="w-full rounded border">
+                  <summary className="cursor-pointer select-none px-2 py-2 text-sm">
+                    Choisir les lignes ({(userProfile.metroVisibleLines ?? metroLineOptions).length}/{metroLineOptions.length})
+                  </summary>
+                  <div className="max-h-48 space-y-1 overflow-auto border-t px-2 py-2">
+                    <label className="mb-2 flex cursor-pointer items-center gap-2 border-b pb-2 text-sm font-semibold">
+                      <input
+                        type="checkbox"
+                        checked={(userProfile.metroVisibleLines ?? metroLineOptions).length === metroLineOptions.length}
+                        onChange={(e) =>
+                          setAllLinesSelection(
+                            e.target.checked,
+                            metroLineOptions,
+                            onMetroVisibleLinesChange,
+                          )
+                        }
+                      />
+                      <span>Tout sélectionner</span>
+                    </label>
+                    {metroLineOptions.map((line) => {
+                      const selectedMetroLines = userProfile.metroVisibleLines ?? metroLineOptions;
+                      const checked = selectedMetroLines.includes(line);
+                      return (
+                        <label key={line} className="flex cursor-pointer items-center gap-2 text-sm">
+                          <input
+                            type="checkbox"
+                            checked={checked}
+                            onChange={() =>
+                              toggleLineSelection(
+                                line,
+                                selectedMetroLines,
+                                metroLineOptions,
+                                onMetroVisibleLinesChange,
+                              )
+                            }
+                          />
+                          <span>{line}</span>
+                        </label>
+                      );
+                    })}
+                  </div>
+                </details>
               </div>
             )}
 
@@ -181,6 +487,56 @@ export default function Sidebar({
               </p>
             )}
 
+            {userProfile.showBusLines && userProfile.displayMode !== 'full-network' && (
+              <div className="mb-4">
+                <label className="mb-1 block text-sm font-semibold">Lignes bus visibles</label>
+                <details className="w-full rounded border">
+                  <summary className="cursor-pointer select-none px-2 py-2 text-sm">
+                    Choisir les lignes ({(userProfile.busVisibleLines ?? busLineOptions).length}/{busLineOptions.length})
+                  </summary>
+                  <div className="max-h-56 space-y-1 overflow-auto border-t px-2 py-2">
+                    <label className="mb-2 flex cursor-pointer items-center gap-2 border-b pb-2 text-sm font-semibold">
+                      <input
+                        type="checkbox"
+                        checked={(userProfile.busVisibleLines ?? busLineOptions).length === busLineOptions.length}
+                        onChange={(e) =>
+                          setAllLinesSelection(
+                            e.target.checked,
+                            busLineOptions,
+                            onBusVisibleLinesChange,
+                          )
+                        }
+                      />
+                      <span>Tout sélectionner</span>
+                    </label>
+                    {busLineOptions.map((line) => {
+                      const selectedBusLines = userProfile.busVisibleLines ?? busLineOptions;
+                      const checked = selectedBusLines.includes(line);
+                      return (
+                        <label key={line} className="flex cursor-pointer items-center gap-2 text-sm">
+                          <input
+                            type="checkbox"
+                            checked={checked}
+                            onChange={() =>
+                              toggleLineSelection(
+                                line,
+                                selectedBusLines,
+                                busLineOptions,
+                                onBusVisibleLinesChange,
+                              )
+                            }
+                          />
+                          <span>{line}</span>
+                        </label>
+                      );
+                    })}
+                  </div>
+                </details>
+              </div>
+            )}
+          </div>
+
+          { userProfile.mapType === 'schematisee' ? (
             <div className="mb-4">
               <label className="flex cursor-pointer items-center">
                 <input
@@ -189,98 +545,11 @@ export default function Sidebar({
                   checked={userProfile.showStationLabels !== false}
                   onChange={handleChange}
                   className="ml-1 mr-2 h-4.5 w-4.5 cursor-pointer"
-                />
+                  />
                 <span className="font-bold">Afficher les labels de stations</span>
               </label>
             </div>
-
-            {userProfile.showBusLines && userProfile.displayMode !== 'full-network' && (
-              <div className="mb-4">
-                <label className="mb-1 block text-sm font-semibold">Lignes bus visibles</label>
-                <select
-                  multiple
-                  size={Math.min(10, Math.max(4, busLineOptions.length))}
-                  value={userProfile.busVisibleLines ?? busLineOptions}
-                  onChange={(e) => handleMultiSelectChange(e, onBusVisibleLinesChange)}
-                  className="w-full rounded border px-2 py-2"
-                >
-                  {busLineOptions.map((line) => (
-                    <option key={line} value={line}>{line}</option>
-                  ))}
-                </select>
-                <p className="mt-1 text-xs text-muted-foreground">Ctrl/Cmd + clic pour sélectionner plusieurs lignes.</p>
-              </div>
-            )}
-          </div>
-
-          <div className="mb-4">
-            <label className="mb-1 block font-bold">Mode itinéraire</label>
-            <select name="pathfindingMode" onChange={handleChange} value={userProfile.pathfindingMode ?? 'metro'} className="w-full rounded border px-2 py-2">
-              <option value="metro">🚇 Métro uniquement</option>
-              <option value="bus">🚌 Bus uniquement</option>
-              <option value="multimodal">🔀 Multimodal (Métro + Bus)</option>
-            </select>
-          </div>
-
-          { userProfile.mapType === 'schematisee' ? (
-
-            <div className="mb-4">
-              <label className="mb-1 block font-bold">Géométrie</label>
-              <select name="geometry" onChange={handleChange} value={userProfile.geometry} className="w-full rounded border px-2 py-2">
-                <option value="octilineaire">Octilinéaire</option>
-                <option value="concentrique">Concentrique</option>
-                <option value="rectiligne">Rectiligne</option>
-              </select>
-            </div>
-          ) : ( null )}
-
-          <div className="mb-4">
-              <label className="mb-1 block font-bold">Domicile</label>
-              <input 
-                  type="text" 
-                  placeholder="🔍 Rechercher une station..." 
-                  value={searchDomicile}
-                  onChange={(e) => setSearchDomicile(e.target.value)}
-                  className="mb-1 w-full rounded border px-2 py-2"
-              />
-              <select 
-                  name="domicile" 
-                  onChange={(e) => {
-                      handleChange(e);
-                      setSearchDomicile("");
-                  }} 
-                  value={userProfile.domicile} 
-                  className="w-full rounded border px-2 py-2"
-              >
-                  {filteredStationsDomicile.map(station => (
-                      <option key={station.id} value={station.id}>{station.name}</option>
-                  ))}
-              </select>
-          </div>
-
-          <div className="mb-4">
-              <label className="mb-1 block font-bold">Travail</label>
-              <input 
-                  type="text" 
-                  placeholder="🔍 Rechercher une station..." 
-                  value={searchTravail}
-                  onChange={(e) => setSearchTravail(e.target.value)}
-                  className="mb-1 w-full rounded border px-2 py-2"
-              />
-              <select 
-                  name="travail" 
-                  onChange={(e) => {
-                      handleChange(e);
-                      setSearchTravail("");
-                  }} 
-                  value={userProfile.travail} 
-                  className="w-full rounded border px-2 py-2"
-              >
-                  {filteredStationsTravail.map(station => (
-                      <option key={station.id} value={station.id}>{station.name}</option>
-                  ))}
-              </select>
-          </div>
+          ) : null }
 
           <SidebarSeparator className="my-4" />
 

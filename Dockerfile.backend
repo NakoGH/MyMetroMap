@@ -3,6 +3,11 @@ FROM node:24-slim AS build
 
 WORKDIR /app
 
+# Prisma engines require OpenSSL at build and runtime.
+RUN apt-get update \
+	&& apt-get install -y --no-install-recommends openssl ca-certificates \
+	&& rm -rf /var/lib/apt/lists/*
+
 # Copy package files
 COPY package*.json ./
 COPY tsconfig*.json ./
@@ -27,9 +32,14 @@ FROM node:24-slim
 
 WORKDIR /app
 
+# Runtime requirement for Prisma (query engine + migrate).
+RUN apt-get update \
+	&& apt-get install -y --no-install-recommends openssl ca-certificates \
+	&& rm -rf /var/lib/apt/lists/*
+
 # Install only production dependencies
 COPY package*.json ./
-RUN npm ci --only=production
+RUN npm ci --omit=dev
 
 # Copy Prisma schema and generate client in production
 COPY prisma ./prisma

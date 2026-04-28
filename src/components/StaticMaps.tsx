@@ -33,7 +33,7 @@ const StaticMap: React.FC<StaticMapProps> = ({
   geoJsonData, 
   pathStations,
   busGeoJsonData,
-  onSvgReady
+  onSvgReady,
 }) => {
   const svgRef = useRef<SVGSVGElement>(null);
   const { width, height } = MAP_DIMENSIONS;
@@ -54,7 +54,18 @@ const StaticMap: React.FC<StaticMapProps> = ({
     const g = svg.append("g").attr("class", "main-group");
 
     // 1. FOND DE CARTE
-    renderBackground(g, fondMetro, width, height);
+    renderBackground(
+      g,
+      userProfile.customBackgroundUrl || fondMetro,
+      width,
+      height,
+      {
+        opacity: userProfile.customBackgroundOpacity ?? 1,
+        scale: userProfile.customBackgroundScale ?? 1,
+        offsetX: userProfile.customBackgroundOffsetX ?? 0,
+        offsetY: userProfile.customBackgroundOffsetY ?? 0,
+      }
+    );
 
     // 2. CONFIGURATION PROJECTION
     const projection = d3.geoMercator()
@@ -84,9 +95,13 @@ const StaticMap: React.FC<StaticMapProps> = ({
       return [];
     };
 
-    const isBusLabel = (label: string) => /^C\d/.test(label) || /^C\d+E$/.test(label);
+    const isMetroLabel = (label: string): boolean => {
+      const normalized = label.trim().toUpperCase();
+      return /^(A|B|C|D|F|F1|F2)$/.test(normalized);
+    };
+    const isBusLabel = (label: string) => !isMetroLabel(label);
     const getMetroLabelsOnly = (feature: any): string[] => {
-      return getFeatureLabels(feature).filter((label) => !isBusLabel(label));
+      return getFeatureLabels(feature).filter((label) => isMetroLabel(label));
     };
 
     const isMergedOctiData = userProfile.geometry === 'octilineaire';
@@ -186,7 +201,7 @@ const StaticMap: React.FC<StaticMapProps> = ({
       );
 
       // 6. RENDU DES STATIONS DE MÉTRO
-      const stationNodes = renderStations(
+      renderStations(
         g,
         metroStations,
         projection,
@@ -198,11 +213,12 @@ const StaticMap: React.FC<StaticMapProps> = ({
         getFeatureLabels,
         showStationLabels
       );
+    }
 
-      // 7. MARQUEURS UTILISATEUR (Domicile/Travail)
-      if (isPathMode) {
-        renderUserMarkers(stationNodes, userProfile);
-      }
+    // 7. MARQUEURS UTILISATEUR (Domicile/Travail)
+    // Rendu indépendant des couches visibles : fonctionne même si le métro est masqué.
+    if (isPathMode) {
+      renderUserMarkers(g, rawStations, projection, userProfile);
     }
 
     // 8. CONFIGURATION DU ZOOM SÉMANTIQUE
